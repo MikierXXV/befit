@@ -1,0 +1,386 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z.",
+  "id": "estiramiento-cruzado-hombro",
+  "duracion": 6,
+  "asimetria": 0,
+  "respiracion": {
+    "amplitud": 0.004,
+    "ciclos": 1
+  },
+  "camara": {
+    "vista": "tres_cuartos",
+    "proporcion": "16 / 10"
+  },
+  "cartel": {
+    "fase": 0.5
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            -0.27,
+            0.95,
+            0
+          ],
+          "codo_hacia": [
+            -0.2,
+            -0.3,
+            -1
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            0.27,
+            0.95,
+            0
+          ],
+          "codo_hacia": [
+            0.2,
+            -0.3,
+            -1
+          ],
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.15,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            -0.26,
+            1.14,
+            0.24
+          ],
+          "codo_hacia": [
+            -1,
+            -0.3,
+            0.3
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            0.34,
+            1.2,
+            0.3
+          ],
+          "codo_hacia": [
+            1,
+            -0.6,
+            0.2
+          ],
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.3,
+      "curva": "suave",
+      "etiqueta": "estiramiento",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            0.1,
+            1.4,
+            0.36
+          ],
+          "codo_hacia": [
+            0.3,
+            0,
+            1
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            -0.13,
+            1.44,
+            0.17
+          ],
+          "codo_hacia": [
+            1,
+            -0.6,
+            0.2
+          ],
+          "cierre": 0.4
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.7,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            0.1,
+            1.4,
+            0.36
+          ],
+          "codo_hacia": [
+            0.3,
+            0,
+            1
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            -0.13,
+            1.44,
+            0.17
+          ],
+          "codo_hacia": [
+            1,
+            -0.6,
+            0.2
+          ],
+          "cierre": 0.4
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.85,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            -0.26,
+            1.14,
+            0.24
+          ],
+          "codo_hacia": [
+            -1,
+            -0.3,
+            0.3
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            0.34,
+            1.2,
+            0.3
+          ],
+          "codo_hacia": [
+            1,
+            -0.6,
+            0.2
+          ],
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 1,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.905,
+          0
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "d": {
+          "objetivo": [
+            -0.27,
+            0.95,
+            0
+          ],
+          "codo_hacia": [
+            -0.2,
+            -0.3,
+            -1
+          ],
+          "cierre": 0
+        },
+        "i": {
+          "objetivo": [
+            0.27,
+            0.95,
+            0
+          ],
+          "codo_hacia": [
+            0.2,
+            -0.3,
+            -1
+          ],
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 8
+        }
+      }
+    }
+  ]
+}
