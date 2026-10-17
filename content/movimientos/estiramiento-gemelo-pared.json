@@ -1,0 +1,227 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), no detrás como en la sentadilla. Estático: de pie cerca de la pared con las manos en ella, se da un paso atrás con la pierna derecha (la de atrás, d), el talón queda en el suelo, y el cuerpo pivota sobre las manos hasta formar una línea del talón a la cabeza. Tobillo trasero: dorsiflexión ≈ 90° − 52° = 38°, dentro del rango. Las manos no las valida el validador (se ignoran en colisiones): su contacto con la pared se mira en la hoja.",
+  "id": "estiramiento-gemelo-pared",
+  "duracion": 6,
+  "asimetria": 0,
+  "respiracion": {
+    "amplitud": 0.004,
+    "ciclos": 1
+  },
+  "camara": {
+    "vista": "lateral"
+  },
+  "implementos": {
+    "pared": {
+      "tipo": "pared",
+      "posicion": [
+        0,
+        0,
+        0.81
+      ],
+      "ancho": 1.2,
+      "grosor": 0.12,
+      "alto": 1.9,
+      "solido": true
+    }
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "lineal",
+      "etiqueta": "de pie",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.88,
+          0.24
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": [
+            0.2,
+            1.22,
+            0.73
+          ],
+          "codo_hacia": [
+            0.4,
+            -1,
+            0
+          ],
+          "muneca": {
+            "extension": 90
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.09,
+            0.104,
+            0.2
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        },
+        "d": {
+          "objetivo": [
+            -0.09,
+            0.104,
+            0.2
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "curva": "controlada",
+      "etiqueta": "estiramiento",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.766,
+          -0.18
+        ],
+        "orientacion": {
+          "inclinacion": 52
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": [
+            0.2,
+            1.22,
+            0.73
+          ],
+          "codo_hacia": [
+            0.4,
+            -1,
+            0
+          ],
+          "muneca": {
+            "extension": 90
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.09,
+            0.104,
+            0.24
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        },
+        "d": {
+          "objetivo": [
+            -0.09,
+            0.104,
+            -0.67
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        }
+      }
+    },
+    {
+      "t": 1,
+      "curva": "suave",
+      "etiqueta": "de pie",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.88,
+          0.24
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": [
+            0.2,
+            1.22,
+            0.73
+          ],
+          "codo_hacia": [
+            0.4,
+            -1,
+            0
+          ],
+          "muneca": {
+            "extension": 90
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.09,
+            0.104,
+            0.2
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        },
+        "d": {
+          "objetivo": [
+            -0.09,
+            0.104,
+            0.2
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        }
+      }
+    }
+  ]
+}
