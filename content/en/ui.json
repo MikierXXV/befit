@@ -33,6 +33,13 @@
       "intermedio": "Intermediate",
       "avanzado": "Advanced"
     },
+    "lado": {
+      "d": "Right side",
+      "i": "Left side",
+      "brazo_d": "Right arm",
+      "brazo_i": "Left arm",
+      "otro": "See the other side"
+    },
     "musculos": {
       "pectoral": "Chest",
       "deltoides_anterior": "Front delt",
@@ -91,7 +98,7 @@
     "matices": "What is less settled",
     "descanso": "Rest",
     "descanso_valor": "{v} min",
-    "pauta": "Prescription",
+    "pauta": "Dosage",
     "pauta_reps": "{series} sets of {rango} reps",
     "pauta_tiempo": "{series} sets of {rango} s",
     "precauciones": "Precautions",
@@ -164,6 +171,7 @@
     "titulo": "Your log",
     "peso": "Weight (kg)",
     "lastre": "Added weight (kg)",
+    "por_lado": "Log each side as its own set.",
     "reps": "Reps",
     "segundos": "Seconds",
     "rir": "RIR",

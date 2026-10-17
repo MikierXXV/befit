@@ -346,6 +346,8 @@ function tarjeta(f: Ficha, n: number): string {
  * ACCIÓN —guardar o quitar—, que es lo que un lector de pantalla necesita anunciar.
  */
 const botonFavorito = (f: Ficha): string => {
+  // Un borrador no es del catálogo: guardarlo llenaría la cuenta de Favoritos de algo que no sale en la lista.
+  if (f.borrador) return '';
   const guardado = esFavorito(f.id);
   return `
   <button type="button" class="favorito" data-favorito="${f.id}" aria-pressed="${guardado}"

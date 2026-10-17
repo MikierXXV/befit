@@ -35,6 +35,13 @@
       "avanzado": "Avanzado"
     },
     "$comment": "Los nombres de los músculos los pone el MÓDULO, no el proyecto: el vocabulario (ZONAS en src/figura/musculos.ts) es suyo, y si cada proyecto los nombrara por su cuenta, dos proyectos llamarían distinto al mismo músculo y las traducciones se harían dos veces.",
+    "lado": {
+      "d": "Lado derecho",
+      "i": "Lado izquierdo",
+      "brazo_d": "Brazo derecho",
+      "brazo_i": "Brazo izquierdo",
+      "otro": "Ver el otro lado"
+    },
     "musculos": {
       "pectoral": "Pectoral",
       "deltoides_anterior": "Deltoides anterior",
@@ -168,6 +175,7 @@
     "titulo": "Tu registro",
     "peso": "Peso (kg)",
     "lastre": "Lastre (kg)",
+    "por_lado": "Anota cada lado como una serie.",
     "reps": "Repeticiones",
     "segundos": "Segundos",
     "rir": "RIR",

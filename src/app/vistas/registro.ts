@@ -121,6 +121,8 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
   const { compacto = false, alCambiar } = opciones;
   const medida = f.medida ?? 'reps';
   const sinMaterial = f.material?.includes('ninguno') ?? false;
+  // La movilidad no lleva carga: se anotan segundos o repeticiones, y por lado si la ficha lo dice.
+  const sinCarga = f.categoria === 'movilidad';
   let deshacer: Serie | null = null;
   let estado = '';
 
@@ -195,7 +197,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     const rm = tipo === '1rm' ? todas.map(unoRM).filter((r) => r !== null).sort((a, b) => b.kilos - a.kilos)[0] : null;
     const { puntos } = evolucion(todas, medida);
 
-    const campoPeso = `
+    const campoPeso = sinCarga ? '' : `
       <label class="campo">
         <span>${t(sinMaterial ? 'registro.lastre' : 'registro.peso')}</span>
         <input name="peso" type="number" inputmode="decimal" min="0" max="999" step="0.5"
@@ -225,6 +227,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
         <button type="submit" class="boton principal">${t('registro.anotar')}</button>
       </form>
       ${medida === 'tiempo' ? '' : `<p class="ayuda">${t('registro.rir_ayuda')}</p>`}
+      ${sinCarga && f.lateralidad === 'por_lado' ? `<p class="ayuda">${t('registro.por_lado')}</p>` : ''}
       <p class="estado" role="status">${estado}${deshacer ? ` <button type="button" class="boton plano" data-deshacer>${t('registro.deshacer')}</button>` : ''}</p>
 
       ${deHoy.length ? `

@@ -736,6 +736,8 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 .fuentes li { margin-bottom: var(--e3); }
 
 .vecinos { display: flex; justify-content: space-between; gap: var(--e4); flex-wrap: wrap; }
+/* Un nombre largo («Estiramiento de flexores de cadera») no cabía en 390 px y sacaba la página 3 px de su ancho. */
+.vecinos a { max-width: 100%; white-space: normal; text-align: center; }
 
 /* ---------------------------------------------------------------- lo que falta -- */
 
