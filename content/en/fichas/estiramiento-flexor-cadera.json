@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Half-kneeling hip flexor stretch",
-  "resumen": "PENDIENTE-FUENTES: in a half-kneeling position, shift the hips forward with the glute squeezed to stretch the front of the hip of the back leg.",
+  "resumen": "In a half-kneeling position, tilt the pelvis back, squeeze the glute and shift forward a few centimetres to stretch the front of the back leg's hip.",
   "movimiento_id": "estiramiento-flexor-cadera",
   "ejecucion": [
-    "PENDIENTE-FUENTES: kneel on one knee with the front foot flat on the floor.",
-    "PENDIENTE-FUENTES: squeeze the glute of the back leg and shift the hips forward, trunk upright.",
-    "PENDIENTE-FUENTES: hold for 30 to 45 seconds breathing calmly, then switch sides."
+    "Get into half-kneeling: back knee on the floor (on a folded towel if it hurts) and front foot flat, with the knee at about 90° over the ankle.",
+    "Torso upright and abdomen firm. Tuck your tailbone, tilting the pelvis backwards, and squeeze the glute of the back leg: this sends the stretch to the front of the hip rather than the lower back.",
+    "Without losing that position, shift your body forward just a few centimetres until you feel a stretch in the groin or the front of the back thigh. Do not arch the lower back or flare the ribs.",
+    "Hold for 30 to 45 seconds, breathing calmly and without bouncing. Switch sides and do two sets per side."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: if the supporting knee hurts, put a folded towel under it."
+    "If the kneeling knee hurts (arthritis, bursitis), use a thick folded towel or do the stretch standing, with the front foot on a step and the back leg straight.",
+    "With a hip replacement or recent hip surgery, check with a professional first: forced hip extension may be restricted.",
+    "If you feel a pinching pain in the groin, do not force the range. If your lower back complains when arching, tilt the pelvis back again.",
+    "Feeling a stretch is fine, sharp pain is not; if you feel tingling or numbness in the leg, stop."
   ],
   "material": [
     "ninguno"
@@ -39,5 +43,32 @@
       "abdomen"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: the timing and the effect of static stretching are still to be written with sources."
+  "matices": "The pelvic tilt matters, according to a small crossover trial (26 adults): the classic half-kneeling stretch without it did not reduce the hip flexor's reflex resistance to stretch, while the version with the tilt did; that is why the steps ask for it and the mannequin shows it. Improved passive hip range has not been shown to transfer to functional movement (Moreside and McGill, 2013, including the lunge): do not expect it to improve a lunge on its own, and it may help to follow it with a movement pattern, such as a lunge or a bridge, to use the range. A 2025 trial with 5 minutes a day of a similar posture (with the arm raised) improved the modified Thomas test by about 6° in six weeks, in a small sample: no performance is promised. The 30-45 s per side is a practical prescription compatible with the recommendations (60 s accumulated per exercise, per the ACSM), not proven for this exercise. Better after training than before strength work or sprinting, not a replacement for a dynamic warm-up, and with no promise that it prevents injuries. That sitting a lot shortens the hip flexors is a common hypothesis without solid proof: it is not stated here.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of two different stretching strategies to improve hip extension mobility in healthy and active adults: a crossover clinical trial",
+      "autor": "González-de-la-Flor, Cotteret, García-Pérez-de-Sevilla et al., BMC Musculoskelet Disord, 2024",
+      "url": "https://doi.org/10.1186/s12891-024-07988-9"
+    },
+    {
+      "titulo": "Improvements in hip flexibility do not transfer to mobility in functional movement patterns",
+      "autor": "Moreside and McGill, J Strength Cond Res, 2013",
+      "url": "https://doi.org/10.1519/jsc.0b013e318295d521"
+    },
+    {
+      "titulo": "Improved hip flexibility and gluteal function following a daily lunge-and-reach stretching intervention",
+      "autor": "Ehresman, Lehecka, Hiser, Koster and Wietharn, Int J Sports Phys Ther, 2025",
+      "url": "https://doi.org/10.26603/001c.137692"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
 }

@@ -13,15 +13,18 @@
   },
   "borrador": true,
   "nombre": "Estiramiento de gemelo contra la pared",
-  "resumen": "PENDIENTE-FUENTES: con las manos en la pared y una pierna atrás con la rodilla estirada y el talón en el suelo, inclinarse hacia delante para estirar el gemelo.",
+  "resumen": "De cara a la pared, con una pierna atrás estirada y el talón en el suelo, acercar la cadera a la pared doblando la pierna de delante para estirar el gemelo.",
   "movimiento_id": "estiramiento-gemelo-pared",
   "ejecucion": [
-    "PENDIENTE-FUENTES: apoya las manos en la pared a la altura del pecho y da un paso atrás con una pierna.",
-    "PENDIENTE-FUENTES: mantén la pierna de atrás estirada y el talón en el suelo, con los pies apuntando al frente.",
-    "PENDIENTE-FUENTES: inclina el cuerpo hacia la pared hasta notar tirantez en la pantorrilla, mantén 30 segundos y cambia de lado."
+    "De cara a la pared, apoya las manos a la altura del pecho y da un paso atrás con una pierna, con la otra adelantada.",
+    "Deja la pierna de atrás estirada, con el talón en el suelo y el pie apuntando recto al frente, sin hundir el arco ni girar el pie hacia fuera.",
+    "Dobla la rodilla de delante y acerca la cadera a la pared hasta notar tirantez en el gemelo de atrás, con la espalda recta y sin levantar el talón.",
+    "Mantén 30 segundos respirando con calma, sin rebotes, y cambia de pierna; haz dos series por pierna. Para estirar el sóleo, dobla un poco la rodilla de atrás sin levantar el talón."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: sin rebotes y sin levantar el talón de atrás."
+    "Sin rebotes y sin levantar el talón de atrás. Apóyate en la pared lo bastante para no perder el equilibrio.",
+    "No estires un desgarro de gemelo reciente ni un tendón de Aquiles irritado o recién operado sin indicación. Tirantez sí, dolor en el tendón no.",
+    "Con diabetes y poca sensibilidad en los pies, vigila la intensidad: puede que no notes el dolor. Con fascitis plantar, dolor en el talón no."
   ],
   "material": [
     "ninguno"
@@ -38,5 +41,32 @@
       "cuadriceps"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: la variante con la rodilla doblada (sóleo) y la evidencia están por redactar con sus fuentes."
+  "matices": "Tiene buen respaldo, pero el beneficio es pequeño: una revisión de 20 ensayos halló unos 5° más de dorsiflexión de tobillo tras semanas de estiramiento estático (algo menos con otros tipos), y una revisión anterior, 2-3°, con autores que dudan de su relevancia clínica. No se promete mejor sentadilla, carrera ni menos dolor. Más no es necesariamente mejor: un metaanálisis de 2024 no halló relación entre la ganancia de rango y el volumen, la frecuencia ni la intensidad, así que 2 × 30 s (60 s acumulados, como indica el ACSM por ejercicio) bastan y no hace falta llegar al dolor. Con la rodilla de atrás estirada se estira sobre todo el gemelo; doblándola un poco el peso pasa al sóleo, porque el gemelo cruza la rodilla y el sóleo no. El maniquí anima la versión con la rodilla estirada; la doblada se describe en los pasos. Mejor después de entrenar que antes de saltos o esprint, donde el estático puede restar rendimiento; no sustituye al calentamiento dinámico ni se afirma que prevenga lesiones.",
+  "fuentes": [
+    {
+      "titulo": "Chronic effect of different types of stretching on ankle dorsiflexion range of motion: systematic review and meta-analysis",
+      "autor": "Medeiros y Martini, Foot (Edinb), 2018",
+      "url": "https://doi.org/10.1016/j.foot.2017.09.006"
+    },
+    {
+      "titulo": "Does stretching increase ankle dorsiflexion range of motion? A systematic review",
+      "autor": "Radford, Burns, Buchbinder, Landorf y Cook, Br J Sports Med, 2006",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2465055/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
 }

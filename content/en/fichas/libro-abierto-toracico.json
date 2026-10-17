@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Thoracic open book",
-  "resumen": "PENDIENTE-FUENTES: lying on one side with the knees bent, open the top arm towards the other side by rotating the upper back.",
+  "resumen": "Lying on your side with knees bent, open the top arm towards the other side, following it with your eyes, to rotate the upper back.",
   "movimiento_id": "libro-abierto-toracico",
   "ejecucion": [
-    "PENDIENTE-FUENTES: lie on your side with hips and knees bent and both arms straight in front, palms together.",
-    "PENDIENTE-FUENTES: open the top arm like the cover of a book, following it with your eyes, keeping the knees together.",
-    "PENDIENTE-FUENTES: return slowly to the start. Do 8-10 repetitions and switch sides."
+    "Lie on your side with your head supported, hips and knees bent to 90° and stacked, and both arms stretched forward with the palms together.",
+    "Keep your knees together and on the floor. Open the top arm in an arc backwards, towards the floor on the opposite side, with your head and eyes following the hand.",
+    "Rotate as far as your back allows, without the knees coming apart or the pelvis turning with the trunk. Pause briefly, breathing out.",
+    "Return slowly to the start, without bouncing or rushing. Do 8-10 repetitions, breathing normally, switch sides and do two sets per side."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: rotate only as far as you can without the knees separating or the lower back arching."
+    "Rotate only as far as you can without the knees coming apart or the lower back arching; do not force the end of the arc.",
+    "With osteoporosis or a vertebral fracture, check with a professional first: repeated spinal twisting is best limited.",
+    "If pain or tingling runs down the arm or leg, or you feel sharp pain in the ribs, stop.",
+    "If opening the arm pulls on the shoulder (recent injury or surgery), reduce the arc or check first."
   ],
   "material": [
     "ninguno"
@@ -40,5 +44,22 @@
       "gluteo_medio"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: the evidence on thoracic mobility and its effect is still to be written with sources."
+  "matices": "Its support is weak: no trial isolates it. There are trials of thoracic mobility programmes, with mixed results: in professional footballers thoracic rotation improved far more than in the control group (and, according to its registry entry, the programme includes this exercise), while in adolescent volleyball players both groups improved with no difference between them. These are small samples of young athletes, from 2026 and awaiting replication; the effect cannot be attributed to the open book. The 8-10 repetitions per side are usual clinical practice, not a prescription backed by evidence. Gaining range does not mean changing posture: in the footballers' trial kyphosis did not change, and experts do not recommend stretching to change it.",
+  "fuentes": [
+    {
+      "titulo": "Effects of adding thoracic spine exercises to routine soccer training on spinal alignment and mobility in professional male soccer players: a randomized controlled study",
+      "autor": "Bayram and Kaya, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01633-9"
+    },
+    {
+      "titulo": "Thoracic mobility training and performance outcomes in adolescent female volleyball players: a randomized controlled trial",
+      "autor": "Gunaydin, Onal Aykar, Ergin and Gunaydin, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01618-8"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
 }

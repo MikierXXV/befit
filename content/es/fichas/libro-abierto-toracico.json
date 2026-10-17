@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Libro abierto torácico",
-  "resumen": "PENDIENTE-FUENTES: tumbado de lado con las rodillas dobladas, abrir el brazo de arriba hacia el otro lado girando la parte alta de la espalda.",
+  "resumen": "Tumbado de lado con las rodillas dobladas, abrir el brazo de arriba hacia el otro lado siguiéndolo con la mirada para girar la parte alta de la espalda.",
   "movimiento_id": "libro-abierto-toracico",
   "ejecucion": [
-    "PENDIENTE-FUENTES: túmbate de lado con caderas y rodillas dobladas y los brazos estirados al frente, palma con palma.",
-    "PENDIENTE-FUENTES: abre el brazo de arriba como la tapa de un libro, siguiéndolo con la mirada, sin separar las rodillas.",
-    "PENDIENTE-FUENTES: vuelve despacio al punto de partida. Haz 8-10 repeticiones y cambia de lado."
+    "Túmbate de lado con la cabeza apoyada, caderas y rodillas dobladas a 90° una sobre otra, y los brazos estirados al frente con las palmas juntas.",
+    "Mantén las rodillas juntas y apoyadas. Abre el brazo de arriba en arco hacia atrás, hacia el suelo del lado contrario, con la cabeza y la mirada siguiendo la mano.",
+    "Gira hasta donde llegue la espalda, sin que las rodillas se separen ni la pelvis rote con el tronco. Haz una pausa corta soltando el aire.",
+    "Vuelve despacio al punto de partida, sin rebotes ni prisa. Haz 8-10 repeticiones respirando con normalidad, cambia de lado y haz dos series por lado."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: gira solo hasta donde puedas sin que las rodillas se separen o la zona lumbar se arquee."
+    "Gira solo hasta donde puedas sin que las rodillas se separen ni la zona lumbar se arquee; no fuerces el final del arco.",
+    "Con osteoporosis o una fractura vertebral, consulta antes: conviene limitar los giros repetidos de columna.",
+    "Si baja dolor u hormigueo hacia el brazo o la pierna, o notas dolor agudo en las costillas, para.",
+    "Si abrir el brazo te tira del hombro (lesión o cirugía reciente), reduce el arco o consulta antes."
   ],
   "material": [
     "ninguno"
@@ -40,5 +44,22 @@
       "gluteo_medio"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: la evidencia sobre la movilidad torácica y su efecto está por redactar con sus fuentes."
+  "matices": "Su respaldo es débil: ningún ensayo lo aísla. Hay ensayos de programas de movilidad torácica, con resultados mixtos: en futbolistas profesionales la rotación torácica mejoró mucho más que en el grupo de control (y, según su registro, el programa incluye este ejercicio), y en voleibolistas adolescentes mejoraron los dos grupos sin diferencia entre ellos. Son muestras pequeñas de jóvenes deportistas, de 2026 y pendientes de réplica; no se puede atribuir el efecto al libro abierto. Las 8-10 repeticiones por lado son práctica clínica habitual, no una pauta con evidencia. Ganar rango no implica cambiar la postura: en el ensayo con futbolistas la cifosis no varió, y los expertos no recomiendan estirar para cambiarla.",
+  "fuentes": [
+    {
+      "titulo": "Effects of adding thoracic spine exercises to routine soccer training on spinal alignment and mobility in professional male soccer players: a randomized controlled study",
+      "autor": "Bayram y Kaya, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01633-9"
+    },
+    {
+      "titulo": "Thoracic mobility training and performance outcomes in adolescent female volleyball players: a randomized controlled trial",
+      "autor": "Gunaydin, Onal Aykar, Ergin y Gunaydin, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01618-8"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
 }

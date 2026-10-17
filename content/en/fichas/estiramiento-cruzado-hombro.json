@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Cross-body shoulder stretch",
-  "resumen": "PENDIENTE-FUENTES: bring one arm across the chest and hold it with the other to stretch the back of the shoulder without turning the trunk.",
+  "resumen": "Bring one arm across the chest and draw it in with the other hand to stretch the back of the shoulder, keeping the trunk still and the shoulder down.",
   "movimiento_id": "estiramiento-cruzado-hombro",
   "ejecucion": [
-    "PENDIENTE-FUENTES: standing, extend one arm across the chest at shoulder height.",
-    "PENDIENTE-FUENTES: hold it with the opposite forearm, above the elbow, and draw it gently towards the chest.",
-    "PENDIENTE-FUENTES: hold for 30 seconds breathing calmly, without shrugging, then switch sides."
+    "Standing or sitting, with a long back and your shoulders down, reach one arm across the front of your chest at shoulder height.",
+    "Hold it with the other hand above or below the elbow, never on the joint itself, and draw it gently towards your chest without turning the trunk.",
+    "Feel the stretch at the back of the shoulder. If the shoulder creeps up towards your ear or the arm rises, lower them and set them again.",
+    "Hold for 30 seconds, breathing calmly and without holding your breath. Release slowly and repeat with the other arm; two sets per side add up to 60 seconds."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: feeling a stretch is fine, sharp pain is not; if it appears, ease off."
+    "Feeling a stretch is fine, sharp pain is not: if you feel pain at the front of the shoulder, a pinch or a painful click, ease off or stop.",
+    "Do not pull on the elbow joint or bounce: the hand holds the arm above or below the elbow.",
+    "If you have had a shoulder dislocation, instability or recent surgery, check with a professional first: this stretch loads the back of the joint capsule.",
+    "If you feel tingling or numbness in the arm, stop."
   ],
   "material": [
     "ninguno"
@@ -38,5 +42,37 @@
       "serrato"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: the timing and the effect of static stretching on performance and injury are still to be written with sources."
+  "matices": "The evidence is mostly for throwing and racket-sport athletes with a deficit in shoulder internal rotation: in two small trials (tennis players with a deficit and young baseball players) internal rotation improved after weeks of daily stretching, and it did about as well as the sleeper stretch. In people without that deficit there is only a short-term gain in range, with no proof of a functional benefit. One of the trials used 3-5 daily repetitions; the prescription here (2 × 30 s per side, 60 s accumulated, which is what the ACSM indicates per exercise) is below that, and the sources do not find that more volume gives more range. We do not claim it prevents shoulder injuries or changes posture: a 2025 expert consensus does not recommend stretching for those purposes. Better after training or in a separate session, and not a replacement for a dynamic warm-up: the same consensus advises against more than 60 s per muscle before maximal or explosive efforts.",
+  "fuentes": [
+    {
+      "titulo": "Effects of modified sleeper stretch and modified cross-body stretch on upper limb functions and shoulder ROM in tennis players: a randomized trial",
+      "autor": "Anjupriya, Sudhan, Chandran et al., Sci Rep, 2023",
+      "url": "https://doi.org/10.1038/s41598-023-35977-w"
+    },
+    {
+      "titulo": "Cross-body versus combined sleeper stretch for posterior shoulder tightness: a randomized controlled trial",
+      "autor": "Kawakami, Karasuyama et al., Cureus, 2025",
+      "url": "https://doi.org/10.7759/cureus.92975"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
 }

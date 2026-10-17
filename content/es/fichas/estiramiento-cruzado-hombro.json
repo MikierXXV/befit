@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Estiramiento cruzado de hombro",
-  "resumen": "PENDIENTE-FUENTES: llevar un brazo cruzado por delante del pecho y sujetarlo con el otro para estirar la parte posterior del hombro, sin girar el tronco.",
+  "resumen": "Cruzar un brazo por delante del pecho y acercarlo con la otra mano para estirar la parte trasera del hombro, con el tronco quieto y el hombro bajo.",
   "movimiento_id": "estiramiento-cruzado-hombro",
   "ejecucion": [
-    "PENDIENTE-FUENTES: de pie, estira un brazo cruzándolo por delante del pecho, a la altura del hombro.",
-    "PENDIENTE-FUENTES: sujeta el brazo con el antebrazo contrario, por encima del codo, y acércalo suavemente al pecho.",
-    "PENDIENTE-FUENTES: mantén 30 segundos respirando con calma, sin encoger el hombro, y cambia de lado."
+    "De pie o sentado, con la espalda larga y los hombros abajo, estira un brazo cruzándolo por delante del pecho, a la altura del hombro.",
+    "Sujétalo con la otra mano por encima o por debajo del codo, nunca sobre la articulación, y acércalo suavemente al pecho sin girar el tronco.",
+    "Nota la tirantez en la parte trasera del hombro. Si el hombro sube hacia la oreja o el brazo se eleva, bájalos y colócalos de nuevo.",
+    "Mantén 30 segundos respirando con calma, sin contener el aire. Suelta despacio y repite con el otro brazo; con dos series por lado suman 60 segundos."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: tirantez sí, dolor punzante no; si aparece, afloja la presión."
+    "Tirantez sí, dolor punzante no: si notas dolor delante del hombro, un pinzamiento o un chasquido doloroso, afloja la presión o para.",
+    "No tires de la articulación del codo ni hagas rebotes: la mano sujeta el brazo por encima o por debajo del codo.",
+    "Si has tenido una luxación o inestabilidad de hombro, o una cirugía reciente, consulta antes: este estiramiento carga la cápsula posterior.",
+    "Si aparece hormigueo o adormecimiento en el brazo, para."
   ],
   "material": [
     "ninguno"
@@ -38,5 +42,37 @@
       "serrato"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: los tiempos y el efecto del estiramiento estático sobre el rendimiento y las lesiones están por redactar con sus fuentes."
+  "matices": "El respaldo es sobre todo para deportistas de lanzamiento o raqueta con déficit de rotación interna del hombro: en dos ensayos pequeños (tenistas con déficit y jóvenes de béisbol) la rotación interna mejoró tras semanas de estiramiento diario, y rindió parecido al estiramiento del durmiente. En quien no tiene ese déficit solo hay ganancia de rango a corto plazo, sin prueba de beneficio funcional. Uno de los ensayos usó 3-5 repeticiones diarias; la pauta de aquí (2 × 30 s por lado, 60 s acumulados, que es lo que el ACSM indica por ejercicio) queda por debajo, y las fuentes no ven que más volumen dé más rango. No se afirma que prevenga lesiones de hombro ni que cambie la postura: un consenso de expertos de 2025 no recomienda estirar con esos fines. Mejor después de entrenar o en una sesión aparte, y sin sustituir al calentamiento dinámico: el mismo consenso desaconseja más de 60 s por músculo antes de esfuerzos máximos o explosivos.",
+  "fuentes": [
+    {
+      "titulo": "Effects of modified sleeper stretch and modified cross-body stretch on upper limb functions and shoulder ROM in tennis players: a randomized trial",
+      "autor": "Anjupriya, Sudhan, Chandran y cols., Sci Rep, 2023",
+      "url": "https://doi.org/10.1038/s41598-023-35977-w"
+    },
+    {
+      "titulo": "Cross-body versus combined sleeper stretch for posterior shoulder tightness: a randomized controlled trial",
+      "autor": "Kawakami, Karasuyama y cols., Cureus, 2025",
+      "url": "https://doi.org/10.7759/cureus.92975"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
 }

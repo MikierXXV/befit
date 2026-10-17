@@ -13,15 +13,19 @@
   },
   "borrador": true,
   "nombre": "Estiramiento de flexor de cadera en media rodilla",
-  "resumen": "PENDIENTE-FUENTES: en media rodilla, llevar la cadera hacia delante con el glúteo apretado para estirar el frente de la cadera de la pierna de atrás.",
+  "resumen": "En media rodilla, inclinar la pelvis hacia atrás, apretar el glúteo y adelantar el cuerpo unos centímetros para estirar el frente de la cadera de la pierna de atrás.",
   "movimiento_id": "estiramiento-flexor-cadera",
   "ejecucion": [
-    "PENDIENTE-FUENTES: ponte en media rodilla, con la rodilla de atrás apoyada y el pie de delante plano.",
-    "PENDIENTE-FUENTES: aprieta el glúteo de la pierna de atrás y desplaza la cadera hacia delante, con el tronco erguido.",
-    "PENDIENTE-FUENTES: mantén de 30 a 45 segundos respirando con calma y cambia de lado."
+    "Ponte en media rodilla: rodilla de atrás en el suelo (con una toalla doblada debajo si molesta) y pie de delante plano, con la rodilla a unos 90° sobre el tobillo.",
+    "Tronco erguido y abdomen firme. Mete el coxis, inclinando la pelvis hacia atrás, y aprieta el glúteo de la pierna de atrás: así la tirantez llega al frente de la cadera y no a la lumbar.",
+    "Sin soltar esa posición, desplaza el cuerpo hacia delante solo unos centímetros hasta notar tirantez en la ingle o en el frente del muslo de atrás. No arquees la lumbar ni saques las costillas.",
+    "Mantén de 30 a 45 segundos respirando con calma, sin rebotes. Cambia de lado y haz dos series por lado."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: si la rodilla de apoyo molesta, ponle una toalla doblada debajo."
+    "Si la rodilla de apoyo duele (artrosis, bursitis), usa una toalla gruesa doblada o haz el estiramiento de pie, con el pie de delante sobre un escalón y la pierna de atrás estirada.",
+    "Con prótesis de cadera o cirugía reciente de cadera, consulta antes: la extensión forzada puede estar restringida.",
+    "Si notas un dolor pinzante en la ingle, no fuerces el rango. Si la lumbar molesta al arquear, vuelve a inclinar la pelvis hacia atrás.",
+    "Tirantez sí, dolor punzante no; si hay hormigueo o adormecimiento en la pierna, para."
   ],
   "material": [
     "ninguno"
@@ -39,5 +43,32 @@
       "abdomen"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: los tiempos y el efecto del estiramiento estático están por redactar con sus fuentes."
+  "matices": "La pelvis hacia atrás importa, según un ensayo cruzado pequeño (26 adultos): el estiramiento clásico en media rodilla sin esa inclinación no redujo la resistencia refleja del flexor a estirarse, y el que la incluía sí; por eso los pasos la piden y el maniquí la muestra. La mejora del rango pasivo de cadera no se ha visto que se traslade al movimiento funcional (Moreside y McGill, 2013, con la zancada entre otros): no cabe esperar que por sí sola mejore la zancada, y puede convenir hacer después un patrón de movimiento, como una zancada o un puente, para usar el rango. Un ensayo de 2025 con 5 minutos diarios de una postura parecida (con el brazo elevado) mejoró el test de Thomas modificado unos 6° en seis semanas, con muestra pequeña: no se promete rendimiento. Los 30-45 s por lado son una pauta práctica compatible con las recomendaciones (60 s acumulados por ejercicio, según el ACSM), no probada para este ejercicio. Mejor después de entrenar que antes de fuerza o esprint, sin sustituir al calentamiento dinámico y sin prometer que prevenga lesiones. Que sentarse mucho «acorta» los flexores es una hipótesis habitual sin prueba sólida: no se afirma.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of two different stretching strategies to improve hip extension mobility in healthy and active adults: a crossover clinical trial",
+      "autor": "González-de-la-Flor, Cotteret, García-Pérez-de-Sevilla y cols., BMC Musculoskelet Disord, 2024",
+      "url": "https://doi.org/10.1186/s12891-024-07988-9"
+    },
+    {
+      "titulo": "Improvements in hip flexibility do not transfer to mobility in functional movement patterns",
+      "autor": "Moreside y McGill, J Strength Cond Res, 2013",
+      "url": "https://doi.org/10.1519/jsc.0b013e318295d521"
+    },
+    {
+      "titulo": "Improved hip flexibility and gluteal function following a daily lunge-and-reach stretching intervention",
+      "autor": "Ehresman, Lehecka, Hiser, Koster y Wietharn, Int J Sports Phys Ther, 2025",
+      "url": "https://doi.org/10.26603/001c.137692"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
 }

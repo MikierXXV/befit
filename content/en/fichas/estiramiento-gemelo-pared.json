@@ -13,15 +13,18 @@
   },
   "borrador": true,
   "nombre": "Wall calf stretch",
-  "resumen": "PENDIENTE-FUENTES: with the hands on a wall and one leg back, knee straight and heel down, lean forward to stretch the calf.",
+  "resumen": "Facing a wall with one leg back, straight and heel down, bring the hip towards the wall by bending the front leg to stretch the calf.",
   "movimiento_id": "estiramiento-gemelo-pared",
   "ejecucion": [
-    "PENDIENTE-FUENTES: place your hands on a wall at chest height and step one leg back.",
-    "PENDIENTE-FUENTES: keep the back leg straight and the heel on the floor, feet pointing forward.",
-    "PENDIENTE-FUENTES: lean towards the wall until you feel a stretch in the calf, hold 30 seconds and switch sides."
+    "Facing a wall, place your hands at chest height and step one leg back, with the other leg forward.",
+    "Keep the back leg straight, with the heel on the floor and the foot pointing straight ahead, without letting the arch collapse or the foot turn out.",
+    "Bend the front knee and bring your hip towards the wall until you feel a stretch in the back calf, keeping your back straight and your heel down.",
+    "Hold for 30 seconds, breathing calmly and without bouncing, then switch legs; do two sets per leg. To stretch the soleus, bend the back knee slightly without lifting the heel."
   ],
   "precauciones": [
-    "PENDIENTE-FUENTES: no bouncing and do not lift the back heel."
+    "No bouncing and no lifting the back heel. Lean on the wall enough to keep your balance.",
+    "Do not stretch a recent calf tear or an irritated or recently operated Achilles tendon without clearance. A stretch is fine, pain in the tendon is not.",
+    "With diabetes and reduced feeling in the feet, watch the intensity: you may not feel pain. With plantar fasciitis, no heel pain."
   ],
   "material": [
     "ninguno"
@@ -38,5 +41,32 @@
       "cuadriceps"
     ]
   },
-  "matices": "PENDIENTE-FUENTES: the bent-knee variant (soleus) and the evidence are still to be written with sources."
+  "matices": "It is well supported, but the benefit is small: a review of 20 trials found about 5° more ankle dorsiflexion after weeks of static stretching (somewhat less with other types), and an earlier review found 2-3°, with authors who doubt its clinical relevance. No better squat, running or less pain is promised. More is not necessarily better: a 2024 meta-analysis found no relationship between range gain and volume, frequency or intensity, so 2 × 30 s (60 s accumulated, as the ACSM indicates per exercise) is enough and there is no need to reach pain. With the back knee straight the stretch falls mostly on the gastrocnemius; bending it slightly shifts it to the soleus, because the gastrocnemius crosses the knee and the soleus does not. The mannequin animates the straight-knee version; the bent version is described in the steps. Better after training than before jumps or sprints, where static stretching can reduce performance; it does not replace a dynamic warm-up, and it is not claimed to prevent injuries.",
+  "fuentes": [
+    {
+      "titulo": "Chronic effect of different types of stretching on ankle dorsiflexion range of motion: systematic review and meta-analysis",
+      "autor": "Medeiros and Martini, Foot (Edinb), 2018",
+      "url": "https://doi.org/10.1016/j.foot.2017.09.006"
+    },
+    {
+      "titulo": "Does stretching increase ankle dorsiflexion range of motion? A systematic review",
+      "autor": "Radford, Burns, Buchbinder, Landorf and Cook, Br J Sports Med, 2006",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2465055/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
 }
