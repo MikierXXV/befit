@@ -11,7 +11,6 @@
     "min": 8,
     "max": 10
   },
-  "borrador": true,
   "nombre": "Libro abierto torácico",
   "resumen": "Tumbado de lado con las rodillas dobladas, abrir el brazo de arriba hacia el otro lado siguiéndolo con la mirada para girar la parte alta de la espalda.",
   "movimiento_id": "libro-abierto-toracico",

@@ -103,3 +103,19 @@ test('los datos de antes, sin calendario, se leen con uno vacío; y el calendari
   const { datos } = fusionar(vacio(), { ...vacio(), calendario: cal });
   assert.deepEqual(datos.calendario, cal);
 });
+
+import { estadoDelDia } from '../src/app/calendario.js';
+
+test('un día solo de movilidad cuenta como hecho, no como descanso ni como falta', () => {
+  const base = { avance: [], fecha: '2026-09-28', hoy: '2026-09-30' };
+  // Sin plan: lo anotado lo hace «libre» (hecho por su cuenta); sin nada, descanso.
+  assert.equal(estadoDelDia({ ...base, hayPlan: false, hechos: 1 }), 'libre');
+  assert.equal(estadoDelDia({ ...base, hayPlan: false, hechos: 0 }), 'descanso');
+  // Con plan de fuerza y solo estiramientos hechos: parcial, no «nulo» (día perdido).
+  const avance = [{ completo: false, hechas: 0 }, { completo: false, hechas: 0 }];
+  assert.equal(estadoDelDia({ ...base, hayPlan: true, avance, hechos: 1 }), 'parcial');
+  assert.equal(estadoDelDia({ ...base, hayPlan: true, avance, hechos: 0 }), 'nulo');
+  assert.equal(estadoDelDia({ ...base, hayPlan: true, avance, hechos: 0, fecha: '2026-10-02' }), 'futuro');
+  // Un día de rutina de movilidad entera, hecha: completo.
+  assert.equal(estadoDelDia({ ...base, hayPlan: true, avance: [{ completo: true, hechas: 2 }], hechos: 1 }), 'completo');
+});

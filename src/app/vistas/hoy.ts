@@ -166,7 +166,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
   conectarElegir(el);
 
   if (activo) {
-    montarRegistro(el.querySelector<HTMLElement>('.registro')!, activo, { compacto: true, alCambiar: pintarCabeza });
+    montarRegistro(el.querySelector<HTMLElement>('.registro')!, activo, { compacto: true, alCambiar: pintarCabeza, objetivo: objetivoDe(activo.id)?.max });
     const hueco = el.querySelector<HTMLElement>('.figura')!;
     void opciones.montarManiqui(hueco, activo).then((m) => {
       // Si se salió de la pantalla mientras cargaba, el maniquí nace ya sobrando: se libera en el

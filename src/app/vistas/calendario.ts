@@ -13,7 +13,7 @@
 import { datos } from '../almacen';
 import { ejerciciosDelDia, hoy } from '../calculos.js';
 import {
-  diaDeLaSemana, mesDe, planDeFecha, repartir, semanaDe, sumarDias, sumarMeses, type DiaPlaneado,
+  diaDeLaSemana, estadoDelDia, mesDe, planDeFecha, repartir, semanaDe, sumarDias, sumarMeses, type DiaPlaneado,
 } from '../calendario.js';
 import { fichaPorId, RUTINAS } from '../contenido';
 import {
@@ -64,15 +64,8 @@ function dia(fecha: string): Dia {
   // Hoy manda lo que diga «Hoy»: si se eligió otro día de rutina a mano, es ese el que se está haciendo.
   const plan = fecha === hoyEs ? planDeHoy() : planeado ? diaPlaneado(planeado) : null;
   const hechos = ejerciciosDelDia(datos().series, fecha);
-  let estado: Estado;
-  if (plan) {
-    const avance = progreso({ nombre: plan.nombreDia, ejercicios: plan.ejercicios }, datos().series.filter((s) => s.fecha === fecha));
-    estado = avance.length && avance.every((o) => o.completo) ? 'completo'
-      : avance.some((o) => o.hechas > 0) || hechos.length ? 'parcial'
-      : fecha < hoyEs ? 'nulo' : 'futuro';
-  } else {
-    estado = hechos.length ? 'libre' : 'descanso';
-  }
+  const avance = plan ? progreso({ nombre: plan.nombreDia, ejercicios: plan.ejercicios }, datos().series.filter((s) => s.fecha === fecha)) : [];
+  const estado: Estado = estadoDelDia({ hayPlan: !!plan, avance, hechos: hechos.length, fecha, hoy: hoyEs });
   return { fecha, plan, cambio: origen === 'cambio', hechos, estado };
 }
 

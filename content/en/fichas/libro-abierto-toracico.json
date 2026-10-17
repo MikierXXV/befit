@@ -11,7 +11,6 @@
     "min": 8,
     "max": 10
   },
-  "borrador": true,
   "nombre": "Thoracic open book",
   "resumen": "Lying on your side with knees bent, open the top arm towards the other side, following it with your eyes, to rotate the upper back.",
   "movimiento_id": "libro-abierto-toracico",

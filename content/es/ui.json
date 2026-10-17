@@ -26,7 +26,9 @@
       "grupo": "Grupo",
       "material": "Material",
       "nivel": "Nivel",
-      "musculo": "Músculo"
+      "musculo": "Músculo",
+      "categoria": "Tipo",
+      "modalidad": "Modalidad"
     },
     "$comment_valores": "Los valores de catálogo se nombran aquí, no en cada ficha: si el nombre visible viviera en la ficha, estaría escrito —y traducido— una vez por ejercicio.",
     "nivel": {
@@ -83,7 +85,15 @@
     "cerrar": "Cerrar",
     "buscar_en": "Buscar músculo",
     "ver_resultados": "Ver {n} ejercicios",
-    "quitar": "Quitar el filtro {valor}"
+    "quitar": "Quitar el filtro {valor}",
+    "categoria": {
+      "fuerza": "Fuerza",
+      "movilidad": "Movilidad"
+    },
+    "modalidad": {
+      "estatico": "Estático",
+      "dinamico": "Dinámico"
+    }
   },
   "ficha": {
     "volver": "Volver al catálogo",
@@ -174,7 +184,7 @@
     "titulo": "Tu registro",
     "peso": "Peso (kg)",
     "lastre": "Lastre (kg)",
-    "por_lado": "Anota cada lado como una serie.",
+    "por_lado": "Una serie vale por los dos lados: anota lo que hiciste en cada uno.",
     "reps": "Repeticiones",
     "segundos": "Segundos",
     "rir": "RIR",
@@ -207,7 +217,9 @@
       "rir": "RIR {v}"
     },
     "tus_datos": "Copia y restauración de tus datos",
-    "ultima_vez": "La última vez"
+    "ultima_vez": "La última vez",
+    "segundos_lado": "Segundos por lado",
+    "reps_lado": "Repeticiones por lado"
   },
   "progreso": {
     "titulo": "Progreso",
@@ -238,7 +250,8 @@
     "cal_0": "Descanso",
     "cal_1": "1–9 series",
     "cal_2": "10–19 series",
-    "cal_3": "20 o más"
+    "cal_3": "20 o más",
+    "nota_movilidad": "La movilidad no suma al mapa ni a las series por patrón: no es trabajo de fuerza. Sí cuenta como día hecho en la actividad."
   },
   "datos": {
     "titulo": "Tus datos",
@@ -268,7 +281,12 @@
     "empezar": "Cronometrar",
     "parar": "Parar y apuntar",
     "preparando": "Colócate",
-    "corriendo": "Aguanta"
+    "corriendo": "Aguanta",
+    "lado_1": "Lado izquierdo",
+    "lado_2": "Lado derecho",
+    "cambio": "Cambia de lado",
+    "sostener": "Mantén",
+    "hecho": "Listo. Anota la serie."
   },
   "descanso": {
     "titulo": "Descanso",
@@ -397,12 +415,5 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "Maniquí 3D de Quaternius (CC0) · Mapa muscular de body-muscles (Apache 2.0) · Tipografías Inter y Newsreader (SIL OFL)"
-  },
-  "muestra": {
-    "titulo": "Muestra de movilidad",
-    "entradilla": "Borradores para valorar el contenido y el maniquí. No forman parte del catálogo.",
-    "borrador": "Borrador · texto provisional",
-    "volver": "Volver a la muestra",
-    "vacio": "No hay borradores."
   }
 }

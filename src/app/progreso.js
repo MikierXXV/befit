@@ -68,13 +68,17 @@ export function lunesDe(fecha) {
  * @param {Serie[]} series
  * @param {(ejercicio: string) => Musculos | undefined} musculosDe
  * @param {string} desde @param {string} hasta
+ * @param {(ejercicio: string) => string | undefined} [categoriaDe]  Con ella, la movilidad no cuenta:
+ *   el mapa y sus cortes miden volumen de fuerza, y un estiramiento de isquios no es una serie de
+ *   isquios en ese sentido. Sin ella, todo cuenta.
  * @returns {Record<string, number>}
  */
-export function seriesPorMusculo(series, musculosDe, desde, hasta) {
+export function seriesPorMusculo(series, musculosDe, desde, hasta, categoriaDe) {
   /** @type {Record<string, number>} */
   const total = {};
   for (const s of series) {
     if (s.fecha < desde || s.fecha > hasta) continue;
+    if (categoriaDe?.(s.ejercicio) === 'movilidad') continue;
     /** @type {Map<string, number>} */
     const peso = new Map();
     const musculos = musculosDe(s.ejercicio) ?? {};
@@ -100,13 +104,15 @@ export function grado(porSemana) {
  * @param {Serie[]} series
  * @param {(ejercicio: string) => string | undefined} grupoDe
  * @param {string} desde @param {string} hasta
+ * @param {(ejercicio: string) => string | undefined} [categoriaDe]  Como en `seriesPorMusculo`.
  * @returns {Record<string, number>}
  */
-export function seriesPorGrupo(series, grupoDe, desde, hasta) {
+export function seriesPorGrupo(series, grupoDe, desde, hasta, categoriaDe) {
   /** @type {Record<string, number>} */
   const total = {};
   for (const s of series) {
     if (s.fecha < desde || s.fecha > hasta) continue;
+    if (categoriaDe?.(s.ejercicio) === 'movilidad') continue;
     const g = grupoDe(s.ejercicio);
     if (g) total[g] = (total[g] ?? 0) + 1;
   }
@@ -135,3 +141,11 @@ export function actividad(series, hoy, semanas) {
       return fecha > hoy ? null : { fecha, series: porDia.get(fecha) ?? 0 };
     }));
 }
+
+/**
+ * Las series que cuentan como volumen de fuerza: todas menos las de movilidad.
+ *
+ * @param {Serie[]} series
+ * @param {(ejercicio: string) => string | undefined} categoriaDe
+ */
+export const deFuerza = (series, categoriaDe) => series.filter((s) => categoriaDe(s.ejercicio) !== 'movilidad');

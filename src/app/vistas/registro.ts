@@ -7,9 +7,10 @@
  * Three.js y el modelo— a cada toque, con la pantalla parpadeando en mitad del gimnasio.
  */
 
-import { pitar, prepararAudio } from '../avisos';
+import { pitar, prepararAudio, vibrar } from '../avisos';
 import { evolucion, hoy, mejorMarca, queSeSigue, reloj, REPS_FIABLES, sesiones, unoRM } from '../calculos.js';
 import { descansoDe, type Ficha } from '../contenido';
+import { estadoEn, fases, objetivoPorDefecto, segundosHechos, type Fase } from '../cuenta.js';
 import type { Serie } from '../datos.js';
 import { descansoPara, iniciarDescanso } from '../descanso';
 import { mantenerEncendida } from '../pantalla';
@@ -108,6 +109,8 @@ export interface OpcionesRegistro {
   compacto?: boolean;
   /** Avisa de que cambió alguna serie, para que quien lo contiene actualice lo suyo. */
   alCambiar?: () => void;
+  /** Segundos por lado que pide la rutina de hoy para este ejercicio: manda sobre la pauta de la ficha. */
+  objetivo?: number;
 }
 
 /** Segundos de preparación antes de que arranque el cronómetro: lo que se tarda en ponerse en plancha. */
@@ -119,12 +122,20 @@ const PREPARACION = 5;
  */
 export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegistro = {}): void {
   const { compacto = false, alCambiar } = opciones;
+  const porLado = f.lateralidad === 'por_lado';
   const medida = f.medida ?? 'reps';
   const sinMaterial = f.material?.includes('ninguno') ?? false;
   // La movilidad no lleva carga: se anotan segundos o repeticiones, y por lado si la ficha lo dice.
   const sinCarga = f.categoria === 'movilidad';
   let deshacer: Serie | null = null;
   let estado = '';
+  /*
+   * La movilidad que se sostiene no cronometra hacia arriba: no hay marca que batir, hay una dosis.
+   * Cuenta hacia atrás desde el objetivo, y con `por_lado` avisa del cambio al otro lado. Ver cuenta.js.
+   */
+  const cuentaAtras = sinCarga && medida === 'tiempo';
+  let objetivo = objetivoPorDefecto({ rutina: opciones.objetivo, pauta: f.pauta?.max, ultimo: seriesDe(f.id).slice().sort((a, b) => b.creada - a.creada)[0]?.segundos });
+  let cuenta: { lista: Fase[]; desde: number; indice: number; intervalo: number } | null = null;
 
   /*
    * El cronómetro de los isométricos: unos segundos para colocarse, un pitido, y a contar. Al
@@ -133,17 +144,29 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
    */
   let crono: { fase: 'preparando' | 'corriendo'; desde: number; intervalo: number } | null = null;
 
+  const segundosCuenta = (): number => (cuenta ? (Date.now() - cuenta.desde) / 1000 : 0);
+
   function textoCrono(): string {
+    if (cuenta) return reloj(estadoEn(cuenta.lista, segundosCuenta()).restante);
+    if (cuentaAtras) return reloj(objetivo);
     if (!crono) return reloj(0);
     const pasados = (Date.now() - crono.desde) / 1000;
     return crono.fase === 'preparando' ? reloj(PREPARACION - pasados) : reloj(Math.floor(pasados));
   }
 
+  /** El rótulo de la fase de la cuenta atrás: «Colócate», «Lado izquierdo», «Cambia de lado»… */
+  function rotuloCuenta(): string {
+    if (!cuenta) return '';
+    const { fase } = estadoEn(cuenta.lista, segundosCuenta());
+    return t(fase.tipo === 'preparacion' ? 'crono.preparando' : fase.tipo === 'cambio' ? 'crono.cambio'
+      : fase.lado ? `crono.lado_${fase.lado}` : 'crono.sostener');
+  }
+
   const htmlCrono = (): string => `
-      <div class="crono" data-fase="${crono?.fase ?? 'parado'}">
+      <div class="crono" data-fase="${cuenta ? estadoEn(cuenta.lista, segundosCuenta()).fase.tipo : crono?.fase ?? 'parado'}">
         <span class="tiempo" role="timer">${textoCrono()}</span>
-        <span class="fase">${crono ? t(`crono.${crono.fase}`) : ''}</span>
-        <button type="button" class="boton" data-crono>${t(crono ? 'crono.parar' : 'crono.empezar')}</button>
+        <span class="fase" ${cuenta ? 'role="status"' : ''}>${cuenta ? rotuloCuenta() : crono ? t(`crono.${crono.fase}`) : ''}</span>
+        <button type="button" class="boton" data-crono>${t(crono || cuenta ? 'crono.parar' : 'crono.empezar')}</button>
       </div>`;
 
   /*
@@ -155,6 +178,46 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     if (!actual) return;
     actual.outerHTML = htmlCrono();
     el.querySelector<HTMLButtonElement>('[data-crono]')?.focus();
+  }
+
+  function ticCuenta(): void {
+    if (!cuenta) return;
+    if (!el.isConnected) { pararCuenta(false); return; }
+    const e = estadoEn(cuenta.lista, segundosCuenta());
+    if (e.fin) { terminarCuenta(); return; }
+    if (e.indice !== cuenta.indice) {
+      cuenta.indice = e.indice;
+      // El cambio de lado suena distinto del arranque: se oye sin mirar, con el cuerpo ya colocado.
+      if (e.fase.tipo === 'cambio') { pitar([1320, 1320]); vibrar([300, 100, 300]); }
+      else { pitar([1320]); vibrar([150]); }
+      pintarCrono();
+      return;
+    }
+    const cifra = el.querySelector('.crono .tiempo');
+    if (cifra) cifra.textContent = textoCrono();
+  }
+
+  function pararCuenta(apuntar: boolean): void {
+    if (!cuenta) return;
+    clearInterval(cuenta.intervalo);
+    const hechos = segundosHechos(cuenta.lista, segundosCuenta());
+    cuenta = null;
+    mantenerEncendida('crono', false);
+    if (!apuntar) return;
+    pintarCrono();
+    const campo = el.querySelector<HTMLInputElement>('input[name=segundos]');
+    if (campo && hechos > 0) campo.value = String(hechos);
+    el.querySelector<HTMLButtonElement>('.anotar button[type=submit]')?.focus();
+  }
+
+  /** Acabó el último lado: aviso, los segundos del objetivo en el campo y el foco en «Anotar». */
+  function terminarCuenta(): void {
+    pitar();
+    vibrar();
+    pararCuenta(false);
+    estado = t('crono.hecho');
+    pintar();
+    el.querySelector<HTMLButtonElement>('.anotar button[type=submit]')?.focus();
   }
 
   function ticCrono(): void {
@@ -203,12 +266,13 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
         <input name="peso" type="number" inputmode="decimal" min="0" max="999" step="0.5"
                value="${ultima?.peso ?? ''}" placeholder="${sinMaterial ? '0' : ''}" />
       </label>`;
+    const lado = sinCarga && porLado ? '_lado' : '';
     const campoCantidad = medida === 'tiempo'
-      ? `<label class="campo"><span>${t('registro.segundos')}</span>
-           <input name="segundos" type="number" inputmode="numeric" min="1" max="3600" step="1" required value="${ultima?.segundos ?? ''}" /></label>`
-      : `<label class="campo"><span>${t('registro.reps')}</span>
+      ? `<label class="campo"><span>${t(`registro.segundos${lado}`)}</span>
+           <input name="segundos" type="number" inputmode="numeric" min="1" max="3600" step="1" required value="${cuentaAtras ? objetivo : ultima?.segundos ?? ''}" /></label>`
+      : `<label class="campo"><span>${t(`registro.reps${lado}`)}</span>
            <input name="reps" type="number" inputmode="numeric" min="1" max="100" step="1" required value="${ultima?.reps ?? ''}" /></label>`;
-    const campoRir = medida === 'tiempo' ? '' : `
+    const campoRir = medida === 'tiempo' || sinCarga ? '' : `
       <label class="campo">
         <span>${t('registro.rir')}</span>
         <select name="rir">
@@ -226,8 +290,8 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
         <div class="campos">${campoPeso}${campoCantidad}${campoRir}</div>
         <button type="submit" class="boton principal">${t('registro.anotar')}</button>
       </form>
-      ${medida === 'tiempo' ? '' : `<p class="ayuda">${t('registro.rir_ayuda')}</p>`}
-      ${sinCarga && f.lateralidad === 'por_lado' ? `<p class="ayuda">${t('registro.por_lado')}</p>` : ''}
+      ${medida === 'tiempo' || sinCarga ? '' : `<p class="ayuda">${t('registro.rir_ayuda')}</p>`}
+      ${sinCarga && porLado ? `<p class="ayuda">${t('registro.por_lado')}</p>` : ''}
       <p class="estado" role="status">${estado}${deshacer ? ` <button type="button" class="boton plano" data-deshacer>${t('registro.deshacer')}</button>` : ''}</p>
 
       ${deHoy.length ? `
@@ -273,6 +337,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     };
     const serie = anotar({ ejercicio: f.id, peso: leer('peso') || undefined, reps: leer('reps'), segundos: leer('segundos'), rir: leer('rir') });
     deshacer = null;
+    if (cuentaAtras && serie?.segundos) objetivo = serie.segundos;
     estado = serie ? t('registro.anotada') : t('registro.error');
     // Anotar arranca el descanso: es el momento exacto en que empieza, y es un toque que ya se hace.
     if (serie) iniciarDescanso(f.id, f.nombre, descansoPara(f.id, descansoDe(f)));
@@ -287,8 +352,18 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!boton) return;
     if ('crono' in boton.dataset) {
+      if (cuenta) { pararCuenta(true); return; }
       if (crono) { pararCrono(true); return; }
       prepararAudio();
+      if (cuentaAtras) {
+        // El campo manda: se puede cambiar el objetivo antes de empezar sin tocar nada más.
+        const escrito = Number(el.querySelector<HTMLInputElement>('input[name=segundos]')?.value);
+        if (Number.isFinite(escrito) && escrito > 0) objetivo = Math.round(escrito);
+        cuenta = { lista: fases(objetivo, porLado), desde: Date.now(), indice: 0, intervalo: window.setInterval(ticCuenta, 200) };
+        mantenerEncendida('crono', true);
+        pintarCrono();
+        return;
+      }
       crono = { fase: 'preparando', desde: Date.now(), intervalo: window.setInterval(ticCrono, 200) };
       mantenerEncendida('crono', true);
       pintarCrono();

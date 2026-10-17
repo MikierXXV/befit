@@ -214,3 +214,19 @@ export function sinRutina(cal, rutina) {
 export function fusionarCalendario(actual, importado) {
   return normalizarCalendario({ semana: actual.semana ?? importado.semana, cambios: { ...importado.cambios, ...actual.cambios } });
 }
+
+/**
+ * Cómo está un día, a partir de si había plan, del avance sobre él y de lo anotado. Una serie de
+ * movilidad cuenta como cualquier otra: un día solo de estiramientos es un día hecho, no uno
+ * perdido. El volumen por músculo es otra cuenta, y la hace `progreso.js`.
+ *
+ * @param {{ hayPlan: boolean, avance: Array<{ completo: boolean, hechas: number }>, hechos: number, fecha: string, hoy: string }} d
+ *   `hechos`: cuántos ejercicios distintos se anotaron ese día.
+ * @returns {'completo' | 'parcial' | 'nulo' | 'libre' | 'futuro' | 'descanso'}
+ */
+export function estadoDelDia({ hayPlan, avance, hechos, fecha, hoy }) {
+  if (!hayPlan) return hechos ? 'libre' : 'descanso';
+  if (avance.length && avance.every((o) => o.completo)) return 'completo';
+  if (avance.some((o) => o.hechas > 0) || hechos) return 'parcial';
+  return fecha < hoy ? 'nulo' : 'futuro';
+}

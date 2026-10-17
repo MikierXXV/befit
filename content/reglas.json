@@ -87,8 +87,7 @@
       "categoria",
       "modalidad",
       "lateralidad",
-      "pauta",
-      "borrador"
+      "pauta"
     ],
     "rutinas": [
       "nivel",
@@ -109,6 +108,24 @@
       "ruta": "pauta",
       "min": "min",
       "max": "max"
+    }
+  ],
+  "$comment_condicionales": "Si el campo vale tal cosa, la ficha exige estos campos o estos valores. Una ficha de movilidad sin lateralidad o sin precauciones se publicaría sin el aviso que la distingue de la fuerza; y un estático medido en repeticiones no tiene cuenta atrás que valga.",
+  "condicionales": [
+    {
+      "coleccion": "fichas",
+      "si": { "campo": "categoria", "valor": "movilidad" },
+      "exige": ["modalidad", "lateralidad", "precauciones", "pauta"]
+    },
+    {
+      "coleccion": "fichas",
+      "si": { "campo": "modalidad", "valor": "estatico" },
+      "igual": { "medida": "tiempo" }
+    },
+    {
+      "coleccion": "fichas",
+      "si": { "campo": "modalidad", "valor": "dinamico" },
+      "igual": { "medida": "reps" }
     }
   ],
   "$comment_colecciones": "Una ficha por ejercicio y por idioma, con el TEXTO. El movimiento no vive aquí: ver `movimiento`.",

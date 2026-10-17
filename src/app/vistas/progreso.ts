@@ -9,7 +9,7 @@
 import { datos } from '../almacen';
 import { hoy } from '../calculos.js';
 import { GRUPOS, etiqueta, fichaPorId } from '../contenido';
-import { actividad, CORTES, grado, lunesDe, seriesPorGrupo, seriesPorMusculo, sumarDias } from '../progreso.js';
+import { actividad, CORTES, deFuerza, grado, lunesDe, seriesPorGrupo, seriesPorMusculo, sumarDias } from '../progreso.js';
 import { enlace } from '../rutas';
 import { temaActual } from '../tema';
 import { t } from '../textos';
@@ -54,6 +54,10 @@ export function montarProgreso(el: HTMLElement): void {
   const lunes = lunesDe(dia);
   const musculosDe = (id: string) => fichaPorId(id)?.musculos;
   const grupoDe = (id: string) => fichaPorId(id)?.grupo_id;
+  const categoriaDe = (id: string) => fichaPorId(id)?.categoria;
+  // La movilidad cuenta como día hecho (calendario de actividad) pero no como volumen de fuerza.
+  const deFuerzaSolo = deFuerza(series, categoriaDe);
+  const hayMovilidad = deFuerzaSolo.length < series.length;
 
   /*
    * Los dos periodos. «Esta semana» va de lunes a hoy. La media va sobre las cuatro semanas
@@ -68,10 +72,11 @@ export function montarProgreso(el: HTMLElement): void {
   function pintar(): void {
     const { desde, hasta, semanas } = rango();
     const porMusculo = Object.fromEntries(
-      Object.entries(seriesPorMusculo(series, musculosDe, desde, hasta)).map(([m, v]) => [m, v / semanas]),
+      Object.entries(seriesPorMusculo(series, musculosDe, desde, hasta, categoriaDe)).map(([m, v]) => [m, v / semanas]),
     );
-    const porGrupo = seriesPorGrupo(series, grupoDe, desde, hasta);
+    const porGrupo = seriesPorGrupo(series, grupoDe, desde, hasta, categoriaDe);
     const semana = series.filter((s) => s.fecha >= lunes && s.fecha <= dia);
+    const semanaFuerza = deFuerzaSolo.filter((s) => s.fecha >= lunes && s.fecha <= dia);
     const cal = actividad(series, dia, SEMANAS);
     const diasActivos = cal.flat().filter((c) => c && c.series > 0).length;
 
@@ -82,7 +87,7 @@ export function montarProgreso(el: HTMLElement): void {
 
     el.innerHTML = `
       <dl class="datos">
-        <div class="dato"><dt>${t('progreso.series_semana')}</dt><dd>${numero(semana.length)}</dd></div>
+        <div class="dato"><dt>${t('progreso.series_semana')}</dt><dd>${numero(semanaFuerza.length)}</dd></div>
         <div class="dato"><dt>${t('progreso.dias_semana')}</dt><dd>${numero(new Set(semana.map((s) => s.fecha)).size)}</dd></div>
         <div class="dato"><dt>${t('progreso.dias_medio_ano')}</dt><dd>${numero(diasActivos)}</dd></div>
       </dl>
@@ -113,11 +118,12 @@ export function montarProgreso(el: HTMLElement): void {
             </table>
           </div>` : ''}
         ${sinTrabajar.length ? `<p class="ayuda">${t('progreso.sin_trabajar')} ${sinTrabajar.map((m) => escapar(etiqueta('musculos', m))).join(', ')}.</p>` : ''}
+        ${hayMovilidad ? `<p class="ayuda">${t('progreso.nota_movilidad')}</p>` : ''}
       </section>
 
       <section>
         <h2>${t('progreso.patrones')}</h2>
-        <ul class="barras">${GRUPOS.map((g) => {
+        <ul class="barras">${GRUPOS.filter((g) => g.id !== 'movilidad').map((g) => {
           const v = (porGrupo[g.id] ?? 0) / semanas;
           const acento = g.color_acento?.[temaActual()];
           return `<li>
@@ -162,7 +168,10 @@ export function montarProgreso(el: HTMLElement): void {
  */
 function principalesHechos(): string[] {
   const vistos = new Set<string>();
-  for (const s of datos().series) for (const m of fichaPorId(s.ejercicio)?.musculos?.principal ?? []) vistos.add(m);
+  for (const s of datos().series) {
+    const f = fichaPorId(s.ejercicio);
+    if (f?.categoria !== 'movilidad') for (const m of f?.musculos?.principal ?? []) vistos.add(m);
+  }
   return [...vistos];
 }
 

@@ -8,10 +8,10 @@
 import { datos, modificar } from './almacen';
 import { hoy } from './calculos.js';
 import { cambiarDia, lunesDe, normalizarCalendario, planDeFecha, sinRutina, type DiaPlaneado } from './calendario.js';
-import { TODAS, RUTINAS, type RutinaDeInicio } from './contenido';
+import { FICHAS, RUTINAS, type RutinaDeInicio } from './contenido';
 import { aEnlace, copiarRutina, normalizarRutina, type Rutina } from './rutinas.js';
 
-const ids = new Set(TODAS.map((f) => f.id));
+const ids = new Set(FICHAS.map((f) => f.id));
 
 export const misRutinas = (): Rutina[] => datos().rutinas;
 

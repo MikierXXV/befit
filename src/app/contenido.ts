@@ -61,8 +61,6 @@ export interface Ficha {
   pauta?: { series: number; min: number; max: number };
   /** Avisos específicos del ejercicio; el genérico de salud sigue en el pie. */
   precauciones?: string[];
-  /** Solo para la muestra: fuera del catálogo, accesible por `#/muestra` y por enlace. */
-  borrador?: boolean;
   musculos?: Partial<Record<Rol, string[]>>;
   /** Lo que las fuentes no cierran. Se pinta aparte, no mezclado con lo que sí se sostiene. */
   matices?: string;
@@ -88,16 +86,11 @@ const GRUPOS_TODOS: Grupo[] = (delIdioma(ficherosGrupos)[0]?.grupos ?? []).slice
  * fichas de grupos distintos empatan y el catálogo sale en el orden en que el empaquetador leyó los
  * ficheros, que es alfabético y no significa nada para quien lo lee.
  */
-/** TODAS las fichas, borradores incluidos: lo que tiene que existir para abrir un enlace o conservar un dato. */
-export const TODAS: Ficha[] = delIdioma(ficherosFichas)
+export const FICHAS: Ficha[] = delIdioma(ficherosFichas)
   .slice()
   .sort((a, b) => (ordenDeGrupo(a.grupo_id) - ordenDeGrupo(b.grupo_id)) || (a.orden - b.orden));
 
-/** El catálogo publicado: sin los borradores de la muestra. */
-export const FICHAS: Ficha[] = TODAS.filter((f) => !f.borrador);
-
-/** Los grupos que tienen alguna ficha publicada: un grupo solo de borradores no sale en filtros ni selectores. */
-export const GRUPOS: Grupo[] = GRUPOS_TODOS.filter((g) => FICHAS.some((f) => f.grupo_id === g.id));
+export const GRUPOS: Grupo[] = GRUPOS_TODOS;
 
 function ordenDeGrupo(id: string): number {
   return GRUPOS_TODOS.find((g) => g.id === id)?.orden ?? Number.MAX_SAFE_INTEGER;
@@ -123,13 +116,18 @@ export function precargarMovimientos(): void {
 /** La proporción del lienzo de un movimiento, sin cargarlo: para reservar su hueco antes. */
 export const proporcionDe = (id: string | undefined): string | undefined => (id ? proporciones[id] : undefined);
 
-export const fichaPorId = (id: string): Ficha | undefined => TODAS.find((f) => f.id === id);
+export const fichaPorId = (id: string): Ficha | undefined => FICHAS.find((f) => f.id === id);
 export const grupoPorId = (id: string): Grupo | undefined => GRUPOS_TODOS.find((g) => g.id === id);
 
+/** Sin el campo, fuerza: las fichas de siempre no se tocan. */
+export const categoriaDe = (f: Ficha): 'fuerza' | 'movilidad' => f.categoria ?? 'fuerza';
+
 /** Valores presentes en el catálogo para un campo de lista, para construir los filtros. */
-export function valoresDe(campo: 'material' | 'nivel' | 'musculos'): string[] {
+export function valoresDe(campo: 'material' | 'nivel' | 'musculos' | 'categoria' | 'modalidad'): string[] {
   const vistos = new Set<string>();
   for (const f of FICHAS) {
+    if (campo === 'categoria') { vistos.add(categoriaDe(f)); continue; }
+    if (campo === 'modalidad') { if (f.modalidad) vistos.add(f.modalidad); continue; }
     if (campo === 'nivel') { if (f.nivel) vistos.add(f.nivel); continue; }
     if (campo === 'material') { (f.material ?? []).forEach((m) => vistos.add(m)); continue; }
     for (const lista of Object.values(f.musculos ?? {})) lista.forEach((m) => vistos.add(m));

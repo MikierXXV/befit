@@ -177,10 +177,6 @@
         "minLength": 20,
         "maxLength": 200
       }
-    },
-    "borrador": {
-      "type": "boolean",
-      "description": "Solo para la muestra: fuera del catálogo, accesible por #/muestra y por enlace. Desaparece al publicar."
     }
   }
 }

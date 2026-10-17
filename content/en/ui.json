@@ -26,7 +26,9 @@
       "grupo": "Group",
       "material": "Equipment",
       "nivel": "Level",
-      "musculo": "Muscle"
+      "musculo": "Muscle",
+      "categoria": "Type",
+      "modalidad": "Style"
     },
     "nivel": {
       "inicial": "Beginner",
@@ -80,7 +82,15 @@
     "cerrar": "Close",
     "buscar_en": "Search muscle",
     "ver_resultados": "Show {n} exercises",
-    "quitar": "Remove the {valor} filter"
+    "quitar": "Remove the {valor} filter",
+    "categoria": {
+      "fuerza": "Strength",
+      "movilidad": "Mobility"
+    },
+    "modalidad": {
+      "estatico": "Static",
+      "dinamico": "Dynamic"
+    }
   },
   "ficha": {
     "volver": "Back to the catalogue",
@@ -170,7 +180,7 @@
     "titulo": "Your log",
     "peso": "Weight (kg)",
     "lastre": "Added weight (kg)",
-    "por_lado": "Log each side as its own set.",
+    "por_lado": "One set covers both sides: log what you did on each.",
     "reps": "Reps",
     "segundos": "Seconds",
     "rir": "RIR",
@@ -203,7 +213,9 @@
       "rir": "RIR {v}"
     },
     "tus_datos": "Back up and restore your data",
-    "ultima_vez": "Last time"
+    "ultima_vez": "Last time",
+    "segundos_lado": "Seconds per side",
+    "reps_lado": "Reps per side"
   },
   "progreso": {
     "titulo": "Progress",
@@ -234,7 +246,8 @@
     "cal_0": "Rest",
     "cal_1": "1–9 sets",
     "cal_2": "10–19 sets",
-    "cal_3": "20 or more"
+    "cal_3": "20 or more",
+    "nota_movilidad": "Mobility does not add to the map or the sets per pattern: it is not strength work. It does count as a day done in the activity grid."
   },
   "datos": {
     "titulo": "Your data",
@@ -264,7 +277,12 @@
     "empezar": "Start timer",
     "parar": "Stop and fill in",
     "preparando": "Get in position",
-    "corriendo": "Hold"
+    "corriendo": "Hold",
+    "lado_1": "Left side",
+    "lado_2": "Right side",
+    "cambio": "Switch sides",
+    "sostener": "Hold",
+    "hecho": "Done. Log the set."
   },
   "descanso": {
     "titulo": "Rest",
@@ -393,12 +411,5 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "3D figure by Quaternius (CC0) · Muscle map from body-muscles (Apache 2.0) · Inter and Newsreader typefaces (SIL OFL)"
-  },
-  "muestra": {
-    "titulo": "Mobility preview",
-    "entradilla": "Drafts to judge the content and the mannequin. They are not part of the catalogue.",
-    "borrador": "Draft · placeholder text",
-    "volver": "Back to the preview",
-    "vacio": "There are no drafts."
   }
 }

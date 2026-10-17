@@ -14,7 +14,7 @@
 import './estilos/sitio.css';
 import './estilos/app.css';
 import { reloj } from './app/calculos.js';
-import { FICHAS, GRUPOS, TODAS, cargarMovimiento, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, proporcionDe, valoresDe, type Ficha } from './app/contenido';
+import { FICHAS, GRUPOS, cargarMovimiento, categoriaDe, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, proporcionDe, valoresDe, type Ficha } from './app/contenido';
 import { suscribir } from './app/almacen';
 import { alternar, enlaceCompartir, esFavorito, favoritos, recibirDeEnlace } from './app/favoritos';
 import { alCambiarRuta, enlace, irA, rutaActual, type Ruta } from './app/rutas';
@@ -50,7 +50,9 @@ const ids = new Set(FICHAS.map((f) => f.id));
 function coincide(f: Ficha, ruta: Ruta): boolean {
   const q = (ruta.busqueda ?? '').trim().toLowerCase();
   if (q && !`${f.nombre} ${f.resumen}`.toLowerCase().includes(q)) return false;
-  const { grupo, material, nivel, musculo } = ruta.filtros;
+  const { categoria, grupo, material, nivel, modalidad, musculo } = ruta.filtros;
+  if (categoria?.length && !categoria.includes(categoriaDe(f))) return false;
+  if (modalidad?.length && !(f.modalidad && modalidad.includes(f.modalidad))) return false;
   if (grupo?.length && !grupo.includes(f.grupo_id)) return false;
   if (nivel?.length && !(f.nivel && nivel.includes(f.nivel))) return false;
   if (material?.length && !material.every((m) => f.material?.includes(m))) return false;
@@ -68,6 +70,8 @@ function coincide(f: Ficha, ruta: Ruta): boolean {
  * filtrado, el recuento y el pintado, y añadir una faceta obligaba a acordarse de los tres.
  */
 const VALORES: Record<string, (f: Ficha) => string[]> = {
+  categoria: (f) => [categoriaDe(f)],
+  modalidad: (f) => (f.modalidad ? [f.modalidad] : []),
   grupo: (f) => [f.grupo_id],
   nivel: (f) => (f.nivel ? [f.nivel] : []),
   material: (f) => f.material ?? [],
@@ -79,8 +83,10 @@ const VALORES: Record<string, (f: Ficha) => string[]> = {
  * versión anterior quedaba a la misma altura que veintidós músculos.
  */
 const FACETAS = [
+  { campo: 'categoria', valores: () => valoresDe('categoria'), nombre: (v: string) => etiqueta('categoria', v), punto: false, buscable: false },
   { campo: 'grupo', valores: () => GRUPOS.map((g) => g.id), nombre: (v: string) => grupoPorId(v)?.nombre ?? v, punto: true, buscable: false },
   { campo: 'nivel', valores: () => valoresDe('nivel'), nombre: (v: string) => etiqueta('nivel', v), punto: false, buscable: false },
+  { campo: 'modalidad', valores: () => valoresDe('modalidad'), nombre: (v: string) => etiqueta('modalidad', v), punto: false, buscable: false },
   { campo: 'material', valores: () => valoresDe('material'), nombre: (v: string) => etiqueta('material', v), punto: false, buscable: false },
   { campo: 'musculo', valores: () => valoresDe('musculos'), nombre: (v: string) => etiqueta('musculos', v), punto: false, buscable: true },
 ];
@@ -92,7 +98,7 @@ const FACETAS = [
  * guardarlo aquí el panel volvía a su estado inicial a cada clic —en el móvil, el cajón se cerraba
  * en la cara justo al marcar el primer filtro—.
  */
-const desplegadas = new Set<string>(['grupo']);
+const desplegadas = new Set<string>(['categoria', 'grupo']);
 let panelAbierto = false;
 
 function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
@@ -277,8 +283,7 @@ function cerrarPanel(): void {
  * acordarse de por dónde iba uno.
  */
 function vecinos(f: Ficha, ruta: Ruta): string {
-  // Un borrador recorre solo a sus hermanos borradores: la muestra no se mezcla con el catálogo.
-  const hermanas = (f.borrador ? TODAS.filter((x) => x.borrador) : FICHAS).filter((x) => x.grupo_id === f.grupo_id);
+  const hermanas = FICHAS.filter((x) => x.grupo_id === f.grupo_id);
   const n = hermanas.findIndex((x) => x.id === f.id);
   const anterior = hermanas[n - 1];
   const siguiente = hermanas[n + 1];
@@ -346,8 +351,6 @@ function tarjeta(f: Ficha, n: number): string {
  * ACCIÓN —guardar o quitar—, que es lo que un lector de pantalla necesita anunciar.
  */
 const botonFavorito = (f: Ficha): string => {
-  // Un borrador no es del catálogo: guardarlo llenaría la cuenta de Favoritos de algo que no sale en la lista.
-  if (f.borrador) return '';
   const guardado = esFavorito(f.id);
   return `
   <button type="button" class="favorito" data-favorito="${f.id}" aria-pressed="${guardado}"
@@ -383,8 +386,8 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
         y estaban a alturas distintas, una arriba del todo y la otra flotando junto al título.
       -->
       <div class="acciones">
-        <a class="boton" href="${enlace({ vista: f.borrador ? 'muestra' : 'catalogo', filtros: f.borrador ? {} : ruta.filtros })}">
-          <span class="icono" aria-hidden="true">←</span>${t(f.borrador ? 'muestra.volver' : 'ficha.volver')}
+        <a class="boton" href="${enlace({ vista: 'catalogo', filtros: ruta.filtros })}">
+          <span class="icono" aria-hidden="true">←</span>${t('ficha.volver')}
         </a>
         ${botonFavorito(f)}
       </div>
@@ -397,7 +400,6 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
       -->
       <div class="figura" ${proporcion ? `style="--proporcion-lienzo: ${proporcion}"` : ''}></div>
       <header>
-        ${f.borrador ? `<p class="borrador">${t('muestra.borrador')}</p>` : ''}
         <p class="grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
         <h1>${escapar(f.nombre)}</h1>
       </header>
@@ -680,13 +682,6 @@ function pintarVista(ruta: Ruta): void {
       'entradilla' in montada && typeof montada.entradilla === 'string' ? montada.entradilla
         : ruta.compartida !== undefined ? t('rutinas.compartida_entradilla') : '',
     );
-  } else if (ruta.vista === 'muestra') {
-    // Sin enlace en la barra a propósito: se llega por la dirección. Ver docs/propuesta-movilidad.md §5.
-    ponerPortada(t('muestra.titulo'), t('muestra.entradilla'));
-    const borradores = TODAS.filter((f) => f.borrador);
-    sitio.innerHTML = borradores.length
-      ? `<ul class="rejilla" id="catalogo">${borradores.map((f, n) => tarjeta(f, n)).join('')}</ul>${aviso()}`
-      : `<div class="vacio" id="catalogo"><p>${t('muestra.vacio')}</p></div>${aviso()}`;
   } else if (ruta.vista === 'datos') {
     ponerPortada(t('datos.titulo'), t('datos.entradilla'));
     sitio.innerHTML = `<div class="tus-datos"></div>${aviso()}`;

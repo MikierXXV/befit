@@ -11,7 +11,6 @@
     "min": 30,
     "max": 30
   },
-  "borrador": true,
   "nombre": "Estiramiento de gemelo contra la pared",
   "resumen": "De cara a la pared, con una pierna atrás estirada y el talón en el suelo, acercar la cadera a la pared doblando la pierna de delante para estirar el gemelo.",
   "movimiento_id": "estiramiento-gemelo-pared",

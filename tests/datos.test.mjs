@@ -111,11 +111,30 @@ test('una rutina estropeada no entra, y las demás sí', () => {
   assert.deepEqual(datos.rutinas.map((r) => r.id), ['r1']);
 });
 
-test('un favorito en una ficha borrador sobrevive a limpiar si el catálogo se arma con TODAS las fichas', () => {
-  const publicadas = ['sentadilla-barra'];
-  const todas = new Set([...publicadas, 'estiramiento-flexor-cadera']);
-  const datos = { ...vacio(), favoritos: ['sentadilla-barra', 'estiramiento-flexor-cadera', 'fantasma'] };
-  assert.deepEqual(limpiar(datos, todas).favoritos, ['sentadilla-barra', 'estiramiento-flexor-cadera']);
-  // Con solo las publicadas se perdería: es la trampa que evita armar idsCatalogo desde TODAS.
-  assert.deepEqual(limpiar(datos, new Set(publicadas)).favoritos, ['sentadilla-barra']);
+test('limpiar conserva los favoritos de movilidad, y nunca toca las series', () => {
+  // idsCatalogo (almacen.ts) sale de TODAS las fichas del catálogo, movilidad incluida: si saliera de
+  // las de fuerza solamente, limpiar() quitaría en la siguiente carga el favorito de un estiramiento.
+  // Las series no dependen de ello: son historial y no se borran aunque la ficha desaparezca.
+  const catalogo = new Set(['sentadilla-barra', 'estiramiento-flexor-cadera']);
+  const datos = {
+    ...vacio(),
+    favoritos: ['sentadilla-barra', 'estiramiento-flexor-cadera', 'fantasma'],
+    series: [
+      { id: 's1', ejercicio: 'estiramiento-flexor-cadera', fecha: '2026-10-18', creada: 1, segundos: 30 },
+      { id: 's2', ejercicio: 'fantasma', fecha: '2026-10-18', creada: 2, segundos: 30 },
+    ],
+  };
+  const limpio = limpiar(datos, catalogo);
+  assert.deepEqual(limpio.favoritos, ['sentadilla-barra', 'estiramiento-flexor-cadera']);
+  assert.deepEqual(limpio.series.map((s) => s.id), ['s1', 's2']);
+  // Con solo las de fuerza se perdería el favorito: es la trampa.
+  assert.deepEqual(limpiar(datos, new Set(['sentadilla-barra'])).favoritos, ['sentadilla-barra']);
+});
+
+test('una serie de movilidad por segundos sobrevive a migrar, y lleva sus segundos sin repeticiones', () => {
+  const crudo = { version: 1, favoritos: [], series: [{ id: 's1', ejercicio: 'estiramiento-flexor-cadera', fecha: '2026-10-18', creada: 1, segundos: 45 }] };
+  const [s] = migrar(crudo).series;
+  assert.equal(s.segundos, 45);
+  assert.equal(s.reps, undefined);
+  assert.equal(s.peso, undefined);
 });

@@ -46,6 +46,14 @@ test('el progreso cuenta las series de hoy de cada ejercicio, en el orden que se
   assert.deepEqual([remo.hechas, remo.completo], [3, true]);
 });
 
+test('el progreso de una rutina con movilidad cuenta UNA serie por los dos lados', () => {
+  const dia = { nombre: 'Movilidad', ejercicios: [{ ejercicio: 'estiramiento-flexor-cadera', series: 2, min: 30, max: 45 }, { ejercicio: 'libro-abierto-toracico', series: 1, min: 8, max: 10 }] };
+  const hoy = [{ ejercicio: 'estiramiento-flexor-cadera', segundos: 40 }, { ejercicio: 'estiramiento-flexor-cadera', segundos: 40 }, { ejercicio: 'libro-abierto-toracico', reps: 10 }];
+  const [flexor, libro] = progreso(dia, hoy);
+  assert.deepEqual([flexor.hechas, flexor.completo], [2, true]);
+  assert.deepEqual([libro.hechas, libro.completo], [1, true]);
+});
+
 test('el plan de hoy se valida', () => {
   assert.deepEqual(normalizarPlan({ fecha: '2026-09-24', rutina: 'r1', dia: 1 }), { fecha: '2026-09-24', rutina: 'r1', dia: 1 });
   assert.equal(normalizarPlan({ fecha: 'hoy', rutina: 'r1', dia: 1 }), null);

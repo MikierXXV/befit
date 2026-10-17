@@ -6,7 +6,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { actividad, grado, lunesDe, seriesPorGrupo, seriesPorMusculo, sumarDias } from '../src/app/progreso.js';
+import { actividad, deFuerza, grado, lunesDe, seriesPorGrupo, seriesPorMusculo, sumarDias } from '../src/app/progreso.js';
 
 let n = 0;
 const serie = (ejercicio, fecha) => ({ id: `s${(n += 1)}`, ejercicio, fecha, creada: n, reps: 8 });
@@ -66,4 +66,28 @@ test('la actividad va por semanas de lunes a domingo, y el futuro no cuenta como
   assert.equal(semanas[1][1].series, 2);
   assert.equal(semanas[1][3].fecha, '2026-09-24');
   assert.equal(semanas[1][4], null);
+});
+
+const CATEGORIAS = { press: 'fuerza', estira: 'movilidad' };
+const categoriaDe = (e) => CATEGORIAS[e];
+
+test('la movilidad no suma al volumen por músculo ni por patrón', () => {
+  MUSCULOS.estira = { principal: ['isquiotibiales'], sinergista: ['gemelos'] };
+  const series = [serie('press', '2026-09-22'), serie('estira', '2026-09-22'), serie('estira', '2026-09-23')];
+  const r = seriesPorMusculo(series, (e) => MUSCULOS[e], '2026-09-21', '2026-09-27', categoriaDe);
+  assert.deepEqual(r, { pectoral: 1, triceps: 0.5, deltoides_anterior: 0.5, abdomen: 0.25 });
+  // Sin la categoría, todo cuenta: es el comportamiento de antes.
+  assert.equal(seriesPorMusculo(series, (e) => MUSCULOS[e], '2026-09-21', '2026-09-27').isquiotibiales, 2);
+  const grupos = { press: 'empuje-horizontal', estira: 'movilidad' };
+  assert.deepEqual(seriesPorGrupo(series, (e) => grupos[e], '2026-09-21', '2026-09-27', categoriaDe), { 'empuje-horizontal': 1 });
+});
+
+test('deFuerza deja fuera la movilidad, y un ejercicio desconocido cuenta como fuerza', () => {
+  const series = [serie('press', '2026-09-22'), serie('estira', '2026-09-22'), serie('desconocido', '2026-09-22')];
+  assert.deepEqual(deFuerza(series, categoriaDe).map((s) => s.ejercicio), ['press', 'desconocido']);
+});
+
+test('la actividad cuenta los días de movilidad: el calendario de actividad no mira la categoría', () => {
+  const semanas = actividad([serie('estira', '2026-09-22')], '2026-09-24', 1);
+  assert.equal(semanas[0][1].series, 1);
 });

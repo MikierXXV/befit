@@ -315,6 +315,27 @@ for (const { coleccion, ruta, min, max } of reglas.rangos ?? []) {
   }
 }
 
+/* ------------------------------------------------------- 4c. condicionales -- */
+
+/*
+ * «Si el campo X vale V, exige estos campos (y estos valores)». El subconjunto de JSON Schema del
+ * motor no tiene if/then, y meter el caso a mano aquí iría contra la regla de que este guion sea
+ * genérico: lo que se exige vive en reglas.json. Ver `condicionales`.
+ */
+for (const { coleccion, si, exige = [], igual = {} } of reglas.condicionales ?? []) {
+  for (const idioma of IDIOMAS) {
+    for (const { datos: d, origen } of fichasDe(idioma, coleccion, 'condicionales')) {
+      if (d[si.campo] !== si.valor) continue;
+      for (const campo of exige) {
+        if (d[campo] === undefined) error(`[${idioma}] ${origen} → con ${si.campo} "${si.valor}" hace falta ${campo}`);
+      }
+      for (const [campo, valor] of Object.entries(igual)) {
+        if (d[campo] !== valor) error(`[${idioma}] ${origen} → con ${si.campo} "${si.valor}", ${campo} tiene que ser "${valor}" (es ${JSON.stringify(d[campo])})`);
+      }
+    }
+  }
+}
+
 /* ------------------------------------------------------------------ 5. citas -- */
 
 if (reglas.citas) {
