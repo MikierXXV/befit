@@ -302,3 +302,19 @@
   height: 0.3rem;
   background: var(--separador);
 }
+
+/* El lado que hace el maniquí, en una esquina del escenario. «Ver el otro lado» espeja el lienzo. */
+.figura .lienzo.espejo { transform: scaleX(-1); }
+.figura .lado-rotulo {
+  position: absolute;
+  top: var(--e3);
+  left: var(--e3);
+  padding: var(--e1) var(--e3);
+  border-radius: 999px;
+  background: var(--fondo-elevado);
+  color: var(--texto);
+  border: 1px solid var(--borde-interactivo);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  pointer-events: none;
+}

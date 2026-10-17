@@ -26,8 +26,11 @@ export interface Movimiento {
   /* En qué punto del ciclo se le ve mejor, para la imagen fija del catálogo. Por defecto el
      principio, que es lo que vale para casi todos; pero hay movimientos cuyo primer fotograma no
      dice nada —el press Pallof empieza con las manos pegadas al pecho, igual que estar de pie—. */
-  cartel?: { fase?: number; encuadre?: 'ciclo' | 'fase' };
+  cartel?: { fase?: number; encuadre?: 'ciclo' | 'fase' | 'cuerpo' };
   duracion: number;
+  /* Qué lado hace el maniquí: 'd' o 'i'. `lado_rotulo: 'brazo'` lo nombra como brazo. Sin él, no se rotula. */
+  lado?: 'd' | 'i';
+  lado_rotulo?: 'brazo';
   camara: { vista: Vista; detalle?: string; proporcion?: string };
   implementos?: Record<string, { tipo: string; [k: string]: unknown }>;
   poses: Array<{ t: number; etiqueta?: string; [k: string]: unknown }>;
@@ -157,6 +160,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
      * ficha la cámara sigue quieta todo el ciclo, que es lo que evita que se mueva al animar.
      */
     const soloFase = paraCartel && mov.cartel?.encuadre === 'fase';
+    // `cuerpo`: el cartel se encuadra por el maniquí y no por sus implementos. Una pared de 1,2 m
+    // delante del maniquí corría el centro hacia ella y lo dejaba medio fuera.
+    const soloCuerpo = paraCartel && mov.cartel?.encuadre === 'cuerpo';
     const fases = soloFase ? [mov.cartel?.fase ?? 0] : Array.from({ length: 8 }, (_, n) => n / 8);
     for (const f of fases) {
       posar(f);
@@ -175,7 +181,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
      *  - El cable de una polea, que llega hasta el anclaje: a metro y medio en el press Pallof y a
      *    dos metros y medio de altura en el jalón. Los carteles de los dos salían en blanco.
      */
-    for (const [nombre, malla] of Object.entries(mallas)) {
+    for (const [nombre, malla] of soloCuerpo ? [] : Object.entries(mallas)) {
       if ((mov.implementos?.[nombre]?.tipo) === 'barra') continue;
       for (const pieza of malla.children) {
         if (pieza.name !== 'cable') caja.expandByObject(pieza);
@@ -492,6 +498,8 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Obj
     muro.position.y = alto / 2;
     muro.castShadow = true;
     muro.receiveShadow = true;
+    // Delante del maniquí lo tapa entero: se hace translúcida cuando la cámara queda de ese lado.
+    muro.userData.despejable = true;
     g.add(muro);
   }
   return g;

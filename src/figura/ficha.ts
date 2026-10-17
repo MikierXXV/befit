@@ -138,6 +138,34 @@ export async function montarFigura(
   contenedor.querySelector('.musculos')!.insertAdjacentHTML('beforeend',
     `<p class="nota-roles">${t('figura.roles_origen')}</p>`);
 
+  /*
+   * El lado. El movimiento declara el que hace el maniquí (`lado`) y la ficha lo rotula; «ver el
+   * otro lado» espeja el lienzo con CSS, que es gratis y exacto, en vez de duplicar la animación.
+   */
+  if (mov.lado && !cartel) {
+    const rotulo = document.createElement('span');
+    rotulo.className = 'lado-rotulo';
+    rotulo.setAttribute('aria-live', 'polite');
+    contenedor.querySelector('.escenario')!.append(rotulo);
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.dataset.espejo = '';
+    boton.setAttribute('aria-pressed', 'false');
+    boton.textContent = t('figura.lado.otro');
+    const grupo = document.createElement('span');
+    grupo.className = 'grupo';
+    grupo.append(boton);
+    contenedor.querySelector('.controles')!.append(grupo);
+    const pintarLado = (espejo: boolean): void => {
+      const lado = espejo ? (mov.lado === 'd' ? 'i' : 'd') : mov.lado!;
+      rotulo.textContent = t(`figura.lado.${mov.lado_rotulo ? `${mov.lado_rotulo}_` : ''}${lado}`);
+      lienzo.classList.toggle('espejo', espejo);
+      boton.setAttribute('aria-pressed', String(espejo));
+    };
+    pintarLado(false);
+    boton.addEventListener('click', () => pintarLado(boton.getAttribute('aria-pressed') !== 'true'));
+  }
+
   let velocidad = 1;
   let pausado = cartel;
   // El cartel se saca del punto que el movimiento diga, no siempre del principio.

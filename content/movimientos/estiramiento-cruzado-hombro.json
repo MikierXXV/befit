@@ -2,6 +2,8 @@
   "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z.",
   "id": "estiramiento-cruzado-hombro",
   "duracion": 6,
+  "lado": "d",
+  "lado_rotulo": "brazo",
   "asimetria": 0,
   "respiracion": {
     "amplitud": 0.004,
@@ -12,7 +14,8 @@
     "proporcion": "16 / 10"
   },
   "cartel": {
-    "fase": 0.5
+    "fase": 0.5,
+    "encuadre": "fase"
   },
   "poses": [
     {
