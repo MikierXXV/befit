@@ -164,6 +164,17 @@
         "claro": "#9b2744",
         "oscuro": "#f19db2"
       }
+    },
+    {
+      "id": "movilidad",
+      "nombre": "Mobility",
+      "descripcion": "Stretching and moving through range: holding a position or repeating a controlled movement, without load.",
+      "orden": 16,
+      "descanso": 30,
+      "color_acento": {
+        "claro": "#1f6b34",
+        "oscuro": "#8cd9a2"
+      }
     }
   ]
 }

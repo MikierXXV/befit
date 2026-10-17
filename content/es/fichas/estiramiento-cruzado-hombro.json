@@ -1,0 +1,42 @@
+{
+  "id": "estiramiento-cruzado-hombro",
+  "grupo_id": "movilidad",
+  "orden": 1,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "borrador": true,
+  "nombre": "Estiramiento cruzado de hombro",
+  "resumen": "PENDIENTE-FUENTES: llevar un brazo cruzado por delante del pecho y sujetarlo con el otro para estirar la parte posterior del hombro, sin girar el tronco.",
+  "movimiento_id": "estiramiento-cruzado-hombro",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: de pie, estira un brazo cruzándolo por delante del pecho, a la altura del hombro.",
+    "PENDIENTE-FUENTES: sujeta el brazo con el antebrazo contrario, por encima del codo, y acércalo suavemente al pecho.",
+    "PENDIENTE-FUENTES: mantén 30 segundos respirando con calma, sin encoger el hombro, y cambia de lado."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: tirantez sí, dolor punzante no; si aparece, afloja la presión."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "deltoides_posterior"
+    ],
+    "sinergista": [
+      "trapecio_medio"
+    ],
+    "estabilizador": [
+      "serrato"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: los tiempos y el efecto del estiramiento estático sobre el rendimiento y las lesiones están por redactar con sus fuentes."
+}

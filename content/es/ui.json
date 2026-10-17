@@ -93,7 +93,15 @@
     "fuentes": "Fuentes",
     "matices": "Lo que no está tan claro",
     "descanso": "Descanso",
-    "descanso_valor": "{v} min"
+    "descanso_valor": "{v} min",
+    "pauta": "Pauta",
+    "pauta_reps": "{series} series de {rango} repeticiones",
+    "pauta_tiempo": "{series} series de {rango} s",
+    "precauciones": "Precauciones",
+    "lateralidad": {
+      "por_lado": "por lado",
+      "alterno": "alternando lados"
+    }
   },
   "favoritos": {
     "titulo": "Favoritos",
@@ -380,5 +388,12 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "Maniquí 3D de Quaternius (CC0) · Mapa muscular de body-muscles (Apache 2.0) · Tipografías Inter y Newsreader (SIL OFL)"
+  },
+  "muestra": {
+    "titulo": "Muestra de movilidad",
+    "entradilla": "Borradores para valorar el contenido y el maniquí. No forman parte del catálogo.",
+    "borrador": "Borrador · texto provisional",
+    "volver": "Volver a la muestra",
+    "vacio": "No hay borradores."
   }
 }

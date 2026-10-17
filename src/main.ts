@@ -14,7 +14,7 @@
 import './estilos/sitio.css';
 import './estilos/app.css';
 import { reloj } from './app/calculos.js';
-import { FICHAS, GRUPOS, cargarMovimiento, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, proporcionDe, valoresDe, type Ficha } from './app/contenido';
+import { FICHAS, GRUPOS, TODAS, cargarMovimiento, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, proporcionDe, valoresDe, type Ficha } from './app/contenido';
 import { suscribir } from './app/almacen';
 import { alternar, enlaceCompartir, esFavorito, favoritos, recibirDeEnlace } from './app/favoritos';
 import { alCambiarRuta, enlace, irA, rutaActual, type Ruta } from './app/rutas';
@@ -277,7 +277,8 @@ function cerrarPanel(): void {
  * acordarse de por dónde iba uno.
  */
 function vecinos(f: Ficha, ruta: Ruta): string {
-  const hermanas = FICHAS.filter((x) => x.grupo_id === f.grupo_id);
+  // Un borrador recorre solo a sus hermanos borradores: la muestra no se mezcla con el catálogo.
+  const hermanas = (f.borrador ? TODAS.filter((x) => x.borrador) : FICHAS).filter((x) => x.grupo_id === f.grupo_id);
   const n = hermanas.findIndex((x) => x.id === f.id);
   const anterior = hermanas[n - 1];
   const siguiente = hermanas[n + 1];
@@ -355,6 +356,14 @@ const botonFavorito = (f: Ficha): string => {
 
 /* ------------------------------------------------------------------ ficha -- */
 
+/** La dosis sugerida en palabras: «2 series de 30-45 s por lado». */
+function textoPauta(f: Ficha): string {
+  const p = f.pauta!;
+  const rango = p.min === p.max ? `${p.min}` : `${p.min}-${p.max}`;
+  const base = t(f.medida === 'tiempo' ? 'ficha.pauta_tiempo' : 'ficha.pauta_reps').replace('{series}', String(p.series)).replace('{rango}', rango);
+  return f.lateralidad && f.lateralidad !== 'ambos' ? `${base} ${t(`ficha.lateralidad.${f.lateralidad}`)}` : base;
+}
+
 async function pintarFicha(ruta: Ruta): Promise<void> {
   const f = fichaPorId(ruta.id!);
   if (!f) { irA({ vista: 'catalogo', filtros: {} }); return; }
@@ -372,8 +381,8 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
         y estaban a alturas distintas, una arriba del todo y la otra flotando junto al título.
       -->
       <div class="acciones">
-        <a class="boton" href="${enlace({ vista: 'catalogo', filtros: ruta.filtros })}">
-          <span class="icono" aria-hidden="true">←</span>${t('ficha.volver')}
+        <a class="boton" href="${enlace({ vista: f.borrador ? 'muestra' : 'catalogo', filtros: f.borrador ? {} : ruta.filtros })}">
+          <span class="icono" aria-hidden="true">←</span>${t(f.borrador ? 'muestra.volver' : 'ficha.volver')}
         </a>
         ${botonFavorito(f)}
       </div>
@@ -386,6 +395,7 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
       -->
       <div class="figura" ${proporcion ? `style="--proporcion-lienzo: ${proporcion}"` : ''}></div>
       <header>
+        ${f.borrador ? `<p class="borrador">${t('muestra.borrador')}</p>` : ''}
         <p class="grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
         <h1>${escapar(f.nombre)}</h1>
       </header>
@@ -403,6 +413,7 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
       <dl class="datos">
         ${f.material?.length ? `<div class="dato"><dt>${t('ficha.material')}</dt><dd>${f.material.map((m) => escapar(etiqueta('material', m))).join(', ')}</dd></div>` : ''}
         ${f.nivel ? `<div class="dato"><dt>${t('ficha.nivel')}</dt><dd>${escapar(etiqueta('nivel', f.nivel))}</dd></div>` : ''}
+        ${f.pauta ? `<div class="dato"><dt>${t('ficha.pauta')}</dt><dd>${escapar(textoPauta(f))}</dd></div>` : ''}
         <div class="dato"><dt>${t('ficha.descanso')}</dt><dd>${t('ficha.descanso_valor').replace('{v}', reloj(descansoDe(f)))}</dd></div>
       </dl>
       <!--
@@ -414,6 +425,8 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
       <section class="registro"></section>
       ${f.ejecucion?.length ? `<section><h2>${t('ficha.ejecucion')}</h2>
         <ol class="pasos">${f.ejecucion.map((p) => `<li>${escapar(p)}</li>`).join('')}</ol></section>` : ''}
+      ${f.precauciones?.length ? `<section class="precauciones"><h2>${t('ficha.precauciones')}</h2>
+        <ul>${f.precauciones.map((p) => `<li>${escapar(p)}</li>`).join('')}</ul></section>` : ''}
       ${f.matices ? `<section class="matices"><h2>${t('ficha.matices')}</h2><p>${escapar(f.matices)}</p></section>` : ''}
       ${f.fuentes?.length ? `<section class="fuentes"><h2>${t('ficha.fuentes')}</h2><ul>${f.fuentes.map(
         // Con el autor y el año a la vista: una fuente sin ellos obliga a abrir el enlace para saber
@@ -665,6 +678,13 @@ function pintarVista(ruta: Ruta): void {
       'entradilla' in montada && typeof montada.entradilla === 'string' ? montada.entradilla
         : ruta.compartida !== undefined ? t('rutinas.compartida_entradilla') : '',
     );
+  } else if (ruta.vista === 'muestra') {
+    // Sin enlace en la barra a propósito: se llega por la dirección. Ver docs/propuesta-movilidad.md §5.
+    ponerPortada(t('muestra.titulo'), t('muestra.entradilla'));
+    const borradores = TODAS.filter((f) => f.borrador);
+    sitio.innerHTML = borradores.length
+      ? `<ul class="rejilla" id="catalogo">${borradores.map((f, n) => tarjeta(f, n)).join('')}</ul>${aviso()}`
+      : `<div class="vacio" id="catalogo"><p>${t('muestra.vacio')}</p></div>${aviso()}`;
   } else if (ruta.vista === 'datos') {
     ponerPortada(t('datos.titulo'), t('datos.entradilla'));
     sitio.innerHTML = `<div class="tus-datos"></div>${aviso()}`;

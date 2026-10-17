@@ -90,7 +90,15 @@
     "fuentes": "Sources",
     "matices": "What is less settled",
     "descanso": "Rest",
-    "descanso_valor": "{v} min"
+    "descanso_valor": "{v} min",
+    "pauta": "Prescription",
+    "pauta_reps": "{series} sets of {rango} reps",
+    "pauta_tiempo": "{series} sets of {rango} s",
+    "precauciones": "Precautions",
+    "lateralidad": {
+      "por_lado": "per side",
+      "alterno": "alternating sides"
+    }
   },
   "favoritos": {
     "titulo": "Favourites",
@@ -376,5 +384,12 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "3D figure by Quaternius (CC0) · Muscle map from body-muscles (Apache 2.0) · Inter and Newsreader typefaces (SIL OFL)"
+  },
+  "muestra": {
+    "titulo": "Mobility preview",
+    "entradilla": "Drafts to judge the content and the mannequin. They are not part of the catalogue.",
+    "borrador": "Draft · placeholder text",
+    "volver": "Back to the preview",
+    "vacio": "There are no drafts."
   }
 }

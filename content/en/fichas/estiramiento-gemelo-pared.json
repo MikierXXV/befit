@@ -1,0 +1,42 @@
+{
+  "id": "estiramiento-gemelo-pared",
+  "grupo_id": "movilidad",
+  "orden": 4,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "borrador": true,
+  "nombre": "Wall calf stretch",
+  "resumen": "PENDIENTE-FUENTES: with the hands on a wall and one leg back, knee straight and heel down, lean forward to stretch the calf.",
+  "movimiento_id": "estiramiento-gemelo-pared",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: place your hands on a wall at chest height and step one leg back.",
+    "PENDIENTE-FUENTES: keep the back leg straight and the heel on the floor, feet pointing forward.",
+    "PENDIENTE-FUENTES: lean towards the wall until you feel a stretch in the calf, hold 30 seconds and switch sides."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: no bouncing and do not lift the back heel."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gemelos"
+    ],
+    "sinergista": [
+      "soleo"
+    ],
+    "estabilizador": [
+      "cuadriceps"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: the bent-knee variant (soleus) and the evidence are still to be written with sources."
+}

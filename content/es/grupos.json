@@ -164,6 +164,17 @@
         "claro": "#9b2744",
         "oscuro": "#f19db2"
       }
+    },
+    {
+      "id": "movilidad",
+      "nombre": "Movilidad",
+      "descripcion": "Estirar y movilizar: sostener una postura o repetir un gesto controlado para ganar recorrido, sin cargar peso.",
+      "orden": 16,
+      "descanso": 30,
+      "color_acento": {
+        "claro": "#1f6b34",
+        "oscuro": "#8cd9a2"
+      }
     }
   ]
 }

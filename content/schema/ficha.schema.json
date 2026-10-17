@@ -71,7 +71,7 @@
     },
     "musculos": {
       "type": "object",
-      "description": "Por rol, no por porcentaje. Un porcentaje de activación sugiere una precisión que la electromiografía no da.",
+      "description": "Por rol, no por porcentaje. Un porcentaje de activación sugiere una precisión que la electromiografía no da. En movilidad: principal = lo que se estira o moviliza; sinergista = lo que se estira de paso; estabilizador = lo que sostiene la postura.",
       "additionalProperties": false,
       "properties": {
         "principal": {
@@ -118,6 +118,69 @@
           }
         }
       }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "fuerza",
+        "movilidad"
+      ],
+      "description": "Sin el campo, fuerza. Lo que mira el volumen de progreso para no sumar movilidad como trabajo."
+    },
+    "modalidad": {
+      "type": "string",
+      "enum": [
+        "estatico",
+        "dinamico"
+      ],
+      "description": "Estático: se sostiene (medida tiempo). Dinámico: se repite controlado (medida reps)."
+    },
+    "lateralidad": {
+      "type": "string",
+      "enum": [
+        "ambos",
+        "por_lado",
+        "alterno"
+      ],
+      "description": "ambos: simétrico. por_lado: una serie es un lado y luego el otro. alterno: se alternan dentro de la serie."
+    },
+    "pauta": {
+      "type": "object",
+      "description": "Dosis sugerida; min y max en la unidad de `medida`, por lado si lateralidad no es `ambos`.",
+      "additionalProperties": false,
+      "required": [
+        "series",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "series": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "precauciones": {
+      "type": "array",
+      "description": "Avisos específicos del ejercicio, 1-4. El aviso genérico de salud sigue en el pie.",
+      "items": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 200
+      }
+    },
+    "borrador": {
+      "type": "boolean",
+      "description": "Solo para la muestra: fuera del catálogo, accesible por #/muestra y por enlace. Desaparece al publicar."
     }
   }
 }

@@ -1,0 +1,42 @@
+{
+  "id": "estiramiento-gemelo-pared",
+  "grupo_id": "movilidad",
+  "orden": 4,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "borrador": true,
+  "nombre": "Estiramiento de gemelo contra la pared",
+  "resumen": "PENDIENTE-FUENTES: con las manos en la pared y una pierna atrás con la rodilla estirada y el talón en el suelo, inclinarse hacia delante para estirar el gemelo.",
+  "movimiento_id": "estiramiento-gemelo-pared",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: apoya las manos en la pared a la altura del pecho y da un paso atrás con una pierna.",
+    "PENDIENTE-FUENTES: mantén la pierna de atrás estirada y el talón en el suelo, con los pies apuntando al frente.",
+    "PENDIENTE-FUENTES: inclina el cuerpo hacia la pared hasta notar tirantez en la pantorrilla, mantén 30 segundos y cambia de lado."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: sin rebotes y sin levantar el talón de atrás."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gemelos"
+    ],
+    "sinergista": [
+      "soleo"
+    ],
+    "estabilizador": [
+      "cuadriceps"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: la variante con la rodilla doblada (sóleo) y la evidencia están por redactar con sus fuentes."
+}

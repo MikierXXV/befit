@@ -11,7 +11,7 @@
  */
 
 export interface Ruta {
-  vista: 'catalogo' | 'ficha' | 'favoritos' | 'datos' | 'hoy' | 'rutinas' | 'rutina' | 'progreso' | 'calendario';
+  vista: 'catalogo' | 'ficha' | 'favoritos' | 'datos' | 'hoy' | 'rutinas' | 'rutina' | 'progreso' | 'calendario' | 'muestra';
   id?: string;
   /** En una rutina del visitante: su pantalla de edición. */
   editar?: boolean;
@@ -38,6 +38,7 @@ export function rutaActual(): Ruta {
 
   const partes = (camino ?? '').split('/').filter(Boolean);
   if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], filtros };
+  if (partes[0] === 'muestra') return { vista: 'muestra', filtros };
   if (partes[0] === 'datos') return { vista: 'datos', filtros };
   if (partes[0] === 'hoy') return { vista: 'hoy', id: partes[1], filtros };
   if (partes[0] === 'rutinas') return { vista: 'rutinas', filtros };

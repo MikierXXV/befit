@@ -83,7 +83,12 @@
       "nivel",
       "musculos",
       "medida",
-      "descanso"
+      "descanso",
+      "categoria",
+      "modalidad",
+      "lateralidad",
+      "pauta",
+      "borrador"
     ],
     "rutinas": [
       "nivel",
@@ -96,6 +101,12 @@
     {
       "coleccion": "rutinas",
       "ruta": "dias[].ejercicios[]",
+      "min": "min",
+      "max": "max"
+    },
+    {
+      "coleccion": "fichas",
+      "ruta": "pauta",
       "min": "min",
       "max": "max"
     }

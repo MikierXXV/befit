@@ -110,3 +110,12 @@ test('una rutina estropeada no entra, y las demás sí', () => {
   const datos = migrar({ rutinas: [{ id: 'r1', nombre: 'Buena', dias: [{ nombre: 'A', ejercicios: [] }] }, { id: 'r2', nombre: 'Sin días', dias: [] }, 'basura'] });
   assert.deepEqual(datos.rutinas.map((r) => r.id), ['r1']);
 });
+
+test('un favorito en una ficha borrador sobrevive a limpiar si el catálogo se arma con TODAS las fichas', () => {
+  const publicadas = ['sentadilla-barra'];
+  const todas = new Set([...publicadas, 'estiramiento-flexor-cadera']);
+  const datos = { ...vacio(), favoritos: ['sentadilla-barra', 'estiramiento-flexor-cadera', 'fantasma'] };
+  assert.deepEqual(limpiar(datos, todas).favoritos, ['sentadilla-barra', 'estiramiento-flexor-cadera']);
+  // Con solo las publicadas se perdería: es la trampa que evita armar idsCatalogo desde TODAS.
+  assert.deepEqual(limpiar(datos, new Set(publicadas)).favoritos, ['sentadilla-barra']);
+});

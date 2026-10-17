@@ -1522,3 +1522,8 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .tu-semana > .campo { max-width: 24rem; margin-bottom: var(--e4); }
 .semana-dias { list-style: none; margin: 0 0 var(--e4); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--e3); }
 .semana-dias label::first-letter { text-transform: uppercase; }
+
+/* La muestra de movilidad: borradores fuera del catálogo. */
+.borrador { margin: 0 0 var(--e2); font-size: var(--t-pequeno); font-weight: 600; color: var(--texto-secundario); }
+.precauciones ul { margin: 0; padding-left: var(--e6); }
+.precauciones li + li { margin-top: var(--e1); }

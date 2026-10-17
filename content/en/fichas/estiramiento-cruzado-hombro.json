@@ -1,0 +1,42 @@
+{
+  "id": "estiramiento-cruzado-hombro",
+  "grupo_id": "movilidad",
+  "orden": 1,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "borrador": true,
+  "nombre": "Cross-body shoulder stretch",
+  "resumen": "PENDIENTE-FUENTES: bring one arm across the chest and hold it with the other to stretch the back of the shoulder without turning the trunk.",
+  "movimiento_id": "estiramiento-cruzado-hombro",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: standing, extend one arm across the chest at shoulder height.",
+    "PENDIENTE-FUENTES: hold it with the opposite forearm, above the elbow, and draw it gently towards the chest.",
+    "PENDIENTE-FUENTES: hold for 30 seconds breathing calmly, without shrugging, then switch sides."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: feeling a stretch is fine, sharp pain is not; if it appears, ease off."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "deltoides_posterior"
+    ],
+    "sinergista": [
+      "trapecio_medio"
+    ],
+    "estabilizador": [
+      "serrato"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: the timing and the effect of static stretching on performance and injury are still to be written with sources."
+}

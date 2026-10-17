@@ -1,0 +1,44 @@
+{
+  "id": "libro-abierto-toracico",
+  "grupo_id": "movilidad",
+  "orden": 2,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "borrador": true,
+  "nombre": "Libro abierto torácico",
+  "resumen": "PENDIENTE-FUENTES: tumbado de lado con las rodillas dobladas, abrir el brazo de arriba hacia el otro lado girando la parte alta de la espalda.",
+  "movimiento_id": "libro-abierto-toracico",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: túmbate de lado con caderas y rodillas dobladas y los brazos estirados al frente, palma con palma.",
+    "PENDIENTE-FUENTES: abre el brazo de arriba como la tapa de un libro, siguiéndolo con la mirada, sin separar las rodillas.",
+    "PENDIENTE-FUENTES: vuelve despacio al punto de partida. Haz 8-10 repeticiones y cambia de lado."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: gira solo hasta donde puedas sin que las rodillas se separen o la zona lumbar se arquee."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "trapecio_medio",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "gluteo_medio"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: la evidencia sobre la movilidad torácica y su efecto está por redactar con sus fuentes."
+}

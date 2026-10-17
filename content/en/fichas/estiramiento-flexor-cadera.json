@@ -1,0 +1,43 @@
+{
+  "id": "estiramiento-flexor-cadera",
+  "grupo_id": "movilidad",
+  "orden": 3,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 45
+  },
+  "borrador": true,
+  "nombre": "Half-kneeling hip flexor stretch",
+  "resumen": "PENDIENTE-FUENTES: in a half-kneeling position, shift the hips forward with the glute squeezed to stretch the front of the hip of the back leg.",
+  "movimiento_id": "estiramiento-flexor-cadera",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: kneel on one knee with the front foot flat on the floor.",
+    "PENDIENTE-FUENTES: squeeze the glute of the back leg and shift the hips forward, trunk upright.",
+    "PENDIENTE-FUENTES: hold for 30 to 45 seconds breathing calmly, then switch sides."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: if the supporting knee hurts, put a folded towel under it."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "flexores_cadera"
+    ],
+    "sinergista": [
+      "cuadriceps"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "abdomen"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: the timing and the effect of static stretching are still to be written with sources."
+}

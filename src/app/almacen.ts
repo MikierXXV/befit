@@ -17,13 +17,13 @@
  * página en blanco por no poder leer una lista.
  */
 
-import { FICHAS } from './contenido';
+import { TODAS } from './contenido';
 import { fusionar, leerExportado, limpiar, migrar, paraExportar, vacio, type Datos } from './datos.js';
 
 const CLAVE = 'befit.datos.v1';
 const CLAVE_VIEJA = 'favoritos';
 
-const idsCatalogo = new Set(FICHAS.map((f) => f.id));
+const idsCatalogo = new Set(TODAS.map((f) => f.id));
 const oyentes = new Set<(d: Datos) => void>();
 
 function leerJson(clave: string): unknown {

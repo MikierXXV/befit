@@ -1,0 +1,44 @@
+{
+  "id": "libro-abierto-toracico",
+  "grupo_id": "movilidad",
+  "orden": 2,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "borrador": true,
+  "nombre": "Thoracic open book",
+  "resumen": "PENDIENTE-FUENTES: lying on one side with the knees bent, open the top arm towards the other side by rotating the upper back.",
+  "movimiento_id": "libro-abierto-toracico",
+  "ejecucion": [
+    "PENDIENTE-FUENTES: lie on your side with hips and knees bent and both arms straight in front, palms together.",
+    "PENDIENTE-FUENTES: open the top arm like the cover of a book, following it with your eyes, keeping the knees together.",
+    "PENDIENTE-FUENTES: return slowly to the start. Do 8-10 repetitions and switch sides."
+  ],
+  "precauciones": [
+    "PENDIENTE-FUENTES: rotate only as far as you can without the knees separating or the lower back arching."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "trapecio_medio",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "gluteo_medio"
+    ]
+  },
+  "matices": "PENDIENTE-FUENTES: the evidence on thoracic mobility and its effect is still to be written with sources."
+}
