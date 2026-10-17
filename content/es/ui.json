@@ -148,7 +148,9 @@
       "piernas arriba": "Piernas arriba",
       "tumbado": "Tumbado",
       "giro": "Giro",
-      "toque": "Toque"
+      "toque": "Toque",
+      "estiramiento": "estiramiento",
+      "cerrado": "cerrado"
     },
     "sin_3d": "Tu navegador no puede mostrar el maniquí. Los pasos de ejecución están debajo.",
     "lado": {
