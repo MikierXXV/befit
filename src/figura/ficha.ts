@@ -115,7 +115,8 @@ export async function montarFigura(
   visor.cargar(mov);
 
   const grupoVistas = contenedor.querySelector('.vistas')!;
-  let vista: Vista = (parametros.get('vista') as Vista) ?? mov.camara.vista;
+  // El cartel puede pedir su propia vista: un cuerpo tumbado, de tres cuartos, sale ancho y diminuto en un cartel vertical.
+  let vista: Vista = (cartel && mov.cartel?.vista) || (parametros.get('vista') as Vista) || mov.camara.vista;
   // Se conserva el rótulo del grupo al rellenarlo con los botones de vista.
   const segmentoVistas = grupoVistas.querySelector('.segmentado')!;
   segmentoVistas.replaceChildren(...vistasDe(mov).map((v) => {

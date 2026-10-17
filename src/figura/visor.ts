@@ -26,7 +26,7 @@ export interface Movimiento {
   /* En qué punto del ciclo se le ve mejor, para la imagen fija del catálogo. Por defecto el
      principio, que es lo que vale para casi todos; pero hay movimientos cuyo primer fotograma no
      dice nada —el press Pallof empieza con las manos pegadas al pecho, igual que estar de pie—. */
-  cartel?: { fase?: number; encuadre?: 'ciclo' | 'fase' | 'cuerpo' };
+  cartel?: { vista?: Vista; fase?: number; encuadre?: 'ciclo' | 'fase' | 'cuerpo' };
   duracion: number;
   /* Qué lado hace el maniquí: 'd' o 'i'. `lado_rotulo: 'brazo'` lo nombra como brazo. Sin él, no se rotula. */
   lado?: 'd' | 'i';

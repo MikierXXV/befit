@@ -33,13 +33,6 @@
       "intermedio": "Intermediate",
       "avanzado": "Advanced"
     },
-    "lado": {
-      "d": "Right side",
-      "i": "Left side",
-      "brazo_d": "Right arm",
-      "brazo_i": "Left arm",
-      "otro": "See the other side"
-    },
     "musculos": {
       "pectoral": "Chest",
       "deltoides_anterior": "Front delt",
@@ -159,7 +152,12 @@
     "sin_3d": "Your browser can't show the figure. The step-by-step is below.",
     "lado": {
       "frente": "Front",
-      "espalda": "Back"
+      "espalda": "Back",
+      "d": "Right side",
+      "i": "Left side",
+      "brazo_d": "Right arm",
+      "brazo_i": "Left arm",
+      "otro": "See the other side"
     },
     "sin_destacados": "no muscles highlighted",
     "roles_origen": "The roles describe the movement as technique manuals define it. They are not a measurement of how much each muscle works: that depends on the variant, the load and how it is measured.",

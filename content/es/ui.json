@@ -35,13 +35,6 @@
       "avanzado": "Avanzado"
     },
     "$comment": "Los nombres de los músculos los pone el MÓDULO, no el proyecto: el vocabulario (ZONAS en src/figura/musculos.ts) es suyo, y si cada proyecto los nombrara por su cuenta, dos proyectos llamarían distinto al mismo músculo y las traducciones se harían dos veces.",
-    "lado": {
-      "d": "Lado derecho",
-      "i": "Lado izquierdo",
-      "brazo_d": "Brazo derecho",
-      "brazo_i": "Brazo izquierdo",
-      "otro": "Ver el otro lado"
-    },
     "musculos": {
       "pectoral": "Pectoral",
       "deltoides_anterior": "Deltoides anterior",
@@ -163,7 +156,12 @@
     "sin_3d": "Tu navegador no puede mostrar el maniquí. Los pasos de ejecución están debajo.",
     "lado": {
       "frente": "De frente",
-      "espalda": "De espalda"
+      "espalda": "De espalda",
+      "d": "Lado derecho",
+      "i": "Lado izquierdo",
+      "brazo_d": "Brazo derecho",
+      "brazo_i": "Brazo izquierdo",
+      "otro": "Ver el otro lado"
     },
     "sin_destacados": "sin músculos destacados",
     "roles_origen": "Los roles describen el gesto según los manuales de técnica. No son una medición de cuánto trabaja cada músculo: eso depende de la variante, de la carga y de cómo se mida.",

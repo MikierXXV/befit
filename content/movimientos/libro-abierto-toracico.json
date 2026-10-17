@@ -15,6 +15,7 @@
     "proporcion": "16 / 9"
   },
   "cartel": {
+    "vista": "frontal",
     "fase": 0.5,
     "encuadre": "fase"
   },
