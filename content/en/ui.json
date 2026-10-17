@@ -134,6 +134,7 @@
       "estabilizador": "Holds the position"
     },
     "etapas": {
+      "inicio": "Start",
       "sostener": "Hold",
       "arriba": "Top",
       "abajo": "Bottom",

@@ -1,7 +1,12 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), no detrás como en la sentadilla. Estático: de pie cerca de la pared con las manos en ella, se da un paso atrás con la pierna derecha (la de atrás, d), el talón queda en el suelo, y el cuerpo pivota sobre las manos hasta formar una línea del talón a la cabeza. Tobillo trasero: dorsiflexión ≈ 90° − 52° = 38°, dentro del rango. Las manos no las valida el validador (se ignoran en colisiones): su contacto con la pared se mira en la hoja.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), no detrás como en la sentadilla. Estático: de pie cerca de la pared con las manos en ella, se da un paso atrás con la pierna derecha (la de atrás, d), el talón queda en el suelo, y el cuerpo pivota sobre las manos hasta formar una línea del talón a la cabeza. Tronco a 40° (no 52°) para que la cabeza quede a la altura de los brazos y no colgando; la pelvis se acerca a la pared y el pie de atrás, con la pierna casi estirada, se acerca 9 cm. El validador mide el tobillo trasero. Las manos no las valida el validador (se ignoran en colisiones): su contacto con la pared se mira en la hoja.",
   "id": "estiramiento-gemelo-pared",
   "duracion": 6,
+  "lado": "d",
+  "cartel": {
+    "fase": 0.5,
+    "encuadre": "cuerpo"
+  },
   "asimetria": 0,
   "respiracion": {
     "amplitud": 0.004,
@@ -97,11 +102,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.766,
-          -0.18
+          0.78,
+          -0.13
         ],
         "orientacion": {
-          "inclinacion": 52
+          "inclinacion": 40
         }
       },
       "columna": {
@@ -146,7 +151,7 @@
           "objetivo": [
             -0.09,
             0.104,
-            -0.67
+            -0.58
           ],
           "rodilla_hacia": [
             0,

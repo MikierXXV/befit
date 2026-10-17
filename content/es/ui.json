@@ -138,6 +138,7 @@
     },
     "$comment_etapas": "Las etapas las nombra el movimiento, que es común a todos los idiomas: ahí van claves, no texto. Añadir una etapa nueva al movimiento obliga a traducirla aquí, y el validador de idiomas lo caza.",
     "etapas": {
+      "inicio": "Inicio",
       "sostener": "Sostener",
       "arriba": "Arriba",
       "abajo": "Abajo",
