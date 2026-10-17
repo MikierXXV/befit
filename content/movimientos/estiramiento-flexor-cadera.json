@@ -1,0 +1,195 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático: media rodilla, la cadera avanza con el glúteo de atrás apretado hasta estirar el frente de la cadera de la pierna de atrás.",
+  "id": "estiramiento-flexor-cadera",
+  "duracion": 4,
+  "asimetria": 0.2,
+  "respiracion": {
+    "amplitud": 0.004,
+    "ciclos": 1
+  },
+  "camara": {
+    "vista": "lateral"
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "lineal",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.46,
+          -0.1
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "hombro": {
+            "flexion": 2,
+            "abduccion": 7,
+            "rotacion": 0
+          },
+          "codo": {
+            "flexion": 6
+          },
+          "cierre": 0.9
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0.34
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.19,
+            -0.5
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "curva": "esfuerzo",
+      "etiqueta": "estirado",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.46,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": -8
+        }
+      },
+      "columna": {
+        "flexion": 8
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "hombro": {
+            "flexion": 2,
+            "abduccion": 7,
+            "rotacion": 0
+          },
+          "codo": {
+            "flexion": 6
+          },
+          "cierre": 0.9
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0.34
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.19,
+            -0.5
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    },
+    {
+      "t": 1,
+      "pelvis": {
+        "posicion": [
+          0,
+          0.46,
+          -0.1
+        ]
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "ambos": {
+          "hombro": {
+            "flexion": 2,
+            "abduccion": 7,
+            "rotacion": 0
+          },
+          "codo": {
+            "flexion": 6
+          },
+          "cierre": 0.9
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.11,
+            0.104,
+            0.34
+          ],
+          "rodilla_hacia": [
+            0.2,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.19,
+            -0.5
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    }
+  ]
+}
