@@ -11,7 +11,8 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "lateral"
+    "vista": "lateral",
+    "detalle": "mano_d"
   },
   "poses": [
     {
