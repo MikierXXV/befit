@@ -196,6 +196,17 @@ function calendario(cal: ReturnType<typeof actividad>, diasActivos: number): str
     const [a, m] = primero.fecha.split('-').map(Number) as [number, number];
     return new Intl.DateTimeFormat(idioma(), { month: 'short' }).format(new Date(a, m - 1, 1));
   });
+  /*
+   * Un rótulo de mes ocupa unas tres semanas de ancho en móvil: si dos caen más cerca («abr» en la
+   * primera columna y «may» en la segunda) se pisaban. Gana el posterior, que es el mes que empieza
+   * de verdad; el primero solo era el mes en que cae la primera semana.
+   */
+  const SEPARACION = 3;
+  for (let i = 0; i < meses.length; i++) {
+    if (!meses[i]) continue;
+    const siguiente = meses.findIndex((m, j) => j > i && m);
+    if (siguiente !== -1 && siguiente - i < SEPARACION) meses[i] = '';
+  }
   const resumen = t('progreso.actividad_resumen').replace('{dias}', numero(diasActivos)).replace('{semanas}', numero(SEMANAS));
   return `
     <div class="tabla-desplazable">
