@@ -9,8 +9,7 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "frontal",
-    "proporcion": "16 / 10"
+    "vista": "frontal"
   },
   "cartel": {
     "vista": "frontal",
