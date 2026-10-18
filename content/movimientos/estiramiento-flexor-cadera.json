@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático: media rodilla. Secuencia: de inicio, la pelvis bascula hacia atrás (retroversión, glúteo apretado) sin avanzar; después la cadera avanza hacia delante hasta que se estira el frente de la cadera de la pierna de atrás, con el tronco erguido (la inclinación de pelvis y columna se compensan, −14 + 14 = 0). La rodilla delantera queda sobre el tobillo sin pasarlo. Sostiene y vuelve al inicio.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático: media rodilla. Secuencia: de inicio, la pelvis bascula hacia atrás (retroversión, glúteo apretado) sin avanzar; después la cadera avanza hacia delante hasta que se estira el frente de la cadera de la pierna de atrás, con el tronco erguido (la inclinación de pelvis y columna se compensan, −14 + 14 = 0). La rodilla delantera queda sobre el tobillo sin pasarlo. Sostiene y vuelve al inicio. Las manos van a la cintura (objetivo que sigue a la pelvis): colgando rectas junto a la rodilla parecían de muñeco. El pie de delante, 3 cm más adelante, para que la rodilla no pase del tobillo al avanzar la cadera.",
   "id": "estiramiento-flexor-cadera",
   "duracion": 4,
   "lado": "d",
@@ -30,19 +30,21 @@
         "flexion": -10
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -4
       },
       "brazos": {
         "ambos": {
-          "hombro": {
-            "flexion": 2,
-            "abduccion": 10,
-            "rotacion": 0
-          },
-          "codo": {
-            "flexion": 6
-          },
-          "cierre": 0.9
+          "objetivo": [
+            0.275,
+            0.69,
+            -0.13
+          ],
+          "codo_hacia": [
+            1,
+            -0.1,
+            -0.5
+          ],
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -50,7 +52,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.34
+            0.37
           ],
           "rodilla_hacia": [
             0.2,
@@ -92,19 +94,21 @@
         "flexion": 12
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -4
       },
       "brazos": {
         "ambos": {
-          "hombro": {
-            "flexion": 2,
-            "abduccion": 10,
-            "rotacion": 0
-          },
-          "codo": {
-            "flexion": 6
-          },
-          "cierre": 0.9
+          "objetivo": [
+            0.275,
+            0.69,
+            -0.13
+          ],
+          "codo_hacia": [
+            1,
+            -0.1,
+            -0.5
+          ],
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -112,7 +116,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.34
+            0.37
           ],
           "rodilla_hacia": [
             0.2,
@@ -145,7 +149,7 @@
         "posicion": [
           0,
           0.46,
-          -0.03
+          -0.025
         ],
         "orientacion": {
           "inclinacion": -12
@@ -155,19 +159,21 @@
         "flexion": 12
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -4
       },
       "brazos": {
         "ambos": {
-          "hombro": {
-            "flexion": 2,
-            "abduccion": 10,
-            "rotacion": 0
-          },
-          "codo": {
-            "flexion": 6
-          },
-          "cierre": 0.9
+          "objetivo": [
+            0.275,
+            0.69,
+            -0.06
+          ],
+          "codo_hacia": [
+            1,
+            -0.1,
+            -0.5
+          ],
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -175,7 +181,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.34
+            0.37
           ],
           "rodilla_hacia": [
             0.2,
@@ -208,7 +214,7 @@
         "posicion": [
           0,
           0.46,
-          -0.03
+          -0.025
         ],
         "orientacion": {
           "inclinacion": -12
@@ -218,19 +224,21 @@
         "flexion": 12
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -4
       },
       "brazos": {
         "ambos": {
-          "hombro": {
-            "flexion": 2,
-            "abduccion": 10,
-            "rotacion": 0
-          },
-          "codo": {
-            "flexion": 6
-          },
-          "cierre": 0.9
+          "objetivo": [
+            0.275,
+            0.69,
+            -0.06
+          ],
+          "codo_hacia": [
+            1,
+            -0.1,
+            -0.5
+          ],
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -238,7 +246,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.34
+            0.37
           ],
           "rodilla_hacia": [
             0.2,
@@ -280,19 +288,21 @@
         "flexion": -10
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -4
       },
       "brazos": {
         "ambos": {
-          "hombro": {
-            "flexion": 2,
-            "abduccion": 10,
-            "rotacion": 0
-          },
-          "codo": {
-            "flexion": 6
-          },
-          "cierre": 0.9
+          "objetivo": [
+            0.275,
+            0.69,
+            -0.13
+          ],
+          "codo_hacia": [
+            1,
+            -0.1,
+            -0.5
+          ],
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -300,7 +310,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.34
+            0.37
           ],
           "rodilla_hacia": [
             0.2,
