@@ -110,12 +110,12 @@
         "posicion": [
           0,
           0.9,
-          0.07
+          0.1
         ]
       },
       "columna": {
         "flexion": 0,
-        "rotacion": 11
+        "rotacion": 16
       },
       "cuello": {
         "flexion": 0
@@ -148,7 +148,7 @@
           "objetivo": [
             0.11,
             0.104,
-            -0.03
+            0
           ],
           "rodilla_hacia": [
             0.1,
@@ -162,7 +162,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.25
+            0.31
           ],
           "rodilla_hacia": [
             -0.1,
@@ -182,12 +182,12 @@
         "posicion": [
           0,
           0.9,
-          0.12
+          0.2
         ]
       },
       "columna": {
         "flexion": 0,
-        "rotacion": 22
+        "rotacion": 18
       },
       "cuello": {
         "flexion": 0
@@ -220,7 +220,7 @@
           "objetivo": [
             0.11,
             0.104,
-            -0.03
+            0.04
           ],
           "rodilla_hacia": [
             0.1,
@@ -234,7 +234,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.25
+            0.36
           ],
           "rodilla_hacia": [
             -0.1,
@@ -253,12 +253,12 @@
         "posicion": [
           0,
           0.9,
-          0.07
+          0.1
         ]
       },
       "columna": {
         "flexion": 0,
-        "rotacion": 11
+        "rotacion": 16
       },
       "cuello": {
         "flexion": 0
@@ -291,7 +291,7 @@
           "objetivo": [
             0.11,
             0.104,
-            -0.03
+            0
           ],
           "rodilla_hacia": [
             0.1,
@@ -305,7 +305,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.25
+            0.31
           ],
           "rodilla_hacia": [
             -0.1,
