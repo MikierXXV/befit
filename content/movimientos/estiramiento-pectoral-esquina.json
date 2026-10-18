@@ -9,12 +9,11 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "frontal",
-    "proporcion": "16 / 10"
+    "vista": "frontal"
   },
   "cartel": {
     "fase": 0.5,
-    "encuadre": "fase"
+    "encuadre": "cuerpo"
   },
   "implementos": {
     "pared": {
