@@ -101,7 +101,13 @@ export const RANGOS = {
   'muneca.extension': [-80, 95],
   /* Desviación radial (negativa, hacia el pulgar) y cubital (positiva, hacia el meñique): unos 20° y 30° según la AAOS. Con la extensión, hace el círculo de muñeca. */
   'muneca.desviacion': [-20, 30],
-  'cadera.flexion': [-30, 130],
+  /*
+   * 140 arriba: es la flexión pasiva con la rodilla doblada de Kapandji (Fisiología articular, t. 2:
+   * activa 120°, pasiva más de 140°). En los estiramientos sentados la cadera llega por el peso del
+   * tronco, no por los flexores. Con 130 la mariposa no se podía inclinar: con las rodillas abiertas,
+   * la flexión ya arranca en ~100°, porque se mide como la proyección del muslo en el plano sagital.
+   */
+  'cadera.flexion': [-30, 140],
   'cadera.abduccion': [-30, 50],
   /*
    * Positivo es rotación externa (la espinilla, con la rodilla doblada, va hacia la línea media) y
