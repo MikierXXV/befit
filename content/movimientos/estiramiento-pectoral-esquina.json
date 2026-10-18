@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Marco de puerta o esquina a su derecha (−X): una jamba plana, con la cara hacia el cuerpo en x = −0,54. El brazo derecho va en «L» apoyado con el antebrazo vertical contra ella: muñeca fija en el mundo, codo a la altura del hombro y a 90°. En la fase «estiramiento» el cuerpo avanza y el tronco gira hacia la izquierda (+X, lejos de la jamba): el hombro pasa por delante de la muñeca y el brazo queda detrás del plano del pecho (abducción horizontal) sin moverse la mano. El pie del lado del brazo va adelantado.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Marco de puerta a su derecha (−X): una jamba cuya cara TRASERA (z ≈ 0,045, mirando al maniquí) es donde se apoya el antebrazo, y cuyo canto interior queda en x = −0,49. Antes el antebrazo iba contra la cara lateral de la jamba, paralela al avance: nada lo retenía al dar el paso más que el roce, y así no se estira el pectoral. Ahora el brazo derecho va en «L» (codo a 90° y a la altura del hombro) con antebrazo y palma planos contra esa cara, el codo en el canto y el pulgar rodeándolo (relajado, el pulgar del maniquí sobresale 3 cm de la palma y se metía en la madera). Los pies NO se mueven: el pie derecho empieza ya adelantado y en el estiramiento el peso pasa a él (rodilla delantera a ~20°), la pelvis avanza 6 cm y el tronco gira 15° hacia la izquierda, con el cuello girando 9° de vuelta para seguir mirando al frente. El hombro pasa así unos 11 cm por delante del marco con el codo quieto en él (unos 38° de abducción horizontal detrás del plano del pecho). Más giro o más avance saca el hombro de rango en el validador, y el codo despegaría del marco.",
   "id": "estiramiento-pectoral-esquina",
   "duracion": 6,
   "lado": "d",
@@ -19,12 +19,12 @@
     "pared": {
       "tipo": "pared",
       "posicion": [
-        -0.6,
+        -0.69,
         0,
-        0
+        0.105
       ],
-      "ancho": 0.12,
-      "grosor": 0.7,
+      "ancho": 0.4,
+      "grosor": 0.12,
       "alto": 2,
       "solido": true
     }
@@ -37,7 +37,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.9,
+          0.91,
           0
         ]
       },
@@ -46,20 +46,22 @@
         "rotacion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 0,
+        "rotacion": 0
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.46,
+            -0.5,
             1.69,
-            0
+            -0.01
           ],
           "codo_hacia": [
             -1,
             -1,
-            0
-          ]
+            -0.2
+          ],
+          "pronacion": 0
         },
         "i": {
           "hombro": {
@@ -76,7 +78,7 @@
           "objetivo": [
             0.11,
             0.104,
-            -0.03
+            -0.08
           ],
           "rodilla_hacia": [
             0.1,
@@ -90,7 +92,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.25
+            0.16
           ],
           "rodilla_hacia": [
             -0.1,
@@ -109,29 +111,31 @@
       "pelvis": {
         "posicion": [
           0,
-          0.9,
-          0.12
+          0.903,
+          0.06
         ]
       },
       "columna": {
         "flexion": 0,
-        "rotacion": 25
+        "rotacion": 15
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 0,
+        "rotacion": -9
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.46,
+            -0.5,
             1.69,
-            0
+            -0.01
           ],
           "codo_hacia": [
             -1,
             -1,
-            0.3
-          ]
+            -0.5
+          ],
+          "pronacion": 0
         },
         "i": {
           "hombro": {
@@ -148,7 +152,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.02
+            -0.08
           ],
           "rodilla_hacia": [
             0.1,
@@ -162,7 +166,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.34
+            0.16
           ],
           "rodilla_hacia": [
             -0.1,
@@ -180,29 +184,31 @@
       "pelvis": {
         "posicion": [
           0,
-          0.9,
-          0.12
+          0.903,
+          0.06
         ]
       },
       "columna": {
         "flexion": 0,
-        "rotacion": 25
+        "rotacion": 15
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 0,
+        "rotacion": -9
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.46,
+            -0.5,
             1.69,
-            0
+            -0.01
           ],
           "codo_hacia": [
             -1,
             -1,
-            0.3
-          ]
+            -0.5
+          ],
+          "pronacion": 0
         },
         "i": {
           "hombro": {
@@ -219,7 +225,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.02
+            -0.08
           ],
           "rodilla_hacia": [
             0.1,
@@ -233,7 +239,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.34
+            0.16
           ],
           "rodilla_hacia": [
             -0.1,
@@ -252,7 +258,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.9,
+          0.91,
           0
         ]
       },
@@ -261,20 +267,22 @@
         "rotacion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 0,
+        "rotacion": 0
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.46,
+            -0.5,
             1.69,
-            0
+            -0.01
           ],
           "codo_hacia": [
             -1,
             -1,
-            0
-          ]
+            -0.2
+          ],
+          "pronacion": 0
         },
         "i": {
           "hombro": {
@@ -291,7 +299,7 @@
           "objetivo": [
             0.11,
             0.104,
-            -0.03
+            -0.08
           ],
           "rodilla_hacia": [
             0.1,
@@ -305,7 +313,7 @@
           "objetivo": [
             -0.11,
             0.104,
-            0.25
+            0.16
           ],
           "rodilla_hacia": [
             -0.1,
