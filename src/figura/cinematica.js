@@ -119,7 +119,13 @@ export const RANGOS = {
    * interna.
    */
   'cadera.rotacion': [-45, 60],
-  'rodilla.flexion': [0, 155],
+  /*
+   * 160 arriba: la flexión PASIVA de rodilla (AAOS, Greene y Heckman, 1994: activa unos 135-140°,
+   * pasiva hasta unos 160°, cuando la pantorrilla topa con el muslo). Con 155 el estiramiento de
+   * cuádriceps de pie no llevaba el talón al glúteo con el muslo vertical: la espinilla quedaba a 27°
+   * de la vertical y el pie, en flexión plantar, salía hacia atrás como un pincho.
+   */
+  'rodilla.flexion': [0, 160],
   'tobillo.dorsiflexion': [-50, 40],
   /* Los dedos del pie doblan hasta unos 80° al apoyar sobre el metatarso; más es una lesión. */
   'dedos.flexion': [0, 85],
