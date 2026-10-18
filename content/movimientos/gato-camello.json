@@ -27,27 +27,31 @@
           -0.12
         ],
         "orientacion": {
-          "inclinacion": 88
+          "inclinacion": 85.5
         }
       },
       "columna": {
         "flexion": -20
       },
       "cuello": {
-        "flexion": -30
+        "flexion": -12
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
           "mano_plana": true,
           "cierre": 0
         },
@@ -55,13 +59,17 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             -0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
           "mano_plana": true,
           "cierre": 0
         }
@@ -109,27 +117,31 @@
           -0.12
         ],
         "orientacion": {
-          "inclinacion": 80
+          "inclinacion": 75.5
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": -10
+        "flexion": -5
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 4
+          },
           "mano_plana": true,
           "cierre": 0
         },
@@ -137,13 +149,17 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             -0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 4
+          },
           "mano_plana": true,
           "cierre": 0
         }
@@ -188,31 +204,35 @@
       "pelvis": {
         "posicion": [
           0,
-          0.5,
+          0.49,
           -0.12
         ],
         "orientacion": {
-          "inclinacion": 70
+          "inclinacion": 52.5
         }
       },
       "columna": {
         "flexion": 40
       },
       "cuello": {
-        "flexion": 45
+        "flexion": 35
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 15
+          },
           "mano_plana": true,
           "cierre": 0
         },
@@ -220,13 +240,17 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             -0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 15
+          },
           "mano_plana": true,
           "cierre": 0
         }
@@ -274,27 +298,31 @@
           -0.12
         ],
         "orientacion": {
-          "inclinacion": 80
+          "inclinacion": 75.5
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": -10
+        "flexion": -5
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 4
+          },
           "mano_plana": true,
           "cierre": 0
         },
@@ -302,13 +330,17 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             -0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 4
+          },
           "mano_plana": true,
           "cierre": 0
         }
@@ -356,27 +388,31 @@
           -0.12
         ],
         "orientacion": {
-          "inclinacion": 88
+          "inclinacion": 85.5
         }
       },
       "columna": {
         "flexion": -20
       },
       "cuello": {
-        "flexion": -30
+        "flexion": -12
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
           "mano_plana": true,
           "cierre": 0
         },
@@ -384,13 +420,17 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.4
           ],
           "codo_hacia": [
             -0.3,
             -1,
-            0
+            -0.4
           ],
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
           "mano_plana": true,
           "cierre": 0
         }
@@ -428,5 +468,8 @@
         }
       }
     }
-  ]
+  ],
+  "ritmo": {
+    "pelvis": 0.02
+  }
 }
