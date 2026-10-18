@@ -1,0 +1,70 @@
+{
+  "id": "estiramiento-aductores-mariposa",
+  "grupo_id": "movilidad",
+  "orden": 15,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Aductores en mariposa",
+  "resumen": "Sentado con las plantas de los pies juntas y las rodillas abiertas hacia los lados, inclinar el tronco hacia delante desde las caderas con la espalda larga para estirar la cara interna de los muslos.",
+  "movimiento_id": "estiramiento-aductores-mariposa",
+  "ejecucion": [
+    "Siéntate en el suelo con la espalda larga y las plantas de los pies juntas, los talones a una distancia cómoda de la ingle. Si la pelvis cae hacia atrás, siéntate sobre una manta doblada.",
+    "Deja caer las rodillas hacia los lados por su propio peso, sin empujarlas con los codos ni con las manos.",
+    "Inclina el tronco hacia delante desde las caderas, no desde la espalda, hasta notar tirantez en la cara interna de los muslos.",
+    "Mantén 30 segundos respirando con calma, sin rebotes, y haz dos series."
+  ],
+  "precauciones": [
+    "Con una distensión o una pubalgia aguda, no estires la zona.",
+    "Con una prótesis de cadera o una cirugía reciente de cadera, consulta antes.",
+    "Si la rodilla duele o queda colgando sin apoyo, pon un cojín debajo de cada una y acerca menos los pies; no empujes las rodillas con las manos.",
+    "Tirantez sí, dolor punzante en la ingle no; si hay hormigueo o adormecimiento en la pierna, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "aductores"
+    ],
+    "estabilizador": [
+      "erectores",
+      "abdomen"
+    ]
+  },
+  "matices": "No hay ensayo de esta postura: lo más cercano mide el rango de aductores con otro estiramiento. En 40 adultos sanos con poco rango, 60 s de estiramiento estático pasivo o activo dieron ganancias pequeñas (alrededor de 1°, frente a 0,6° del control), sin diferencias entre ellos y sin pérdida de fuerza isométrica (Fjerstad et al., 2018): no cabe esperar un cambio grande a corto plazo. Los 30 s son una pauta práctica compatible con las recomendaciones (60 s acumulados por ejercicio según el ACSM), no probada para este ejercicio; una guía de entrenamiento propone 15-30 s. Los aductores son un lugar frecuente de distensión inguinal en el deporte, pero no se afirma que estirar la prevenga: el consenso Delphi no lo recomienda. Sin prometer que mejore la postura.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of two static stretching procedures on hip adductor flexibility and strength",
+      "autor": "Fjerstad, Hammer, Hammer, Connolly, Lomond y O'Connor, Int J Exerc Sci, 2018",
+      "url": "https://doi.org/10.70252/zfuc8076"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    }
+  ]
+}

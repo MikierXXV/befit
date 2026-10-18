@@ -1,0 +1,68 @@
+{
+  "id": "noventa-noventa-cadera",
+  "grupo_id": "movilidad",
+  "orden": 13,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "alterno",
+  "pauta": {
+    "series": 2,
+    "min": 6,
+    "max": 8
+  },
+  "nombre": "90/90 hip switch",
+  "resumen": "Sitting on the floor with one leg in front and one to the side, both hips and knees at 90°, switch from one side to the other by rotating the hips with an upright torso.",
+  "ejecucion": [
+    "Sit on the floor with one leg in front, hip and knee at 90° and the shin across in front of you, and the other to the side, also at 90°, with the thigh and shin on the floor. Keep the torso upright; if the pelvis tips backwards, sit on a folded blanket.",
+    "Rotate both knees together to the other side, without using your hands if you can and with their help if you can't, until the legs swap positions: the one in front goes to the side and the other way round. Move the hips, not just the knees.",
+    "Make the switch slowly and in control, without dropping into it. On each side, if you have room to spare, you can lean the torso towards the front foot while keeping your back long.",
+    "Repeat 6 to 8 times in total, alternating sides, and do two sets."
+  ],
+  "precauciones": [
+    "With a hip replacement or recent hip surgery, check first: extreme flexion and rotation may be restricted.",
+    "If you feel a pinch in the groin (common in femoroacetabular impingement), do not force the range: use a more open or higher position.",
+    "The rotation comes from the hip: if the knee twists over a fixed foot or hurts, stop and reduce the range. Do not force internal rotation.",
+    "Feeling a stretch is fine, sharp pain is not; if you feel tingling or numbness in the leg, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gluteo_mayor",
+      "gluteo_medio"
+    ],
+    "sinergista": [
+      "aductores"
+    ],
+    "estabilizador": [
+      "abdomen",
+      "erectores"
+    ]
+  },
+  "matices": "No trial has tested this exercise: what is known about it comes from rehabilitation and training practice, not from an efficacy study, and no benefit figure comes from here. The closest thing is two hip external rotator stretches (figure 4 and a modified lunge), which in 30 adults did not add internal rotation range to a 10-minute warm-up (Bremner et al., 2015): this exercise is not claimed to gain it. There is also no proof that limited hip internal rotation causes injuries, and many people cannot reach the position passively: it is not a test to pass, and it can be done with the hands for support or sitting on a blanket. The 6-8 repetitions are a practical guideline, not a proven one. No claim that it improves posture or prevents injuries.",
+  "fuentes": [
+    {
+      "titulo": "The acute effect of hip external rotator stretches on hip internal rotation range of motion",
+      "autor": "Bremner, Girouard, Samuel, Turner, Santo and Mercer, Int J Exerc Sci, 2015",
+      "url": "https://doi.org/10.70252/IOJU9840"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

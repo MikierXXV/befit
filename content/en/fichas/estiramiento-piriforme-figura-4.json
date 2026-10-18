@@ -1,0 +1,70 @@
+{
+  "id": "estiramiento-piriforme-figura-4",
+  "grupo_id": "movilidad",
+  "orden": 14,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Figure-4 piriformis and glute stretch",
+  "resumen": "Lying on your back with one ankle over the opposite knee, pull the supporting thigh towards your chest with your hands until you feel a stretch in the glute of the crossed leg.",
+  "movimiento_id": "estiramiento-piriforme-figura-4",
+  "ejecucion": [
+    "Lie on your back with your knees bent and your feet on the floor. Cross your right ankle over your left thigh, just above the knee, and let the right knee fall outwards.",
+    "Bring the left thigh towards your chest holding it with your hands behind the thigh or on the shin, not by the knee, until you feel a stretch in the right glute. Keep your head down and your shoulders loose.",
+    "Hold for 30 seconds, breathing calmly, without bouncing and without lifting the pelvis off the floor. If you feel nothing, pull the thigh closer; if the top knee hurts, lower the foot.",
+    "Switch legs and do two sets per side."
+  ],
+  "precauciones": [
+    "With a hip replacement or hip surgery, do not do it without checking first.",
+    "If you feel a pinch in the groin (femoroacetabular impingement), do not push it. If the top knee hurts, lower the foot or rest the leg against a wall.",
+    "If lower back pain runs down the leg while doing it, stop: it is not a glute stretch.",
+    "Feeling a stretch is fine, sharp pain is not; if you feel tingling or numbness in the leg, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gluteo_mayor",
+      "gluteo_medio"
+    ],
+    "estabilizador": [
+      "abdomen"
+    ]
+  },
+  "matices": "A shear wave elastography study in 21 young men measured piriformis stiffness in 12 positions: it rises with more adduction and external rotation, peaking with external rotation, 110° of flexion and 40° of adduction; that is why the step asks to bring the thigh towards the chest rather than leaving the \"4\" flat. It measures stiffness, not pain or function. On the other hand, in 30 adults the figure 4 did not add internal rotation range to a 10-minute warm-up (Bremner et al., 2015): the muscle is stretched, but no acute change in range has been seen. \"Piriformis syndrome\" is a disputed diagnosis: this card neither diagnoses nor treats sciatica. The 30 s is a practical guideline compatible with the recommendations (60 s accumulated per exercise per ACSM), not proven for this exercise. No claim that it improves posture or prevents injuries.",
+  "fuentes": [
+    {
+      "titulo": "Effective stretching positions of the piriformis muscle evaluated using shear wave elastography",
+      "autor": "Itsuda, Yagi, Yanase, Umehara, Mukai and Ichihashi, J Sport Rehabil, 2024",
+      "url": "https://doi.org/10.1123/jsr.2023-0240"
+    },
+    {
+      "titulo": "The acute effect of hip external rotator stretches on hip internal rotation range of motion",
+      "autor": "Bremner, Girouard, Samuel, Turner, Santo and Mercer, Int J Exerc Sci, 2015",
+      "url": "https://doi.org/10.70252/IOJU9840"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "estiramiento-piriforme-figura-4",
+  "grupo_id": "movilidad",
+  "orden": 14,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Piriforme y glúteo en figura 4",
+  "resumen": "Tumbado boca arriba, con un tobillo sobre la rodilla contraria, acercar el muslo de apoyo al pecho con las manos hasta notar tirantez en el glúteo de la pierna cruzada.",
+  "movimiento_id": "estiramiento-piriforme-figura-4",
+  "ejecucion": [
+    "Túmbate boca arriba con las rodillas dobladas y los pies en el suelo. Cruza el tobillo derecho sobre el muslo izquierdo, justo encima de la rodilla, y deja caer la rodilla derecha hacia fuera.",
+    "Lleva el muslo izquierdo hacia el pecho cogiéndolo con las manos por detrás del muslo o por la espinilla, no por la rodilla, hasta notar tirantez en el glúteo derecho. Mantén la cabeza apoyada y los hombros sueltos.",
+    "Mantén 30 segundos respirando con calma, sin rebotes y sin levantar la pelvis del suelo. Si no sientes nada, acerca más el muslo; si molesta la rodilla de arriba, baja el pie.",
+    "Cambia de pierna y haz dos series por lado."
+  ],
+  "precauciones": [
+    "Con una prótesis de cadera o una cirugía de cadera, no lo hagas sin consultar antes.",
+    "Si notas un pinzamiento en la ingle (pinzamiento femoroacetabular), no insistas. Si la rodilla de arriba duele, baja el pie o apoya la pierna en la pared.",
+    "Si el dolor lumbar baja por la pierna al hacerlo, para: no es una tirantez de glúteo.",
+    "Tirantez sí, dolor punzante no; si hay hormigueo o adormecimiento en la pierna, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gluteo_mayor",
+      "gluteo_medio"
+    ],
+    "estabilizador": [
+      "abdomen"
+    ]
+  },
+  "matices": "Un estudio de elastografía en 21 varones jóvenes midió la rigidez del piriforme en 12 posiciones: sube con más aducción y rotación externa, con el máximo con rotación externa, 110° de flexión y 40° de aducción; por eso el paso pide acercar el muslo al pecho y no dejar el «4» plano. Mide rigidez, no dolor ni función. Por otro lado, en 30 adultos la figura 4 no añadió rango de rotación interna a un calentamiento de 10 minutos (Bremner et al., 2015): se estira el músculo, pero un cambio agudo de rango no se ha visto. «Síndrome del piriforme» es un diagnóstico discutido: esta ficha no diagnostica ni trata la ciática. Los 30 s son una pauta práctica compatible con las recomendaciones (60 s acumulados por ejercicio según el ACSM), no probada para este ejercicio. Sin prometer que mejore la postura ni que prevenga lesiones.",
+  "fuentes": [
+    {
+      "titulo": "Effective stretching positions of the piriformis muscle evaluated using shear wave elastography",
+      "autor": "Itsuda, Yagi, Yanase, Umehara, Mukai e Ichihashi, J Sport Rehabil, 2024",
+      "url": "https://doi.org/10.1123/jsr.2023-0240"
+    },
+    {
+      "titulo": "The acute effect of hip external rotator stretches on hip internal rotation range of motion",
+      "autor": "Bremner, Girouard, Samuel, Turner, Santo y Mercer, Int J Exerc Sci, 2015",
+      "url": "https://doi.org/10.70252/IOJU9840"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

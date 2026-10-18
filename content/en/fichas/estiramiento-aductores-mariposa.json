@@ -1,0 +1,70 @@
+{
+  "id": "estiramiento-aductores-mariposa",
+  "grupo_id": "movilidad",
+  "orden": 15,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Butterfly adductor stretch",
+  "resumen": "Sitting with the soles of your feet together and your knees open to the sides, lean the torso forward from the hips with a long back to stretch the inner thighs.",
+  "movimiento_id": "estiramiento-aductores-mariposa",
+  "ejecucion": [
+    "Sit on the floor with a long back and the soles of your feet together, heels at a comfortable distance from the groin. If the pelvis tips backwards, sit on a folded blanket.",
+    "Let your knees fall to the sides under their own weight, without pushing them with your elbows or hands.",
+    "Lean the torso forward from the hips, not from the back, until you feel a stretch in the inner thighs.",
+    "Hold for 30 seconds, breathing calmly and without bouncing, and do two sets."
+  ],
+  "precauciones": [
+    "With an acute strain or groin pain (pubalgia), do not stretch the area.",
+    "With a hip replacement or recent hip surgery, check first.",
+    "If a knee hurts or hangs unsupported, put a cushion under each one and bring the feet in less; do not push the knees with your hands.",
+    "Feeling a stretch is fine, sharp groin pain is not; if you feel tingling or numbness in the leg, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "aductores"
+    ],
+    "estabilizador": [
+      "erectores",
+      "abdomen"
+    ]
+  },
+  "matices": "No trial has tested this position: the closest thing measures adductor range with a different stretch. In 40 healthy adults with limited range, 60 s of passive or active static stretching gave small gains (about 1°, versus 0.6° in the control), with no difference between them and no loss of isometric strength (Fjerstad et al., 2018): do not expect a large change in the short term. The 30 s is a practical guideline compatible with the recommendations (60 s accumulated per exercise per ACSM), not proven for this exercise; a training guide suggests 15-30 s. The adductors are a frequent site of groin strains in sport, but it is not claimed that stretching prevents them: the Delphi consensus does not recommend it. No claim that it improves posture.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of two static stretching procedures on hip adductor flexibility and strength",
+      "autor": "Fjerstad, Hammer, Hammer, Connolly, Lomond and O'Connor, Int J Exerc Sci, 2018",
+      "url": "https://doi.org/10.70252/zfuc8076"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    }
+  ]
+}

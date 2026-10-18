@@ -1,0 +1,73 @@
+{
+  "id": "estiramiento-isquios-tumbado",
+  "grupo_id": "movilidad",
+  "orden": 16,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Isquiotibiales tumbado",
+  "resumen": "Tumbado boca arriba, subir una pierna con la rodilla casi estirada y sujetarla por detrás del muslo, o apoyarla en una pared, hasta notar tirantez en la parte de atrás del muslo.",
+  "movimiento_id": "estiramiento-isquios-tumbado",
+  "ejecucion": [
+    "Túmbate boca arriba con una rodilla doblada y el pie en el suelo. Sube la otra pierna con la rodilla casi estirada, no bloqueada.",
+    "Sujétala con las manos por detrás del muslo (o apoya el talón en una pared) y acércala al pecho hasta notar tirantez en la parte de atrás del muslo, sin levantar la pelvis del suelo.",
+    "Mantén 30 segundos respirando con calma, sin rebotes. Si la tirantez baja por la pantorrilla o el pie, dobla un poco más la rodilla.",
+    "Cambia de pierna y haz dos series por lado."
+  ],
+  "precauciones": [
+    "Con una distensión reciente de isquios, no estires; con dolor en el isquion al sentarte (tendinopatía proximal), evita las posturas con mucha flexión de cadera.",
+    "No tires de la pantorrilla o del pie con la rodilla bloqueada: con ciática o sensación de tirón de nervio, dobla un poco la rodilla.",
+    "Si el dolor lumbar baja por la pierna o hay hormigueo, para.",
+    "Tirantez sí, dolor punzante no; no rebotes."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "isquiotibiales"
+    ],
+    "sinergista": [
+      "gemelos"
+    ],
+    "estabilizador": [
+      "cuadriceps",
+      "abdomen"
+    ]
+  },
+  "matices": "Es el ejercicio mejor respaldado del lote: una revisión con metaanálisis de 19 estudios en jóvenes sanos encontró que el estiramiento estático mejora la flexibilidad de los isquios frente al control (Medeiros et al., 2016). En 57 adultos con isquios cortos, 30 y 60 s ganaron más rango que 15 s o nada, sin diferencia entre 30 y 60 s tras 6 semanas (Bandy e Irion, 1994); de ahí los 30 s. Ese estudio no usa esta postura exacta. Parte del rango ganado puede ser mayor tolerancia al estiramiento y no más longitud del músculo, una hipótesis habitual que aquí no se ha comprobado. Estático antes de un esprint resta rendimiento (Behm et al., 2016): mejor después. No se afirma que prevenga distensiones (el consenso Delphi no lo recomienda) ni que mejore la postura.",
+  "fuentes": [
+    {
+      "titulo": "Influence of static stretching on hamstring flexibility in healthy young adults: systematic review and meta-analysis",
+      "autor": "Medeiros, Cini, Sbruzzi y Lima, Physiother Theory Pract, 2016",
+      "url": "https://doi.org/10.1080/09593985.2016.1204401"
+    },
+    {
+      "titulo": "The effect of time on static stretch on the flexibility of the hamstring muscles",
+      "autor": "Bandy e Irion, Phys Ther, 1994",
+      "url": "https://doi.org/10.1093/ptj/74.9.845"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

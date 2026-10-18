@@ -1,0 +1,73 @@
+{
+  "id": "estiramiento-isquios-tumbado",
+  "grupo_id": "movilidad",
+  "orden": 16,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Supine hamstring stretch",
+  "resumen": "Lying on your back, raise one leg with the knee almost straight and hold it behind the thigh, or rest it on a wall, until you feel a stretch at the back of the thigh.",
+  "movimiento_id": "estiramiento-isquios-tumbado",
+  "ejecucion": [
+    "Lie on your back with one knee bent and the foot on the floor. Raise the other leg with the knee almost straight, not locked.",
+    "Hold it with your hands behind the thigh (or rest the heel on a wall) and bring it towards your chest until you feel a stretch at the back of the thigh, without lifting the pelvis off the floor.",
+    "Hold for 30 seconds, breathing calmly, without bouncing. If the stretch runs down the calf or foot, bend the knee a little more.",
+    "Switch legs and do two sets per side."
+  ],
+  "precauciones": [
+    "With a recent hamstring strain, do not stretch; with pain at the sit bone when sitting (proximal tendinopathy), avoid positions with a lot of hip flexion.",
+    "Do not pull on the calf or foot with a locked knee: with sciatica or a nerve-tug sensation, bend the knee a little.",
+    "If lower back pain runs down the leg or you feel tingling, stop.",
+    "Feeling a stretch is fine, sharp pain is not; do not bounce."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "isquiotibiales"
+    ],
+    "sinergista": [
+      "gemelos"
+    ],
+    "estabilizador": [
+      "cuadriceps",
+      "abdomen"
+    ]
+  },
+  "matices": "This is the best-supported exercise in the set: a systematic review with meta-analysis of 19 studies in healthy young adults found that static stretching improves hamstring flexibility versus control (Medeiros et al., 2016). In 57 adults with tight hamstrings, 30 and 60 s gained more range than 15 s or nothing, with no difference between 30 and 60 s after 6 weeks (Bandy and Irion, 1994); hence the 30 s. That study does not use this exact position. Part of the range gained may be greater tolerance to stretch rather than a longer muscle, a common hypothesis not tested here. Static stretching before a sprint reduces performance (Behm et al., 2016): better afterwards. It is not claimed to prevent strains (the Delphi consensus does not recommend it) or to improve posture.",
+  "fuentes": [
+    {
+      "titulo": "Influence of static stretching on hamstring flexibility in healthy young adults: systematic review and meta-analysis",
+      "autor": "Medeiros, Cini, Sbruzzi and Lima, Physiother Theory Pract, 2016",
+      "url": "https://doi.org/10.1080/09593985.2016.1204401"
+    },
+    {
+      "titulo": "The effect of time on static stretch on the flexibility of the hamstring muscles",
+      "autor": "Bandy and Irion, Phys Ther, 1994",
+      "url": "https://doi.org/10.1093/ptj/74.9.845"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

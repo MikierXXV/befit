@@ -1,0 +1,68 @@
+{
+  "id": "noventa-noventa-cadera",
+  "grupo_id": "movilidad",
+  "orden": 13,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "alterno",
+  "pauta": {
+    "series": 2,
+    "min": 6,
+    "max": 8
+  },
+  "nombre": "90/90 de cadera",
+  "resumen": "Sentado en el suelo, con una pierna delante y otra al lado, ambas caderas y rodillas a 90°, pasar de un lado al otro girando las caderas con el tronco erguido.",
+  "ejecucion": [
+    "Siéntate en el suelo con una pierna delante, cadera y rodilla a 90° y la espinilla cruzada ante ti, y la otra al costado, también a 90°, con el muslo y la espinilla apoyados. Tronco erguido; si la pelvis se cae hacia atrás, siéntate sobre una manta doblada.",
+    "Gira las dos rodillas a la vez hacia el otro lado, sin apoyar las manos si puedes y con ayuda de ellas si no, hasta que las piernas cambien de posición: la que estaba delante pasa al costado y al revés. Mueve las caderas, no solo las rodillas.",
+    "Haz la transición despacio y con control, sin dejarte caer. En cada lado, si te sobra margen, puedes inclinar el tronco hacia el pie de delante manteniendo la espalda larga.",
+    "Repite de 6 a 8 veces en total, alternando de lado, y haz dos series."
+  ],
+  "precauciones": [
+    "Con una prótesis de cadera o una cirugía reciente de cadera, consulta antes: la flexión y la rotación extremas pueden estar restringidas.",
+    "Si notas un pinzamiento en la ingle (en el pinzamiento femoroacetabular es frecuente), no fuerces el rango: usa la postura más abierta o más alta.",
+    "La rotación sale de la cadera: si la rodilla se tuerce sobre un pie fijo o duele, para y reduce el recorrido. No fuerces la rotación interna.",
+    "Tirantez sí, dolor punzante no; si hay hormigueo o adormecimiento en la pierna, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "gluteo_mayor",
+      "gluteo_medio"
+    ],
+    "sinergista": [
+      "aductores"
+    ],
+    "estabilizador": [
+      "abdomen",
+      "erectores"
+    ]
+  },
+  "matices": "No hay ensayo que pruebe este ejercicio: lo que se sabe de él viene de la práctica en rehabilitación y entrenamiento, no de un estudio de eficacia, y ninguna cifra de beneficio sale de aquí. Lo más cercano son dos estiramientos de rotadores externos de cadera (figura 4 y una zancada modificada), que en 30 adultos no añadieron rango de rotación interna a un calentamiento de 10 minutos (Bremner et al., 2015): no se afirma que este ejercicio lo gane. Tampoco hay prueba de que una rotación interna limitada de cadera cause lesiones, y mucha gente no llega a la postura de forma pasiva: no es un test que haya que superar, y puede hacerse con las manos de apoyo o sentado sobre una manta. Las 6-8 repeticiones son una pauta práctica, no probada. Sin prometer que mejore la postura ni que prevenga lesiones.",
+  "fuentes": [
+    {
+      "titulo": "The acute effect of hip external rotator stretches on hip internal rotation range of motion",
+      "autor": "Bremner, Girouard, Samuel, Turner, Santo y Mercer, Int J Exerc Sci, 2015",
+      "url": "https://doi.org/10.70252/IOJU9840"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}
