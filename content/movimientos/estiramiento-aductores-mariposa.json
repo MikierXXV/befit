@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático, los dos lados a la vez: sentado en el suelo, plantas de los pies juntas (talones cerca de la ingle) y rodillas abiertas hacia los lados. Secuencia: erguido con la espalda larga → el tronco se inclina hacia delante desde la cadera (pelvis.inclinacion, columna recta) → sostiene → vuelve al inicio. Las manos agarran los pies.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático, los dos lados a la vez: sentado sobre los isquiones (la pelvis en el suelo, no flotando), plantas de los pies juntas a una distancia cómoda de la ingle (~44 cm del eje de la cadera) y rodillas caídas hacia los lados (rodilla_hacia hacia fuera y abajo; las rodillas quedan a ~15 cm del suelo). Los pies van con objetivo y un poco de flexión plantar (-15) para que las plantas se miren sin cruzar los dedos. Secuencia: erguido con la mirada al frente → el tronco se inclina hacia delante desde la cadera (pelvis.inclinacion de 9 a 21, columna recta, cuello en prolongación) → sostiene → vuelve. La inclinación no pasa de ~21°: con las rodillas abiertas la flexión de cadera que mide RANGOS ya parte de ~108° y el tope es 130. Las manos descansan sobre los pies.",
   "id": "estiramiento-aductores-mariposa",
   "duracion": 6,
   "cartel": {
@@ -16,53 +16,54 @@
   "poses": [
     {
       "t": 0,
-      "curva": "lineal",
+      "curva": "suave",
       "etiqueta": "inicio",
       "pelvis": {
         "posicion": [
           0,
-          0.19,
+          0.076,
           -0.05
         ],
         "orientacion": {
-          "inclinacion": 0
+          "inclinacion": 9
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -18
       },
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.13,
-            0.25,
-            0.2
+            0.14,
+            0.2,
+            0.29
           ],
           "codo_hacia": [
             1,
-            -1,
-            0
+            0,
+            -0.3
           ],
-          "mano_plana": true
+          "cierre": 0.6
         }
       },
       "piernas": {
         "ambos": {
           "objetivo": [
-            0.04,
-            0.104,
-            0.299
+            0.08,
+            0.08,
+            0.44
           ],
           "rodilla_hacia": [
-            0.5,
-            -0.3,
-            1
+            1,
+            0.2,
+            0.8
           ],
-          "pie_plano": true,
-          "apertura": 50
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
@@ -72,48 +73,49 @@
       "pelvis": {
         "posicion": [
           0,
-          0.19,
-          -0.11000000000000001
+          0.08,
+          -0.05
         ],
         "orientacion": {
-          "inclinacion": 16
+          "inclinacion": 15
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -20
       },
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.13,
-            0.25,
-            0.2
+            0.14,
+            0.2,
+            0.29
           ],
           "codo_hacia": [
             1,
-            -1,
-            0
+            0,
+            -0.3
           ],
-          "mano_plana": true
+          "cierre": 0.7
         }
       },
       "piernas": {
         "ambos": {
           "objetivo": [
-            0.04,
-            0.104,
-            0.299
+            0.08,
+            0.08,
+            0.44
           ],
           "rodilla_hacia": [
-            0.5,
-            -0.3,
-            1
+            1,
+            0.2,
+            0.8
           ],
-          "pie_plano": true,
-          "apertura": 50
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
@@ -124,149 +126,154 @@
       "pelvis": {
         "posicion": [
           0,
-          0.22,
-          -0.17
+          0.083,
+          -0.05
         ],
         "orientacion": {
-          "inclinacion": 32
+          "inclinacion": 20
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -24
       },
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.13,
-            0.25,
-            0.2
+            0.14,
+            0.2,
+            0.29
           ],
           "codo_hacia": [
             1,
-            -1,
-            0
-          ]
+            0,
+            -0.3
+          ],
+          "cierre": 0.75
         }
       },
       "piernas": {
         "ambos": {
           "objetivo": [
-            0.04,
-            0.104,
-            0.299
+            0.08,
+            0.08,
+            0.44
           ],
           "rodilla_hacia": [
-            0.5,
-            -0.3,
-            1
+            1,
+            0.2,
+            0.8
           ],
-          "pie_plano": true,
-          "apertura": 50
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
     {
       "t": 0.75,
-      "curva": "suave",
+      "curva": "controlada",
       "etiqueta": "sostener",
       "pelvis": {
         "posicion": [
           0,
-          0.22,
-          -0.17
+          0.083,
+          -0.05
         ],
         "orientacion": {
-          "inclinacion": 32
+          "inclinacion": 21
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -24
       },
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.13,
-            0.25,
-            0.2
+            0.14,
+            0.2,
+            0.29
           ],
           "codo_hacia": [
             1,
-            -1,
-            0
-          ]
+            0,
+            -0.3
+          ],
+          "cierre": 0.75
         }
       },
       "piernas": {
         "ambos": {
           "objetivo": [
-            0.04,
-            0.104,
-            0.299
+            0.08,
+            0.08,
+            0.44
           ],
           "rodilla_hacia": [
-            0.5,
-            -0.3,
-            1
+            1,
+            0.2,
+            0.8
           ],
-          "pie_plano": true,
-          "apertura": 50
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
     {
       "t": 1,
-      "curva": "controlada",
+      "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.19,
+          0.076,
           -0.05
         ],
         "orientacion": {
-          "inclinacion": 0
+          "inclinacion": 9
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": 0
+        "flexion": -18
       },
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.13,
-            0.25,
-            0.2
+            0.14,
+            0.2,
+            0.29
           ],
           "codo_hacia": [
             1,
-            -1,
-            0
+            0,
+            -0.3
           ],
-          "mano_plana": true
+          "cierre": 0.6
         }
       },
       "piernas": {
         "ambos": {
           "objetivo": [
-            0.04,
-            0.104,
-            0.299
+            0.08,
+            0.08,
+            0.44
           ],
           "rodilla_hacia": [
-            0.5,
-            -0.3,
-            1
+            1,
+            0.2,
+            0.8
           ],
-          "pie_plano": true,
-          "apertura": 50
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     }
