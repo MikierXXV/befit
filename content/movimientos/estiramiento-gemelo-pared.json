@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), no detrás como en la sentadilla. Estático: de pie cerca de la pared con las manos en ella, se da un paso atrás con la pierna derecha (la de atrás, d), el talón queda en el suelo, y el cuerpo pivota sobre las manos hasta formar una línea del talón a la cabeza. Tronco a 40° (no 52°) para que la cabeza quede a la altura de los brazos y no colgando; la pelvis se acerca a la pared y el pie de atrás, con la pierna casi estirada, se acerca 9 cm. El validador mide el tobillo trasero. Las manos no las valida el validador (se ignoran en colisiones): su contacto con la pared se mira en la hoja.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), no detrás como en la sentadilla. Estático: de pie cerca de la pared con las manos en ella, se da un paso atrás con la pierna derecha (la de atrás, d), el talón queda en el suelo, y el cuerpo pivota sobre las manos hasta formar una línea del talón a la cabeza. Tronco a 40° (no 52°) para que la cabeza quede a la altura de los brazos y no colgando; la pelvis se acerca a la pared y el pie de atrás, con la pierna casi estirada, se acerca 9 cm. El validador mide el tobillo trasero. El validador mira que ninguna mano se hunda en la pared más de 2 cm: la cara de la pared está en Z 0,84, justo donde llegan las puntas de los dedos con las manos en el objetivo (Z 0,73).",
   "id": "estiramiento-gemelo-pared",
   "duracion": 6,
   "lado": "d",
@@ -21,7 +21,7 @@
       "posicion": [
         0,
         0,
-        0.81
+        0.9
       ],
       "ancho": 1.2,
       "grosor": 0.12,

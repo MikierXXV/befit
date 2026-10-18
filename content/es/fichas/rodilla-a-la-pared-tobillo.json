@@ -1,0 +1,62 @@
+{
+  "id": "rodilla-a-la-pared-tobillo",
+  "grupo_id": "movilidad",
+  "orden": 18,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 10,
+    "max": 10
+  },
+  "nombre": "Rodilla a la pared",
+  "resumen": "De cara a la pared, con el pie a unos 10 cm, llevar la rodilla hacia ella sin levantar el talón y volver, para movilizar el tobillo con la rodilla doblada.",
+  "movimiento_id": "rodilla-a-la-pared-tobillo",
+  "ejecucion": [
+    "De cara a la pared, apoya las manos en ella y coloca un pie a unos 10 cm, con los dedos rectos al frente. El otro pie queda atrás.",
+    "Lleva la rodilla hacia la pared sin levantar el talón y sin que la rodilla se desvíe hacia dentro; el arco no se hunde.",
+    "Si la rodilla toca la pared con holgura, aleja el pie un poco; si no llega, acércalo.",
+    "Vuelve, haz una pausa de 1-2 segundos arriba en cada repetición y completa 10; cambia de pie y haz dos series por pie."
+  ],
+  "precauciones": [
+    "Apóyate en la pared para no perder el equilibrio y no vayas deprisa ni rebotes.",
+    "Con un esguince reciente o dolor pinzante delante del tobillo, no empujes hasta el final. Con el Aquiles irritado, sin rebotes. Con diabetes y poca sensibilidad en los pies, vigila la intensidad."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "soleo"
+    ],
+    "sinergista": [
+      "gemelos"
+    ]
+  },
+  "matices": "No hay un ensayo que pruebe este ejercicio. La postura es la del test de la zancada con carga, y Bennell y cols. (1998) mostraron en 13 sanos que medir con ella la dorsiflexión es muy fiable; eso valida la medición, no que repetirla mejore el tobillo. Lo más cercano es el metaanálisis de estiramiento estático (unos 5° más de dorsiflexión, de relevancia clínica discutida). Con la rodilla doblada se carga sobre todo el sóleo, porque el gemelo cruza la rodilla y deja de limitar: completa el estiramiento de gemelo contra la pared. Una dorsiflexión limitada se asocia a sentadillas con los talones despegados, pero no está probado que ampliarla lo arregle. No se afirma que prevenga lesiones.",
+  "fuentes": [
+    {
+      "titulo": "Intra-rater and inter-rater reliability of a weight-bearing lunge measure of ankle dorsiflexion",
+      "autor": "Bennell, Talbot, Wajswelner y cols., Aust J Physiother, 1998",
+      "url": "https://doi.org/10.1016/s0004-9514(14)60377-9"
+    },
+    {
+      "titulo": "Chronic effect of different types of stretching on ankle dorsiflexion range of motion: systematic review and meta-analysis",
+      "autor": "Medeiros y Martini, Foot (Edinb), 2018",
+      "url": "https://doi.org/10.1016/j.foot.2017.09.006"
+    },
+    {
+      "titulo": "Does stretching increase ankle dorsiflexion range of motion? A systematic review",
+      "autor": "Radford, Burns, Buchbinder, Landorf y Cook, Br J Sports Med, 2006",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2465055/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

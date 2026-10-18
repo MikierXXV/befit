@@ -1,0 +1,53 @@
+{
+  "id": "estiramiento-muneca-cuadrupedia",
+  "grupo_id": "movilidad",
+  "orden": 19,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 20,
+    "max": 30
+  },
+  "nombre": "Quadruped wrist stretch",
+  "resumen": "On all fours with flat palms and fingers pointing forward, shift your weight slowly back to stretch the forearm flexors and, then, with the back of the hand on the floor, the extensors.",
+  "movimiento_id": "estiramiento-muneca-cuadrupedia",
+  "ejecucion": [
+    "On all fours, with your hands under your shoulders and your palms flat on the floor, fingers pointing forward. Shift your weight back and forth slowly until you feel a stretch on the inner side of the forearm.",
+    "Hold that position for 20 to 30 seconds, without sinking into your shoulders and without bouncing.",
+    "For the other side, turn your hands over with the backs on the floor and the fingers towards your knees, and share out the weight very gradually: the back of the wrist should not bear load.",
+    "Hold for 20 to 30 seconds, come out slowly and do two sets."
+  ],
+  "precauciones": [
+    "Do not drop all your weight at once, especially with the back of the hand on the floor. If you feel sharp pain on the back of the wrist, go back to the first position or stay in it.",
+    "With tingling in the hands or carpal tunnel syndrome, arthritis, a recent wrist fracture or hypermobility, check first."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "antebrazo"
+    ],
+    "estabilizador": [
+      "deltoides_anterior",
+      "serrato"
+    ]
+  },
+  "matices": "This is one of the worst-supported exercises in the set: no trial proves this posture, and the little published on stretching the wrist comes from different populations or is very small, with doubtful results over weeks. It is not claimed that stretching the wrists prevents carpal tunnel syndrome or keyboard complaints, and the 30 s-or-less dose comes from caution, not from a study. The map highlights the whole forearm (flexors and extensors) because it does not tell them apart; the shoulders and serratus only hold the weight. The mannequin animates the flat-palm version; the back-of-hand version is described in the steps.",
+  "fuentes": [
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

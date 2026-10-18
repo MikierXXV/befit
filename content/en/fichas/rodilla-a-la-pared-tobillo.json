@@ -1,0 +1,62 @@
+{
+  "id": "rodilla-a-la-pared-tobillo",
+  "grupo_id": "movilidad",
+  "orden": 18,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 10,
+    "max": 10
+  },
+  "nombre": "Knee-to-wall ankle mobilisation",
+  "resumen": "Facing a wall with the foot about 10 cm away, drive the knee towards it without lifting the heel and come back, to mobilise the ankle with the knee bent.",
+  "movimiento_id": "rodilla-a-la-pared-tobillo",
+  "ejecucion": [
+    "Face a wall, rest your hands on it and place one foot about 10 cm away, toes pointing straight ahead. The other foot stays behind.",
+    "Drive the knee towards the wall without lifting the heel and without letting the knee fall inwards; keep the arch up.",
+    "If the knee touches the wall easily, move the foot back a little; if it does not reach, bring it closer.",
+    "Return, pause for 1-2 seconds at the top of each repetition and complete 10; switch feet and do two sets per foot."
+  ],
+  "precauciones": [
+    "Lean on the wall to keep your balance, and do not rush or bounce.",
+    "With a recent sprain or pinching at the front of the ankle, do not push to the end. With an irritated Achilles, no bouncing. With diabetes and reduced foot sensation, watch the intensity."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "soleo"
+    ],
+    "sinergista": [
+      "gemelos"
+    ]
+  },
+  "matices": "No trial proves this exercise. The posture is the weight-bearing lunge test, and Bennell et al. (1998) showed in 13 healthy people that measuring dorsiflexion with it is very reliable; that validates the measurement, not that repeating it improves the ankle. The closest evidence is the meta-analysis of static stretching (about 5° more dorsiflexion, of debated clinical relevance). With the knee bent the load goes mostly to the soleus, because the calf muscle crosses the knee and stops limiting: it complements the wall calf stretch. Limited dorsiflexion is associated with squats with the heels coming up, but it is not proven that widening it fixes that. It is not claimed to prevent injury.",
+  "fuentes": [
+    {
+      "titulo": "Intra-rater and inter-rater reliability of a weight-bearing lunge measure of ankle dorsiflexion",
+      "autor": "Bennell, Talbot, Wajswelner y cols., Aust J Physiother, 1998",
+      "url": "https://doi.org/10.1016/s0004-9514(14)60377-9"
+    },
+    {
+      "titulo": "Chronic effect of different types of stretching on ankle dorsiflexion range of motion: systematic review and meta-analysis",
+      "autor": "Medeiros y Martini, Foot (Edinb), 2018",
+      "url": "https://doi.org/10.1016/j.foot.2017.09.006"
+    },
+    {
+      "titulo": "Does stretching increase ankle dorsiflexion range of motion? A systematic review",
+      "autor": "Radford, Burns, Buchbinder, Landorf y Cook, Br J Sports Med, 2006",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2465055/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

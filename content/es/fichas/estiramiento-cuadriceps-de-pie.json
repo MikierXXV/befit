@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-cuadriceps-de-pie",
+  "grupo_id": "movilidad",
+  "orden": 17,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento de cuádriceps de pie",
+  "resumen": "De pie, con una mano en la pared, llevar el talón hacia el glúteo sujetando el pie, con las rodillas juntas y la pelvis algo atrás, hasta notar tirantez delante del muslo.",
+  "movimiento_id": "estiramiento-cuadriceps-de-pie",
+  "ejecucion": [
+    "De pie, apoya una mano en la pared. Dobla una rodilla y sujeta el pie o el tobillo con la mano del mismo lado.",
+    "Lleva el talón hacia el glúteo con las rodillas juntas. Inclina la pelvis un poco hacia atrás, aprieta el glúteo de esa pierna y adelanta la cadera solo un poco.",
+    "Nota una tirantez clara delante del muslo, sin llegar al dolor. No arquees la lumbar ni saques las costillas, y no abras la rodilla hacia fuera.",
+    "Mantén 30 segundos respirando con calma, sin tirones, y cambia de pierna; haz dos series por pierna."
+  ],
+  "precauciones": [
+    "Mantén una mano en la pared si dudas del equilibrio. Si la rodilla duele al doblarla del todo, no tires del talón: para antes.",
+    "Con meniscos, ligamento cruzado o artrosis de rodilla, o con una prótesis, consulta antes. No estires una distensión reciente de cuádriceps."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "cuadriceps"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "abdomen"
+    ]
+  },
+  "matices": "La intensidad importa más que los minutos, pero la cifra no se traslada tal cual. En un experimento con 18 varones sedentarios jóvenes (Nakamura y cols., 2020), tres estiramientos de 60 s con la rodilla flexionada y la cadera en extensión subieron el rango de flexión de rodilla con una intensidad del 100 % y del 120 % de la máxima tolerable, pero no con el 80 %; la rigidez del recto femoral bajó solo al 100 %. Aquí eso se traduce como «tirantez clara, sin dolor»: apretar más no se recomienda. El efecto medido es agudo y de un solo grupo de población; no dice qué pasa a semanas, donde otras revisiones no ven que la intensidad cambie la ganancia de rango. Por eso la pauta es la general, 2 × 30 s, y no la de ese estudio. El maniquí lleva la mano al tobillo sin cerrarla sobre él. Mejor después de entrenar que antes de saltos o esprint, donde el estático puede restar rendimiento; no se afirma que prevenga lesiones.",
+  "fuentes": [
+    {
+      "titulo": "The comparison of different stretching intensities on the range of motion and muscle stiffness of the quadriceps muscles",
+      "autor": "Nakamura, Sato, Murakami y cols., Front Physiol, 2020",
+      "url": "https://doi.org/10.3389/fphys.2020.628870"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

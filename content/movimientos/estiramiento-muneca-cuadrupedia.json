@@ -1,0 +1,285 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Cuadrupedia con las palmas planas y los dedos hacia delante: la base es la de perro-pajaro. Las manos no se mueven; el peso se desplaza hacia atrás y hacia delante, y la muñeca recorre su extensión. Solo la versión con las palmas en el suelo; la del dorso de la mano se describe en los pasos.",
+  "id": "estiramiento-muneca-cuadrupedia",
+  "duracion": 8,
+  "cartel": {
+    "fase": 0.5
+  },
+  "asimetria": 0,
+  "respiracion": {
+    "amplitud": 0.005,
+    "ciclos": 1
+  },
+  "camara": {
+    "vista": "lateral"
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "controlada",
+      "etiqueta": "inicio",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.5,
+          -0.2
+        ],
+        "orientacion": {
+          "inclinacion": 88
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -18
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 70
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            -0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 70
+          }
+        }
+      },
+      "piernas": {
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            -0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        },
+        "i": {
+          "objetivo": [
+            0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "curva": "controlada",
+      "etiqueta": "estiramiento",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.5,
+          -0.1
+        ],
+        "orientacion": {
+          "inclinacion": 88
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -18
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 85
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            -0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 85
+          }
+        }
+      },
+      "piernas": {
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            -0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        },
+        "i": {
+          "objetivo": [
+            0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        }
+      }
+    },
+    {
+      "t": 1,
+      "curva": "suave",
+      "etiqueta": "inicio",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.5,
+          -0.2
+        ],
+        "orientacion": {
+          "inclinacion": 88
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -18
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 70
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.17,
+            0.09,
+            0.42
+          ],
+          "codo_hacia": [
+            -0.3,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0,
+          "muneca": {
+            "extension": 70
+          }
+        }
+      },
+      "piernas": {
+        "d": {
+          "objetivo": [
+            -0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            -0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        },
+        "i": {
+          "objetivo": [
+            0.12,
+            0.17,
+            -0.52
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -1,
+            0.2
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        }
+      }
+    }
+  ]
+}

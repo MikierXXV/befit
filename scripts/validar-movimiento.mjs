@@ -63,6 +63,7 @@ const REGLAS = JSON.parse(readFileSync('content/reglas.json', 'utf8')).movimient
 const MUESTRAS = REGLAS.muestras_por_ciclo ?? 48;
 const HOLGURA_SUELO = REGLAS.holgura_suelo ?? 0.012;
 const HOLGURA_SOLIDO = REGLAS.holgura_solido ?? 0.02;
+const TOLERANCIA_MANO_PLANA = REGLAS.tolerancia_mano_plana ?? 0.02;
 const DIRECTORIO = REGLAS.directorio ?? 'content/movimientos';
 const DETALLE = process.argv.includes('--detalle');
 
@@ -257,6 +258,7 @@ const VOLUMENES = {
     return [
       [`muslo ${lado}`, [{ desde: (h) => h[`muslo_${l}`], hasta: (h) => h[`pierna_${l}`], huesos: [`DEF-thigh${s}`] }]],
       [`pierna ${{ i: 'izquierda', d: 'derecha' }[l]}`, [{ desde: (h) => h[`pierna_${l}`], hasta: (h) => h[`pie_${l}`], huesos: [`DEF-shin${s}`] }]],
+      [`brazo ${lado}`, [{ desde: (h) => h[`brazo_${l}`], hasta: (h) => h[`antebrazo_${l}`], huesos: [`DEF-upper_arm${s}`] }]],
       [`antebrazo ${lado}`, [{ desde: (h) => h[`antebrazo_${l}`], hasta: (h) => h[`mano_${l}`], huesos: [`DEF-forearm${s}`] }]],
       // La mano, una cápsula por hueso (palma y cada falange) a lo largo de su eje, recortada a su
       // largo: ver MANO CONTRA MANO.
@@ -278,10 +280,10 @@ const MIEMBROS_CHOQUE = LADOS.flatMap((l) => {
   const otraF = { i: 'derecha', d: 'izquierda' }[l];
   const muslos = { 'muslo izquierdo': 0, 'muslo derecho': 0 };
   return [
-    { nombre: `antebrazo ${lado}`, desde: `antebrazo_${l}`, hasta: `mano_${l}`, huesos: [`DEF-forearm${s}`], contra: { tronco: 0, ...muslos, cabeza: 0 } },
+    { nombre: `antebrazo ${lado}`, desde: `antebrazo_${l}`, hasta: `mano_${l}`, huesos: [`DEF-forearm${s}`], contra: { tronco: 0, ...muslos, cabeza: 0, [`brazo ${otro}`]: 0, ...(l === 'i' ? { [`antebrazo ${otro}`]: 0 } : {}) } },
     { nombre: `brazo ${lado}`, desde: `brazo_${l}`, hasta: `antebrazo_${l}`, huesos: [`DEF-upper_arm${s}`], contra: { tronco: 0.35, ...muslos, cabeza: 0 } },
     // La mano tiene más vértices que el resto del brazo junto (los dedos): basta uno de cada tres.
-    { nombre: `mano ${ladoF}`, femenino: true, mano: s, paso: 3, contra: { tronco: 0, ...muslos, [`antebrazo ${otro}`]: 0, ...(l === 'i' ? { [`mano ${otraF}`]: 0 } : {}) } },
+    { nombre: `mano ${ladoF}`, femenino: true, mano: s, paso: 3, contra: { tronco: 0, ...muslos, [`antebrazo ${otro}`]: 0, [`brazo ${otro}`]: 0, ...(l === 'i' ? { [`mano ${otraF}`]: 0 } : {}) } },
     { nombre: `muslo ${lado}`, desde: `muslo_${l}`, hasta: `pierna_${l}`, huesos: [`DEF-thigh${s}`], contra: { tronco: 0.4, ...(l === 'i' ? { [`muslo ${otro}`]: 0.3 } : {}) } },
     { nombre: `pierna ${ladoF}`, femenino: true, desde: `pierna_${l}`, hasta: `pie_${l}`, huesos: [`DEF-shin${s}`], contra: { [`muslo ${otro}`]: 0, ...(l === 'i' ? { [`pierna ${otraF}`]: 0 } : {}) } },
   ];
@@ -298,7 +300,8 @@ const maniqui = await cargarManiqui();
 const dir = DIRECTORIO;
 let errores = 0;
 
-for (const fichero of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+const SOLO = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+for (const fichero of readdirSync(dir).filter((f) => f.endsWith('.json') && (!SOLO.length || SOLO.includes(f.replace(/.json$/, ''))))) {
   const mov = JSON.parse(readFileSync(`${dir}/${fichero}`, 'utf8'));
   const id = mov.id ?? fichero.replace(/\.json$/, '');
   const problemas = new Map(); // mensaje → primeras fases donde pasa; así 48 fotogramas no dan 48 líneas
@@ -373,6 +376,19 @@ for (const fichero of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       // Sin manos: su contacto con un implemento es el agarre o el apoyo, y se revisa en la hoja.
       const dentro = vertices.filter((v) => !v.mano && profundidad(imp, v) > holgura).length;
       if (dentro > 0) fallo(`el cuerpo atraviesa ${nombre}`, `${etiqueta} (${dentro} vértices)`);
+    }
+
+    /*
+     * LA MANO EN UNA SUPERFICIE PLANA. El resto del cuerpo se mira contra el implemento sólido sin
+     * las manos, porque en una barra agarran a propósito; pero en una pared la palma se
+     * APOYA, no se hunde, y las manos del gemelo en la pared entraban en ella sin que saltara nada.
+     * Tocar vale; más de `TOLERANCIA_MANO_PLANA` de piel dentro, no.
+     */
+    for (const [nombre, imp] of Object.entries(r.implementos)) {
+      if (imp.tipo !== 'pared') continue;
+      let hondo = 0;
+      for (const v of vertices) if (v.mano) hondo = Math.max(hondo, profundidad(imp, v));
+      if (hondo > TOLERANCIA_MANO_PLANA) fallo(`una mano se hunde en ${nombre}`, `${etiqueta} (${(hondo * 100).toFixed(1)} cm)`);
     }
 
     for (const [nombre, imp] of Object.entries(r.implementos)) {

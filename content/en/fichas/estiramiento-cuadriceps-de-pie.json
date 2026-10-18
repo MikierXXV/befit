@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-cuadriceps-de-pie",
+  "grupo_id": "movilidad",
+  "orden": 17,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Standing quad stretch",
+  "resumen": "Standing with one hand on a wall, bring your heel towards your glute holding your foot, knees together and pelvis slightly tucked, until you feel a stretch in the front of the thigh.",
+  "movimiento_id": "estiramiento-cuadriceps-de-pie",
+  "ejecucion": [
+    "Stand with one hand on a wall. Bend one knee and hold your foot or ankle with the hand on the same side.",
+    "Bring the heel towards your glute with your knees together. Tuck the pelvis slightly, squeeze that glute and push the hip forward only a little.",
+    "Feel a clear stretch in the front of the thigh, short of pain. Do not arch your lower back or flare your ribs, and do not let the knee drift outwards.",
+    "Hold for 30 seconds, breathing calmly and without jerking, then switch legs; do two sets per leg."
+  ],
+  "precauciones": [
+    "Keep a hand on the wall if your balance is uncertain. If the knee hurts when fully bent, do not pull the heel in: stop earlier.",
+    "With meniscus, cruciate ligament or knee arthritis problems, or a knee replacement, check first. Do not stretch a recent quad strain."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "cuadriceps"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "abdomen"
+    ]
+  },
+  "matices": "Intensity matters more than minutes, but the number does not carry over as is. In an experiment with 18 young sedentary men (Nakamura et al., 2020), three 60 s stretches with the knee bent and the hip extended raised knee flexion range at 100 % and 120 % of maximum tolerable intensity, but not at 80 %; rectus femoris stiffness fell only at 100 %. Here that is rendered as \"a clear stretch, short of pain\": pushing harder is not advised. The effect measured is acute and in one population; it does not say what happens over weeks, where other reviews find that intensity does not change range gains. That is why the dose is the general 2 × 30 s and not the one from that study. The mannequin brings the hand to the ankle without closing it around it. Better after training than before jumps or sprints, where static stretching may reduce performance; it is not claimed to prevent injury.",
+  "fuentes": [
+    {
+      "titulo": "The comparison of different stretching intensities on the range of motion and muscle stiffness of the quadriceps muscles",
+      "autor": "Nakamura, Sato, Murakami y cols., Front Physiol, 2020",
+      "url": "https://doi.org/10.3389/fphys.2020.628870"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

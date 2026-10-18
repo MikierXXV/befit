@@ -1,0 +1,48 @@
+{
+  "id": "circulos-muneca",
+  "grupo_id": "movilidad",
+  "orden": 20,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 10,
+    "max": 10
+  },
+  "nombre": "Círculos de muñeca",
+  "resumen": "Con los antebrazos apoyados o los brazos al frente y los puños sueltos, dibujar círculos lentos con la mano moviendo solo la muñeca, en un sentido y en el otro.",
+  "ejecucion": [
+    "De pie o sentado, pon los brazos al frente a media altura, o apoya los antebrazos, con los puños sueltos.",
+    "Dibuja círculos lentos y amplios con la mano, moviendo solo la muñeca: el codo y el hombro no se mueven.",
+    "Haz 10 vueltas en un sentido y 10 en el otro, sin apretar los puños.",
+    "Descansa unos segundos y repite para completar dos series."
+  ],
+  "precauciones": [
+    "Si al girar hay dolor, un chasquido doloroso o inflamación, para.",
+    "Con síndrome del túnel carpiano, hormigueo en las manos o una fractura de muñeca reciente, consulta antes."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "antebrazo"
+    ]
+  },
+  "matices": "No hay ningún ensayo que pruebe este ejercicio: lo que se publica sobre él son guías divulgativas de clínicas y programas de oficina o escalada, que no valen como evidencia. Es un gesto de calentamiento habitual, y la pauta es convencional, no sale de un estudio. Las guías generales (ACSM, y la revisión de Behm de 2016) prefieren el movimiento dinámico antes de la actividad, y eso es todo lo que respalda su uso como calentamiento. No se afirma que evite lesiones por esfuerzo repetitivo ni molestias por teclado. El mapa marca el antebrazo entero porque no distingue flexores de extensores.",
+  "fuentes": [
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

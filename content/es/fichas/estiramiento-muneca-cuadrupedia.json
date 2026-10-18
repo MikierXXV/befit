@@ -1,0 +1,53 @@
+{
+  "id": "estiramiento-muneca-cuadrupedia",
+  "grupo_id": "movilidad",
+  "orden": 19,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 20,
+    "max": 30
+  },
+  "nombre": "Muñecas y antebrazos en cuadrupedia",
+  "resumen": "A cuatro apoyos, con las palmas planas y los dedos hacia delante, desplazar el peso despacio hacia atrás para estirar los flexores del antebrazo y, después, con el dorso de la mano en el suelo, los extensores.",
+  "movimiento_id": "estiramiento-muneca-cuadrupedia",
+  "ejecucion": [
+    "A cuatro apoyos, con las manos bajo los hombros y las palmas planas en el suelo, los dedos hacia delante. Mueve el peso hacia atrás y hacia delante despacio hasta notar tirantez en la cara interna del antebrazo.",
+    "Mantén esa posición de 20 a 30 segundos, sin hundir los hombros y sin rebotar.",
+    "Para la otra cara, gira las manos con el dorso en el suelo y los dedos hacia las rodillas, y reparte el peso muy poco a poco: el dorso de la muñeca no debe soportar carga.",
+    "Mantén de 20 a 30 segundos, sal despacio y haz dos series."
+  ],
+  "precauciones": [
+    "No cargues de golpe todo el peso, sobre todo con el dorso de la mano en el suelo. Si hay dolor agudo en el dorso de la muñeca, vuelve a la primera posición o quédate en ella.",
+    "Con hormigueo en las manos o túnel carpiano, artritis, una fractura de muñeca reciente o hipermovilidad, consulta antes."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "antebrazo"
+    ],
+    "estabilizador": [
+      "deltoides_anterior",
+      "serrato"
+    ]
+  },
+  "matices": "Es de los ejercicios peor respaldados del lote: no hay ensayo que pruebe esta postura, y lo poco publicado sobre estirar la muñeca es de poblaciones distintas o muy pequeño, con un resultado dudoso a las semanas. No se afirma que estirar las muñecas evite el síndrome del túnel carpiano ni las molestias por teclado, y la pauta de 30 s o menos sale de la prudencia, no de un estudio. El mapa marca el antebrazo entero (flexores y extensores) porque no distingue entre ambos; los hombros y el serrato solo sostienen el peso. El maniquí anima la versión con las palmas en el suelo; el dorso de la mano se describe en los pasos.",
+  "fuentes": [
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}
