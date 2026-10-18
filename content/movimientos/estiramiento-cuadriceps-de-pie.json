@@ -109,7 +109,7 @@
     },
     {
       "t": 0.5,
-      "curva": "controlada",
+      "curva": "suave",
       "etiqueta": "estiramiento",
       "pelvis": {
         "posicion": [
@@ -119,7 +119,7 @@
         ]
       },
       "columna": {
-        "flexion": 10
+        "flexion": -4
       },
       "cuello": {
         "flexion": 0
@@ -129,7 +129,7 @@
           "objetivo": [
             0.2,
             1.22,
-            0.73
+            0.71
           ],
           "codo_hacia": [
             0.4,
@@ -138,22 +138,25 @@
           ],
           "muneca": {
             "extension": 90
+          },
+          "escapula": {
+            "protraccion": 6
           }
         },
         "d": {
           "objetivo": [
-            -0.13,
-            0.95,
-            0.015
+            -0.135,
+            0.94,
+            0.085
           ],
+          "escapula": {
+            "protraccion": -10
+          },
           "codo_hacia": [
-            -1,
             0,
-            0
-          ],
-          "muneca": {
-            "extension": 20
-          }
+            -0.3,
+            -1
+          ]
         }
       },
       "piernas": {
@@ -173,18 +176,102 @@
         },
         "d": {
           "objetivo": [
-            -0.12,
-            0.93,
-            0
+            -0.09,
+            0.92,
+            0.095
           ],
           "rodilla_hacia": [
             0,
             -1,
-            0.6
+            0.15
           ],
           "apertura": 5,
           "tobillo": {
-            "dorsiflexion": -15
+            "dorsiflexion": -50
+          }
+        }
+      }
+    },
+    {
+      "t": 0.64,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.91,
+          0.24
+        ]
+      },
+      "columna": {
+        "flexion": -4
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.2,
+            1.22,
+            0.71
+          ],
+          "codo_hacia": [
+            0.4,
+            -1,
+            0
+          ],
+          "muneca": {
+            "extension": 90
+          },
+          "escapula": {
+            "protraccion": 6
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.135,
+            0.94,
+            0.085
+          ],
+          "escapula": {
+            "protraccion": -10
+          },
+          "codo_hacia": [
+            0,
+            -0.3,
+            -1
+          ]
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.09,
+            0.104,
+            0.24
+          ],
+          "rodilla_hacia": [
+            0,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 5
+        },
+        "d": {
+          "objetivo": [
+            -0.09,
+            0.92,
+            0.095
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apertura": 5,
+          "tobillo": {
+            "dorsiflexion": -50
           }
         }
       }
