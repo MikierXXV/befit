@@ -1,0 +1,72 @@
+{
+  "id": "estiramiento-pectoral-esquina",
+  "grupo_id": "movilidad",
+  "orden": 7,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Pectoral contra una esquina o marco",
+  "resumen": "De pie junto a una esquina o un marco de puerta, con el antebrazo apoyado en él y el codo a la altura del hombro, acercar el pecho al marco para estirar el pecho.",
+  "movimiento_id": "estiramiento-pectoral-esquina",
+  "ejecucion": [
+    "De pie junto a una esquina o un marco de puerta, apoya el antebrazo y la mano en él con el codo a la altura del hombro (90°), o algo más abajo.",
+    "Adelanta el pie del lado del brazo apoyado y acerca el pecho al marco girando un poco el tronco, sin arquear la zona lumbar.",
+    "Nota la tirantez en el pecho y la parte delantera del hombro, con el hombro bajo, sin encogerlo hacia la oreja, y sin cargar todo el peso del cuerpo.",
+    "Mantén 30 segundos respirando con calma. Vuelve despacio y cambia de lado; con dos series por lado suman 60 segundos."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: si notas dolor delante del hombro, baja el codo.",
+    "Con luxación anterior o inestabilidad de hombro, no subas el codo por encima del hombro: es su posición de riesgo. Tras cirugía de hombro o de pecho (una mastectomía, por ejemplo), consulta antes.",
+    "No empujes con todo el peso del cuerpo: se ha señalado que la esquina puede cargar la parte delantera de la cápsula del hombro.",
+    "Si aparece hormigueo en la mano, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "pectoral"
+    ],
+    "sinergista": [
+      "deltoides_anterior"
+    ],
+    "estabilizador": [
+      "trapecio_medio"
+    ]
+  },
+  "matices": "El respaldo directo es un estudio de medición con 50 personas sin patología: tres estiramientos del pectoral menor, y el autoestiramiento unilateral dio un alargamiento de 2,24 cm, frente a 1,69 cm del estiramiento manual tumbado y 0,77 cm del manual sentado, todos distintos entre sí. El resumen solo lo llama «autoestiramiento unilateral»: que sea el de esquina o puerta lo dicen fuentes divulgativas, no el artículo. Es un efecto agudo en personas sanas, y no mide dolor, función ni lesión. Que estirar el pectoral sirva para «corregir el hombro adelantado» es solo una hipótesis: los expertos no recomiendan estirar para cambiar la postura, y no se afirma. Hay una sola fuente específica; las demás son las generales sobre estiramiento. El mapa muestra el pectoral mayor; el pectoral menor, el que más se estudia, queda debajo y no tiene zona propia. Los 2 × 30 s por lado son una pauta práctica dentro de lo que indican el ACSM y el consenso Delphi, no probada para este gesto.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of three stretches for the pectoralis minor muscle",
+      "autor": "Borstad y Ludewig, J Shoulder Elbow Surg, 2006",
+      "url": "https://doi.org/10.1016/j.jse.2005.08.011"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

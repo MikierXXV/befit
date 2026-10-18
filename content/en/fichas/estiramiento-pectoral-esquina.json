@@ -1,0 +1,72 @@
+{
+  "id": "estiramiento-pectoral-esquina",
+  "grupo_id": "movilidad",
+  "orden": 7,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Doorway pectoral stretch",
+  "resumen": "Standing beside a corner or a door frame, with the forearm resting on it and the elbow at shoulder height, bring the chest towards the frame to stretch the chest.",
+  "movimiento_id": "estiramiento-pectoral-esquina",
+  "ejecucion": [
+    "Standing beside a corner or a door frame, rest your forearm and hand on it with the elbow at shoulder height (90°), or a little lower.",
+    "Step forward with the foot on the side of the supported arm and bring your chest towards the frame, turning the trunk slightly, without arching your lower back.",
+    "Feel the stretch in the chest and the front of the shoulder, with the shoulder low, not shrugged towards your ear, and without leaning your whole body weight in.",
+    "Hold for 30 seconds, breathing calmly. Come back slowly and switch sides; two sets per side add up to 60 seconds."
+  ],
+  "precauciones": [
+    "Feeling a stretch is fine, sharp pain is not: if you feel pain at the front of the shoulder, lower the elbow.",
+    "With an anterior dislocation or shoulder instability, keep the elbow below shoulder height: it is the risk position. After shoulder or chest surgery (a mastectomy, for example), check first.",
+    "Do not push with your whole body weight: it has been pointed out that the corner can load the front of the shoulder capsule.",
+    "If you feel tingling in the hand, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "pectoral"
+    ],
+    "sinergista": [
+      "deltoides_anterior"
+    ],
+    "estabilizador": [
+      "trapecio_medio"
+    ]
+  },
+  "matices": "The direct support is a measurement study of 50 people without pathology: three stretches for the pectoralis minor, where the unilateral self-stretch gave a lengthening of 2.24 cm, against 1.69 cm for the manual stretch lying down and 0.77 cm for the manual stretch seated, all different from each other. The abstract only calls it a «unilateral self-stretch»: that it is the corner or doorway stretch is said by popular sources, not by the paper. It is an acute effect in healthy people, and it does not measure pain, function or injury. That stretching the pectoral helps to «correct forward shoulders» is only a hypothesis: experts do not recommend stretching to change posture, and it is not claimed. There is only one specific source; the others are the general ones on stretching. The map shows the pectoralis major; the pectoralis minor, the one most studied, lies underneath and has no zone of its own. The 2 × 30 s per side are a practical dose within what the ACSM and the Delphi consensus indicate, not proven for this movement.",
+  "fuentes": [
+    {
+      "titulo": "Comparison of three stretches for the pectoralis minor muscle",
+      "autor": "Borstad and Ludewig, J Shoulder Elbow Surg, 2006",
+      "url": "https://doi.org/10.1016/j.jse.2005.08.011"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

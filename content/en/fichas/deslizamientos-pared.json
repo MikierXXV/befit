@@ -1,0 +1,65 @@
+{
+  "id": "deslizamientos-pared",
+  "grupo_id": "movilidad",
+  "orden": 8,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Wall slides",
+  "resumen": "Facing the wall with your forearms resting on it and your elbows at 90°, slide the arms upwards while pressing against it, without arching your back.",
+  "movimiento_id": "deslizamientos-pared",
+  "ejecucion": [
+    "Standing facing the wall, a step away from it, rest your forearms and the backs of your hands on it with the elbows at 90°, at chest height.",
+    "Press gently against the wall and slide the arms upwards, without letting the ribs flare or the lower back arch, and without shrugging your shoulders towards your ears.",
+    "Go up as far as your forearms and wrists stay in contact with the wall, without pushing your neck forward. If they peel off, you have reached your limit.",
+    "Lower under control to the starting point. Do 8-10 repetitions, breathing normally, for two sets."
+  ],
+  "precauciones": [
+    "If it hurts when you raise the arm above 90° (impingement), stay below the point where it starts.",
+    "After recent shoulder surgery, check first. Do not force it if the shoulder «catches».",
+    "Do not arch your lower back or let your forearms peel off: if that happens, you have gone too high.",
+    "If you feel tingling in the arm or hand, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "serrato",
+      "trapecio_medio"
+    ],
+    "sinergista": [
+      "deltoides_anterior"
+    ]
+  },
+  "matices": "The studies measure muscle activation in a single repetition, in healthy young people, not clinical effectiveness or an improvement in mobility: saying it «activates» the serratus does not mean it corrects scapular dyskinesis. At 90° or more of arm elevation, the slide activated the serratus anterior as much as elevation in the scapular plane (20 healthy people); with an elastic band at the elbow or the wrist the mid and lower trapezius go up, and the upper trapezius barely takes part in any variant (20 men). A third study found the slide gave the highest lower trapezius peaks below 90°, but lower than the prone Y exercise. The studies do not fully agree: a small 2021 one, which could not be read in full, found the lowest activation of the four muscles in the wall slide. The studies give no dose: the 8-10 repetitions are common practice. The name «scapular slide» does not prove the shoulder blade does what is animated: the mannequin has no shoulder blade, and only raises and moves the shoulder forward through the collarbone, without showing how the shoulder blade rolls.",
+  "fuentes": [
+    {
+      "titulo": "A comparison of serratus anterior muscle activation during a wall slide exercise and other traditional exercises",
+      "autor": "Hardwick, Beebe, McDonnell and Lang, J Orthop Sports Phys Ther, 2006",
+      "url": "https://doi.org/10.2519/jospt.2006.2306"
+    },
+    {
+      "titulo": "Theraband applications for improved upper extremity wall-slide exercises",
+      "autor": "Uysal, Akoğlu, Kara et al., J Athl Train, 2022",
+      "url": "https://doi.org/10.4085/1062-6050-0305.21"
+    },
+    {
+      "titulo": "Variation of muscle recruitment during exercises performed below horizontal arm elevation that target the lower trapezius",
+      "autor": "Garcia et al., J Electromyogr Kinesiol, 2023",
+      "url": "https://doi.org/10.1016/j.jelekin.2023.102777"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

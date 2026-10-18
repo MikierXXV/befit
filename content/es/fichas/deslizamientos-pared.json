@@ -1,0 +1,65 @@
+{
+  "id": "deslizamientos-pared",
+  "grupo_id": "movilidad",
+  "orden": 8,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Deslizamientos en la pared",
+  "resumen": "De cara a la pared, con los antebrazos apoyados y los codos a 90°, deslizar los brazos hacia arriba empujando contra ella, sin arquear la espalda.",
+  "movimiento_id": "deslizamientos-pared",
+  "ejecucion": [
+    "De pie, de cara a la pared y a un paso de ella, apoya los antebrazos y el dorso de las manos con los codos a 90°, a la altura del pecho.",
+    "Empuja suavemente contra la pared y desliza los brazos hacia arriba, sin que las costillas se abran ni la zona lumbar se arquee, y sin encoger los hombros hacia las orejas.",
+    "Sube hasta donde los antebrazos y las muñecas sigan en contacto con la pared, sin llevar el cuello adelante. Si se despegan, ya has llegado a tu límite.",
+    "Baja con control hasta el punto de partida. Haz 8-10 repeticiones respirando con normalidad y dos series."
+  ],
+  "precauciones": [
+    "Si te duele al subir el brazo por encima de 90° (pinzamiento), quédate por debajo del punto donde empieza.",
+    "Con cirugía de hombro reciente, consulta antes. No fuerces si el hombro «choca».",
+    "Sin arquear la zona lumbar ni despegar los antebrazos: si pasa, has subido de más.",
+    "Si aparece hormigueo en el brazo o la mano, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "serrato",
+      "trapecio_medio"
+    ],
+    "sinergista": [
+      "deltoides_anterior"
+    ]
+  },
+  "matices": "Los estudios miden la activación muscular en una repetición, en jóvenes sanos, no la eficacia clínica ni la mejora de movilidad: decir que «activa» el serrato no equivale a decir que corrige la discinesia escapular. Con el brazo a 90° o más de elevación, el deslizamiento activó el serrato anterior igual que la elevación en el plano de la escápula (20 sanos); con una banda elástica en el codo o la muñeca sube el trapecio medio e inferior, y el trapecio superior casi no participa en ninguna variante (20 varones). Un tercer estudio vio que el deslizamiento tuvo los picos más altos de trapecio inferior por debajo de 90°, pero menos que el ejercicio en Y boca abajo. Los estudios no coinciden del todo: uno pequeño de 2021, que no se ha podido consultar entero, halló la menor activación de los cuatro músculos en el deslizamiento. Sin pauta en los estudios: las 8-10 repeticiones son práctica habitual. El nombre «deslizamiento escapular» no prueba que el omóplato haga lo que se anima: el maniquí no tiene omóplato, y solo sube y adelanta el hombro con la clavícula, sin mostrar cómo rueda el omóplato.",
+  "fuentes": [
+    {
+      "titulo": "A comparison of serratus anterior muscle activation during a wall slide exercise and other traditional exercises",
+      "autor": "Hardwick, Beebe, McDonnell y Lang, J Orthop Sports Phys Ther, 2006",
+      "url": "https://doi.org/10.2519/jospt.2006.2306"
+    },
+    {
+      "titulo": "Theraband applications for improved upper extremity wall-slide exercises",
+      "autor": "Uysal, Akoğlu, Kara y cols., J Athl Train, 2022",
+      "url": "https://doi.org/10.4085/1062-6050-0305.21"
+    },
+    {
+      "titulo": "Variation of muscle recruitment during exercises performed below horizontal arm elevation that target the lower trapezius",
+      "autor": "Garcia y cols., J Electromyogr Kinesiol, 2023",
+      "url": "https://doi.org/10.1016/j.jelekin.2023.102777"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

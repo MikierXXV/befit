@@ -1,0 +1,75 @@
+{
+  "id": "estiramiento-elevador-escapula",
+  "grupo_id": "movilidad",
+  "orden": 6,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Levator scapulae stretch",
+  "resumen": "Sitting, turn the head to the opposite side and drop the chin towards the chest, looking towards the opposite armpit, to stretch between the neck and the top of the shoulder blade.",
+  "movimiento_id": "estiramiento-elevador-escapula",
+  "ejecucion": [
+    "Sit with a long back and hold the seat under your thigh with the hand of the side you are stretching: that keeps that shoulder low.",
+    "Turn your head about 45° to the opposite side, as if looking towards the opposite armpit. Turn only that far: turn too much and you stretch the side of the neck and lose the muscle.",
+    "Let your chin drop towards your chest in that direction. With the other hand, rest only the weight of the arm on the back of your head, without pushing.",
+    "Feel the stretch between the neck and the top of the shoulder blade. Hold for 30 seconds, breathing calmly, release slowly and switch sides; two sets per side add up to 60 seconds."
+  ],
+  "precauciones": [
+    "Feeling a stretch is fine, sharp pain is not: do not push the head or bounce. If you feel dizzy, get blurred vision or pain running down the arm, stop.",
+    "Be careful with the turn if you get dizzy or have had neck surgery: check first. Same with a cervical disc herniation, stenosis, radiculopathy or previous whiplash.",
+    "Do not go over 30 seconds in a row per repetition: in one trial, 60 seconds worsened nerve-conduction signals from the neck, temporarily.",
+    "If you feel tingling or numbness in the arm or hand, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "trapecio_superior"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "serrato"
+    ]
+  },
+  "matices": "It is told apart from the upper trapezius stretch because they are neighbouring structures and get confused: here the head turns and flexes; there it tilts. A comparison of positions (24 university students with a shortened levator) found that sitting gave more gain in levator length and in cervical range than on all fours or lying face down, which is why this card is seated; it is a small sample and an acute effect. For duration, the support is the trial of 100 patients with myofascial pain that stretched upper trapezius and levator: 30 and 60 seconds improved pain and pressure pain threshold more than 15 or nothing, with no advantage of 60, and 60 s worsened nerve signals for about 2 hours; those trials are in people with pain and do not prove that stretching relieves neck pain in people without it. The map has no levator scapulae: it is marked on the upper trapezius, the nearest zone. It is not claimed to improve posture or prevent injuries: experts do not recommend stretching for those purposes. The 2 × 30 s per side are a practical dose within what the ACSM and the Delphi consensus indicate, not proven for this movement.",
+  "fuentes": [
+    {
+      "titulo": "Stretching position can affect levator scapular muscle activity, length, and cervical range of motion in people with a shortened levator scapulae",
+      "autor": "Jeong, Cynn, Yi et al., Phys Ther Sport, 2017",
+      "url": "https://doi.org/10.1016/j.ptsp.2017.04.001"
+    },
+    {
+      "titulo": "Optimal duration of stretching exercise in patients with chronic myofascial pain syndrome: a randomized controlled trial",
+      "autor": "Mansoori, Moustafa, Ahbouch and Harrison, J Rehabil Med, 2021",
+      "url": "https://doi.org/10.2340/16501977-2781"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

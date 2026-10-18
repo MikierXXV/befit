@@ -109,6 +109,14 @@ export const RANGOS = {
   'columna.lateral': [-35, 35],
   'columna.rotacion': [-45, 45],
   'cuello.flexion': [-60, 50],
+  /*
+   * Inclinación lateral y rotación del cuello, para los estiramientos de trapecio superior y de
+   * elevador de la escápula. Rangos de la AAOS para la columna cervical: inclinación lateral unos 45°
+   * a cada lado, rotación unos 80°. Positivo, como en la columna: lateral hacia la derecha (−X) y
+   * rotación con la mirada hacia la izquierda (+X).
+   */
+  'cuello.lateral': [-45, 45],
+  'cuello.rotacion': [-80, 80],
 };
 
 /* ---------------------------------------------------------------- utilidades de vector -- */
@@ -345,7 +353,7 @@ export function aplicarPose(esq, pose, definicion = {}) {
   const Fcuello = Ftorax.clone().multiply(rotacionTronco(cuello));
   orientar(esq, huesos.cuello, Fcuello);
   orientar(esq, huesos.cabeza, Fcuello);
-  anotar(null, 'cuello.flexion', cuello.flexion ?? 0);
+  for (const k of ['flexion', 'lateral', 'rotacion']) anotar(null, `cuello.${k}`, cuello[k] ?? 0);
 
   const marcos = { mundo: new Quaternion(), pelvis: Fpelvis, torax: Ftorax };
 

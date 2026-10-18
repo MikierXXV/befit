@@ -1,0 +1,75 @@
+{
+  "id": "estiramiento-trapecio-superior",
+  "grupo_id": "movilidad",
+  "orden": 5,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Upper trapezius stretch",
+  "resumen": "Tilt the head so the ear moves towards the same-side shoulder, keeping the shoulder low, to stretch the side of the neck and the top of the trapezius.",
+  "movimiento_id": "estiramiento-trapecio-superior",
+  "ejecucion": [
+    "Standing or sitting, with a long back and relaxed, low shoulders. Let the opposite arm hang, or hold the seat with it, to keep that shoulder down.",
+    "Tilt your head so your ear moves towards the same-side shoulder, without lifting the shoulder. Tilt, do not turn: your nose keeps facing forward or drifts only slightly.",
+    "For a little more stretch, rest the hand of that side on your head without pushing: the weight of the arm is enough. Do not arch your neck backwards.",
+    "Hold for 30 seconds, breathing calmly and without holding your breath. Release slowly and repeat on the other side; two sets per side add up to 60 seconds."
+  ],
+  "precauciones": [
+    "Feeling a stretch is fine, sharp pain is not: do not push the head or bounce. If you feel dizzy, get blurred vision or pain running down the arm, stop.",
+    "Do not go over 30 seconds in a row per repetition: in one trial, 60 seconds worsened nerve-conduction signals from the neck, temporarily.",
+    "With a cervical disc herniation, stenosis, radiculopathy, previous whiplash or neck surgery, check with a professional first.",
+    "If you feel tingling or numbness in the arm or hand, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "trapecio_superior"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "serrato"
+    ]
+  },
+  "matices": "The trials involve people with chronic neck pain or myofascial pain: in a trial of 100 patients, 30 and 60 seconds improved pain and pressure pain threshold more than 15 seconds or nothing, with no advantage of 60 over 30, and the authors conclude that 30 s is optimal; that is why this stops there. Those effects were measured after one session and at 2 hours, not with daily use, and the paper itself has inconsistencies between its abstract and its results. In a second trial (125 women with chronic neck pain), stretching 5 days a week for 4 weeks lowered pain slightly less than manual therapy, with no significant difference; its abstract does not describe which stretches were done. In people without pain the support is only the gain in range, and it is not claimed to relieve neck pain or to help with «desk posture»: experts do not recommend stretching to change posture or to prevent injuries. That the hand on the head adds range is not proven, hence the request for minimal pressure. The map shows the upper trapezius; the levator scapulae, which is stretched at the same time, has its own card. The 2 × 30 s per side are a practical dose within what the ACSM and the Delphi consensus indicate (60 s accumulated), not proven for this movement.",
+  "fuentes": [
+    {
+      "titulo": "Optimal duration of stretching exercise in patients with chronic myofascial pain syndrome: a randomized controlled trial",
+      "autor": "Mansoori, Moustafa, Ahbouch and Harrison, J Rehabil Med, 2021",
+      "url": "https://doi.org/10.2340/16501977-2781"
+    },
+    {
+      "titulo": "Stretching exercises vs manual therapy in treatment of chronic neck pain: a randomized, controlled cross-over trial",
+      "autor": "Ylinen, Kautiainen, Wirén and Häkkinen, J Rehabil Med, 2007",
+      "url": "https://doi.org/10.2340/16501977-0015"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

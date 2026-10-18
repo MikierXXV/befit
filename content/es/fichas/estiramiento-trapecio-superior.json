@@ -1,0 +1,75 @@
+{
+  "id": "estiramiento-trapecio-superior",
+  "grupo_id": "movilidad",
+  "orden": 5,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento de trapecio superior",
+  "resumen": "Inclinar la cabeza llevando la oreja hacia el hombro del mismo lado, con el hombro bajo, para estirar el lateral del cuello y la parte alta del trapecio.",
+  "movimiento_id": "estiramiento-trapecio-superior",
+  "ejecucion": [
+    "De pie o sentado, con la espalda larga y los hombros relajados y bajos. Deja caer el brazo del lado contrario o agarra el asiento con él para fijar ese hombro abajo.",
+    "Inclina la cabeza llevando la oreja hacia el hombro del mismo lado, sin subir el hombro. Inclina, no gires: la nariz sigue mirando al frente o apenas se desvía.",
+    "Si quieres algo más de tirantez, apoya la mano de ese lado sobre la cabeza, sin empujar: basta el peso del brazo. Sin arquear el cuello hacia atrás.",
+    "Mantén 30 segundos respirando con calma, sin contener el aire. Suelta despacio y repite con el otro lado; con dos series por lado suman 60 segundos."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: nada de empujar la cabeza ni hacer rebotes. Si notas mareo, visión borrosa o dolor que baja por el brazo, para.",
+    "No pases de 30 segundos seguidos en cada repetición: en un ensayo, 60 segundos empeoraron de forma transitoria señales de conducción nerviosa del cuello.",
+    "Con hernia cervical, estenosis, radiculopatía, un latigazo cervical previo o cirugía de cuello, consulta antes.",
+    "Si aparece hormigueo o adormecimiento en el brazo o la mano, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "trapecio_superior"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "serrato"
+    ]
+  },
+  "matices": "Los ensayos son en personas con dolor crónico de cuello o con dolor miofascial: en un ensayo con 100 pacientes, 30 y 60 segundos mejoraron el dolor y el umbral de dolor a la presión más que 15 segundos o nada, sin ventaja de 60 sobre 30, y los autores concluyen que 30 s es lo óptimo; por eso aquí no se pasa de ahí. Esos efectos se midieron tras una sesión y a las 2 horas, no con uso diario, y el propio artículo tiene incoherencias entre resumen y resultados. En un segundo ensayo (125 mujeres con dolor crónico de cuello), estirar 5 días por semana durante 4 semanas bajó el dolor algo menos que la terapia manual, sin diferencia significativa; su resumen no describe qué estiramientos se hicieron. En quien no tiene dolor, el respaldo es solo la ganancia de rango, y no se afirma que alivie el dolor de cuello ni que sirva contra la «postura de ordenador»: los expertos no recomiendan estirar para cambiar la postura ni para prevenir lesiones. Que la mano en la cabeza añada rango no está probado: por eso se pide presión mínima. El mapa muestra el trapecio superior; el elevador de la escápula, que se estira a la vez, tiene su propia ficha. Los 2 × 30 s por lado son una pauta práctica dentro de lo que indican el ACSM y el consenso Delphi (60 s acumulados), no probada para este gesto.",
+  "fuentes": [
+    {
+      "titulo": "Optimal duration of stretching exercise in patients with chronic myofascial pain syndrome: a randomized controlled trial",
+      "autor": "Mansoori, Moustafa, Ahbouch y Harrison, J Rehabil Med, 2021",
+      "url": "https://doi.org/10.2340/16501977-2781"
+    },
+    {
+      "titulo": "Stretching exercises vs manual therapy in treatment of chronic neck pain: a randomized, controlled cross-over trial",
+      "autor": "Ylinen, Kautiainen, Wirén y Häkkinen, J Rehabil Med, 2007",
+      "url": "https://doi.org/10.2340/16501977-0015"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

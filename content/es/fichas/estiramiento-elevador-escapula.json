@@ -1,0 +1,75 @@
+{
+  "id": "estiramiento-elevador-escapula",
+  "grupo_id": "movilidad",
+  "orden": 6,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento del elevador de la escápula",
+  "resumen": "Sentado, girar la cabeza hacia el lado contrario y dejar caer la barbilla hacia el pecho, mirando hacia la axila opuesta, para estirar entre el cuello y la parte alta del omóplato.",
+  "movimiento_id": "estiramiento-elevador-escapula",
+  "ejecucion": [
+    "Siéntate con la espalda larga y agarra el asiento por debajo del muslo con la mano del lado que vas a estirar: eso mantiene ese hombro bajo.",
+    "Gira la cabeza unos 45° hacia el lado contrario, como mirando hacia la axila opuesta. Gira solo hasta ahí: si giras demasiado, estiras el cuello de lado y pierdes el músculo.",
+    "Deja caer la barbilla hacia el pecho en esa dirección. Con la otra mano, apoya solo el peso del brazo sobre la parte de atrás de la cabeza, sin empujar.",
+    "Nota la tirantez entre el cuello y la parte alta del omóplato. Mantén 30 segundos respirando con calma, suelta despacio y cambia de lado; con dos series por lado suman 60 segundos."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: sin empujar la cabeza ni rebotar. Si hay mareo, visión borrosa o dolor que baja por el brazo, para.",
+    "Cuidado con el giro si tienes mareos o cirugía cervical previa: consulta antes. También con hernia cervical, estenosis, radiculopatía o latigazo previo.",
+    "No pases de 30 segundos seguidos en cada repetición: en un ensayo, 60 segundos empeoraron de forma transitoria señales de conducción nerviosa del cuello.",
+    "Si aparece hormigueo o adormecimiento en el brazo o la mano, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "trapecio_superior"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "serrato"
+    ]
+  },
+  "matices": "Se distingue del estiramiento de trapecio superior porque son estructuras vecinas y se confunden: aquí se gira y se flexiona la cabeza; allí se inclina. Una comparación de posiciones (24 universitarios con el elevador acortado) vio que sentado daba más ganancia de longitud del elevador y de rango cervical que a cuatro patas o boca abajo, y por eso la ficha es sentada; es una muestra pequeña y un efecto agudo. Para la duración, el respaldo es el ensayo con 100 pacientes con dolor miofascial que estiraba trapecio superior y elevador: 30 y 60 segundos mejoraron el dolor y el umbral de dolor a la presión más que 15 o nada, sin ventaja de 60, y 60 s empeoró señales nerviosas durante unas 2 horas; esos ensayos son en personas con dolor y no prueban que el estiramiento alivie el dolor de cuello en quien no lo tiene. El mapa no tiene elevador de la escápula: se anota en el trapecio superior, la zona más cercana. No se afirma que mejore la postura ni que prevenga lesiones: los expertos no recomiendan estirar con esos fines. Los 2 × 30 s por lado son una pauta práctica dentro de lo que indican el ACSM y el consenso Delphi, no probada para este gesto.",
+  "fuentes": [
+    {
+      "titulo": "Stretching position can affect levator scapular muscle activity, length, and cervical range of motion in people with a shortened levator scapulae",
+      "autor": "Jeong, Cynn, Yi y cols., Phys Ther Sport, 2017",
+      "url": "https://doi.org/10.1016/j.ptsp.2017.04.001"
+    },
+    {
+      "titulo": "Optimal duration of stretching exercise in patients with chronic myofascial pain syndrome: a randomized controlled trial",
+      "autor": "Mansoori, Moustafa, Ahbouch y Harrison, J Rehabil Med, 2021",
+      "url": "https://doi.org/10.2340/16501977-2781"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}
