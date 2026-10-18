@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. De pie, brazos al frente a media altura y quietos: solo gira la muñeca. El círculo es la extensión (coseno) y la desviación radial/cubital (seno) desfasadas 90° a lo largo de ocho poses; el ciclo da una vuelta, y el otro sentido es el mismo recorrido a la inversa (se explica en los pasos).",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. De pie, codos doblados a 90° junto al cuerpo, antebrazos al frente y palmas abajo (pronacion 85), quietos: solo gira la muñeca. Con el brazo casi recto a 45° parecía rígido, y con la palma hacia dentro la flexión cruzaba los dedos de las dos manos delante de la tripa. El círculo es la extensión (coseno) y la desviación radial/cubital (seno) desfasadas 90° a lo largo de ocho poses; el ciclo da una vuelta, y el otro sentido es el mismo recorrido a la inversa (se explica en los pasos).",
   "id": "circulos-muneca",
   "duracion": 6,
   "cartel": {
@@ -36,20 +36,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 40,
             "desviacion": 5
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -102,20 +103,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 28,
             "desviacion": 19
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -168,20 +170,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 0,
             "desviacion": 25
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -234,20 +237,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": -28,
             "desviacion": 19
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -300,20 +304,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": -40,
             "desviacion": 5
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -366,20 +371,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": -28,
             "desviacion": -9
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -432,20 +438,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 0,
             "desviacion": -15
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -498,20 +505,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 28,
             "desviacion": -9
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
@@ -564,20 +572,21 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
+            0.19,
             1.1,
-            0.4
+            0.33
           ],
           "codo_hacia": [
-            0.3,
+            0.45,
             -1,
-            0
+            -0.35
           ],
           "cierre": 0.5,
           "muneca": {
             "extension": 40,
             "desviacion": 5
-          }
+          },
+          "pronacion": 85
         }
       },
       "piernas": {
