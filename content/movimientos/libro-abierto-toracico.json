@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Un lado: tumbado sobre el derecho (lado 'd' abajo, cabeza hacia -X, como abduccion-cadera-tumbado). El brazo de arriba es el izquierdo ('i').",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Un lado: tumbado sobre el derecho (lado d abajo, cabeza hacia -X, como abduccion-cadera-tumbado). El brazo de arriba es el izquierdo (i). La cabeza apoya en un cojín bajo (un `pared` de 10 cm): sin él quedaba a 13-22 cm del suelo sostenida por el cuello, y la ficha dice «con la cabeza apoyada». El brazo de abajo va con OBJETIVO en el suelo, palma arriba (`codo_hacia` -X, `pronacion` -18 y muñeca -10 para que la mano quede plana): con ángulos giraba con el tronco y se levantaba hasta 44 cm. Como el giro del tronco adelanta el hombro de abajo, la mano resbala 13 cm hacia delante en la apertura y el codo se dobla ~25°; fija, el codo llegaba a 86°. Cámara lateral (desde la cabeza): desde delante, el brazo que se abre quedaba detrás del cuerpo.",
   "$comment_libro": "El brazo de arriba se abre con la ABDUCCIÓN, no con la rotación: con el brazo adelantado (flexión 90), la abducción gira en el plano vertical perpendicular a la columna, que es el de la tapa del libro. La rotación del hombro gira alrededor del brazo colgando, y así no mueve nada. La columna aporta 45° de giro de la parte alta, el máximo de su rango.",
   "id": "libro-abierto-toracico",
   "duracion": 4.5,
@@ -11,11 +11,11 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "frontal",
+    "vista": "lateral",
     "proporcion": "16 / 9"
   },
   "cartel": {
-    "vista": "frontal",
+    "vista": "lateral",
     "fase": 0.5,
     "encuadre": "fase"
   },
@@ -27,7 +27,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.187,
+          0.193,
           0
         ],
         "orientacion": {
@@ -36,31 +36,48 @@
       },
       "columna": {
         "flexion": 0,
-        "lateral": -20,
+        "lateral": -12,
         "rotacion": 0
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 16,
+        "lateral": 20,
         "rotacion": 0
       },
       "brazos": {
         "d": {
-          "hombro": {
-            "flexion": 90,
-            "abduccion": 0
-          },
-          "codo": {
-            "flexion": 0
+          "objetivo": [
+            -0.57,
+            0.08,
+            0.53
+          ],
+          "codo_hacia": [
+            -1,
+            0,
+            0
+          ],
+          "cierre": 0.1,
+          "pronacion": -18,
+          "muneca": {
+            "extension": -10
           }
         },
         "i": {
           "hombro": {
             "flexion": 90,
-            "abduccion": -25
+            "abduccion": -28
           },
           "codo": {
             "flexion": 0
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 8
+          },
+          "cierre": 0.1,
+          "pronacion": 0,
+          "muneca": {
+            "extension": 8
           }
         }
       },
@@ -93,7 +110,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.193,
+          0.197,
           0
         ],
         "orientacion": {
@@ -102,22 +119,30 @@
       },
       "columna": {
         "flexion": 0,
-        "lateral": -15,
+        "lateral": -11,
         "rotacion": 22
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 16,
+        "lateral": 20,
         "rotacion": 25
       },
       "brazos": {
         "d": {
-          "hombro": {
-            "flexion": 90,
-            "abduccion": 0
-          },
-          "codo": {
-            "flexion": 0
+          "objetivo": [
+            -0.57,
+            0.08,
+            0.5850000000000001
+          ],
+          "codo_hacia": [
+            -1,
+            0,
+            0
+          ],
+          "cierre": 0.1,
+          "pronacion": -18,
+          "muneca": {
+            "extension": -10
           }
         },
         "i": {
@@ -127,6 +152,15 @@
           },
           "codo": {
             "flexion": 0
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 3
+          },
+          "cierre": 0.1,
+          "pronacion": 0,
+          "muneca": {
+            "extension": 8
           }
         }
       },
@@ -174,17 +208,25 @@
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 16,
+        "lateral": 20,
         "rotacion": 50
       },
       "brazos": {
         "d": {
-          "hombro": {
-            "flexion": 90,
-            "abduccion": 0
-          },
-          "codo": {
-            "flexion": 0
+          "objetivo": [
+            -0.57,
+            0.08,
+            0.665
+          ],
+          "codo_hacia": [
+            -1,
+            0,
+            0
+          ],
+          "cierre": 0.1,
+          "pronacion": -18,
+          "muneca": {
+            "extension": -10
           }
         },
         "i": {
@@ -194,6 +236,15 @@
           },
           "codo": {
             "flexion": 0
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
+          "cierre": 0.1,
+          "pronacion": 0,
+          "muneca": {
+            "extension": 8
           }
         }
       },
@@ -226,7 +277,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.195,
+          0.197,
           0
         ],
         "orientacion": {
@@ -235,22 +286,30 @@
       },
       "columna": {
         "flexion": 0,
-        "lateral": -15,
+        "lateral": -11,
         "rotacion": 25
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 16,
+        "lateral": 20,
         "rotacion": 30
       },
       "brazos": {
         "d": {
-          "hombro": {
-            "flexion": 90,
-            "abduccion": 0
-          },
-          "codo": {
-            "flexion": 0
+          "objetivo": [
+            -0.57,
+            0.08,
+            0.595
+          ],
+          "codo_hacia": [
+            -1,
+            0,
+            0
+          ],
+          "cierre": 0.1,
+          "pronacion": -18,
+          "muneca": {
+            "extension": -10
           }
         },
         "i": {
@@ -260,6 +319,15 @@
           },
           "codo": {
             "flexion": 0
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 3
+          },
+          "cierre": 0.1,
+          "pronacion": 0,
+          "muneca": {
+            "extension": 8
           }
         }
       },
@@ -292,7 +360,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.187,
+          0.193,
           0
         ],
         "orientacion": {
@@ -301,31 +369,48 @@
       },
       "columna": {
         "flexion": 0,
-        "lateral": -20,
+        "lateral": -12,
         "rotacion": 0
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 16,
+        "lateral": 20,
         "rotacion": 0
       },
       "brazos": {
         "d": {
-          "hombro": {
-            "flexion": 90,
-            "abduccion": 0
-          },
-          "codo": {
-            "flexion": 0
+          "objetivo": [
+            -0.57,
+            0.08,
+            0.53
+          ],
+          "codo_hacia": [
+            -1,
+            0,
+            0
+          ],
+          "cierre": 0.1,
+          "pronacion": -18,
+          "muneca": {
+            "extension": -10
           }
         },
         "i": {
           "hombro": {
             "flexion": 90,
-            "abduccion": -25
+            "abduccion": -28
           },
           "codo": {
             "flexion": 0
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 8
+          },
+          "cierre": 0.1,
+          "pronacion": 0,
+          "muneca": {
+            "extension": 8
           }
         }
       },
@@ -352,5 +437,19 @@
         }
       }
     }
-  ]
+  ],
+  "implementos": {
+    "cojin": {
+      "tipo": "pared",
+      "posicion": [
+        -0.77,
+        0,
+        0.05
+      ],
+      "ancho": 0.18,
+      "grosor": 0.3,
+      "alto": 0.1,
+      "solido": true
+    }
+  }
 }
