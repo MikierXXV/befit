@@ -73,7 +73,13 @@ export const RANGOS = {
    * un pelo por detrás de la vertical, que es exactamente donde acaba un press— y no se publicaba.
    */
   'hombro.flexion': [-60, 185],
-  'hombro.abduccion': [-30, 180],
+  /*
+   * -45 y no -30 abajo. Con el brazo adelantado, la abducción negativa ES la aducción horizontal, y
+   * la AAOS (Greene y Heckman, 1994) la da en 135° desde los 90° de abducción: unos 45° más allá del
+   * plano sagital (Norkin y White, 120-135°). Con -30 la mano del estiramiento cruzado de hombro no
+   * pasaba de la línea media. Con el brazo colgando el tronco ya impide usar ese margen.
+   */
+  'hombro.abduccion': [-45, 180],
   'hombro.rotacion': [-90, 90],
   /*
    * La escápula, movida a través de la clavícula. Este esqueleto no tiene omóplato, y sin él el
@@ -97,7 +103,16 @@ export const RANGOS = {
   'muneca.desviacion': [-20, 30],
   'cadera.flexion': [-30, 130],
   'cadera.abduccion': [-30, 50],
-  'cadera.rotacion': [-45, 45],
+  /*
+   * Positivo es rotación externa (la espinilla, con la rodilla doblada, va hacia la línea media) y
+   * negativo, interna. La interna, 45° como en la AAOS (Norkin y White la recogen igual). La externa
+   * llega a 60°: es la cifra de Kapandji (Fisiología articular, t. 2: externa 60°, interna 30-40°) y
+   * el techo del intervalo clínico de 40-60°. Con el 45° de la AAOS el 90/90 no cabía: con las dos
+   * rodillas a 90° y las espinillas en el suelo, la cadera de delante pide más de 60° de externa con
+   * la pelvis plana, y aun cargada sobre ese glúteo (33° de ladeo), unos 53°; la de atrás, 38° de
+   * interna.
+   */
+  'cadera.rotacion': [-45, 60],
   'rodilla.flexion': [0, 155],
   'tobillo.dorsiflexion': [-50, 40],
   /* Los dedos del pie doblan hasta unos 80° al apoyar sobre el metatarso; más es una lesión. */
