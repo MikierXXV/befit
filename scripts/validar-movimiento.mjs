@@ -1024,6 +1024,9 @@ function sembrar(cil, cada) {
 function redactar(aviso) {
   const parte = { mano: 'La mano', pie: 'El pie' }[aviso.miembro];
   const lado = { i: 'izquierda', d: 'derecha' }[aviso.lado];
+  if (aviso.tipo === 'rotacion_ignorada') {
+    return `La pierna ${lado} declara cadera.rotacion junto a un objetivo: el objetivo manda y la rotación no se aplica (usa cadera por ángulos, o quita la rotación)`;
+  }
   if (aviso.tipo === 'recorte') {
     // Con un decimal: este aviso salta con medio centímetro, y "0 cm" no dice nada.
     return `${parte} ${lado} tendría que ir ${(aviso.falta * 100).toFixed(1)} cm más lejos de lo que da el brazo: el implemento está demasiado lejos y la mano lo suelta`;

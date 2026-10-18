@@ -775,6 +775,15 @@ function posarPierna(esq, pose, l, Fpelvis, anotar, avisos) {
     const dir = ABAJO.clone().applyQuaternion(Fmuslo).applyQuaternion(Fpelvis.clone().invert());
     anotar(l, 'cadera.flexion', Math.atan2(dir.z, -dir.y) / GRAD);
     anotar(l, 'cadera.abduccion', abduccionDe(dir, l));
+    /*
+     * El `objetivo` fija el muslo por dónde va el pie y no deja girarlo sobre su eje: una
+     * `cadera.rotacion` declarada junto a él no se aplicaría. Se anota para que el validador mire su
+     * rango, y se avisa: sin esto, el número se escribía y el maniquí no lo hacía.
+     */
+    if (typeof m.cadera?.rotacion === 'number') {
+      anotar(l, 'cadera.rotacion', m.cadera.rotacion);
+      avisos.push({ tipo: 'rotacion_ignorada', miembro: 'pie', lado: l });
+    }
   } else {
     Fmuslo = Fpelvis.clone().multiply(rotacionEsferica(m.cadera, l));
     flexionRodilla = m.rodilla?.flexion ?? 0;
