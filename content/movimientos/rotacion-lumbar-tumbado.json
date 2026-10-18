@@ -73,30 +73,117 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.07
+            0.11,
+            -0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
-            0
+            -0.3
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -10
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.07
+            0.11,
+            0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
+            0.3
+          ],
+          "tobillo": {
+            "dorsiflexion": -10
+          }
+        }
+      }
+    },
+    {
+      "t": 0.09,
+      "curva": "controlada",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.141,
+          0
+        ],
+        "orientacion": {
+          "ladeo": 90,
+          "inclinacion": -65.25
+        }
+      },
+      "columna": {
+        "flexion": 0,
+        "rotacion": 24.750000000000004
+      },
+      "cuello": {
+        "flexion": 0,
+        "rotacion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            -0.52,
+            0.075,
+            -0.7
+          ],
+          "codo_hacia": [
+            0,
+            1,
             0
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "pronacion": 90,
+          "cierre": 0.1
+        },
+        "d": {
+          "objetivo": [
+            -0.52,
+            0.092,
+            0.7
+          ],
+          "codo_hacia": [
+            0,
+            1,
+            0
+          ],
+          "pronacion": 90,
+          "cierre": 0.1
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.27,
+            0.11,
+            -0.043
+          ],
+          "rodilla_hacia": [
+            0.3,
+            0.908,
+            0.279
+          ],
+          "tobillo": {
+            "dorsiflexion": -2.5
+          }
+        },
+        "d": {
+          "objetivo": [
+            0.27,
+            0.106,
+            0.077
+          ],
+          "rodilla_hacia": [
+            0.3,
+            0.908,
+            0.009
+          ],
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
@@ -157,30 +244,32 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.030000000000000006
+            0.11,
+            -0.03
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            0.707
+            0.207
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": 0
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.11000000000000001
+            0.11,
+            0.09
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            0.707
+            0.207
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -23
+          }
         }
       }
     },
@@ -240,30 +329,32 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.030000000000000006
+            0.11,
+            -0.03
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            0.707
+            0.207
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": 0
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.11000000000000001
+            0.11,
+            0.09
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            0.707
+            0.207
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -23
+          }
         }
       }
     },
@@ -323,30 +414,32 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.052000000000000005
+            0.11,
+            -0.046
           ],
           "rodilla_hacia": [
             0.3,
             0.938,
-            0.346
+            0.286
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -2.5
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.08800000000000001
+            0.106,
+            0.074
           ],
           "rodilla_hacia": [
             0.3,
             0.938,
-            0.346
+            -0.044
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -15
+          }
         }
       }
     },
@@ -407,30 +500,117 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.07
+            0.11,
+            -0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
-            0
+            -0.3
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -10
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.07
+            0.11,
+            0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
+            0.3
+          ],
+          "tobillo": {
+            "dorsiflexion": -10
+          }
+        }
+      }
+    },
+    {
+      "t": 0.59,
+      "curva": "controlada",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.141,
+          0
+        ],
+        "orientacion": {
+          "ladeo": 90,
+          "inclinacion": -114.75
+        }
+      },
+      "columna": {
+        "flexion": 0,
+        "rotacion": -24.750000000000004
+      },
+      "cuello": {
+        "flexion": 0,
+        "rotacion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            -0.52,
+            0.092,
+            -0.7
+          ],
+          "codo_hacia": [
+            0,
+            1,
             0
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "pronacion": 90,
+          "cierre": 0.1
+        },
+        "d": {
+          "objetivo": [
+            -0.52,
+            0.075,
+            0.7
+          ],
+          "codo_hacia": [
+            0,
+            1,
+            0
+          ],
+          "pronacion": 90,
+          "cierre": 0.1
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.27,
+            0.106,
+            -0.076
+          ],
+          "rodilla_hacia": [
+            0.3,
+            0.908,
+            -0.009
+          ],
+          "tobillo": {
+            "dorsiflexion": -15
+          }
+        },
+        "d": {
+          "objetivo": [
+            0.27,
+            0.11,
+            0.044
+          ],
+          "rodilla_hacia": [
+            0.3,
+            0.908,
+            -0.279
+          ],
+          "tobillo": {
+            "dorsiflexion": -2.5
+          }
         }
       }
     },
@@ -491,35 +671,31 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.11000000000000001
+            0.11,
+            -0.09
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            -0.707
+            -0.207
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 10
+            "dorsiflexion": -23
           }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.030000000000000006
+            0.11,
+            0.03
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            -0.707
+            -0.207
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 10
+            "dorsiflexion": 0
           }
         }
       }
@@ -580,35 +756,31 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.11000000000000001
+            0.11,
+            -0.09
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            -0.707
+            -0.207
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 10
+            "dorsiflexion": -23
           }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.030000000000000006
+            0.11,
+            0.03
           ],
           "rodilla_hacia": [
             0.3,
             0.707,
-            -0.707
+            -0.207
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 10
+            "dorsiflexion": 0
           }
         }
       }
@@ -669,35 +841,31 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.08800000000000001
+            0.106,
+            -0.073
           ],
           "rodilla_hacia": [
             0.3,
             0.938,
-            -0.346
+            0.044
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 4.5
+            "dorsiflexion": -15
           }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.052000000000000005
+            0.11,
+            0.047
           ],
           "rodilla_hacia": [
             0.3,
             0.938,
-            -0.346
+            -0.286
           ],
-          "pie_plano": false,
-          "apertura": 4,
           "tobillo": {
-            "dorsiflexion": 4.5
+            "dorsiflexion": -2.5
           }
         }
       }
@@ -758,30 +926,32 @@
         "i": {
           "objetivo": [
             0.27,
-            0.104,
-            -0.07
+            0.11,
+            -0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
-            0
+            -0.3
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -10
+          }
         },
         "d": {
           "objetivo": [
             0.27,
-            0.104,
-            0.07
+            0.11,
+            0.06
           ],
           "rodilla_hacia": [
             0.3,
             1,
-            0
+            0.3
           ],
-          "pie_plano": true,
-          "apertura": 4
+          "tobillo": {
+            "dorsiflexion": -10
+          }
         }
       }
     }
