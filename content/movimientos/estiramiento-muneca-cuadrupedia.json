@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Cuadrupedia con las palmas planas y los dedos hacia delante: la base es la de perro-pajaro. Las manos no se mueven; el peso se desplaza hacia atrás y hacia delante, y la muñeca recorre su extensión. Solo la versión con las palmas en el suelo; la del dorso de la mano se describe en los pasos.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Cuadrupedia con las palmas planas y los dedos hacia delante: la base es la de perro-pajaro. Las manos no se mueven; el peso se desplaza hacia atrás y hacia delante, y la muñeca recorre su extensión. Solo la versión con las palmas en el suelo; la del dorso de la mano se describe en los pasos. Tronco a 80° con la cadera a 0,53: a 88° y 0,50 los hombros quedaban bajos y los codos se doblaban hacia fuera, como una rana. La frontal se aleja con camara.margen: la caja es honda y la cabeza quedaba pegada a la lente.",
   "id": "estiramiento-muneca-cuadrupedia",
   "duracion": 8,
   "cartel": {
@@ -12,7 +12,10 @@
   },
   "camara": {
     "vista": "lateral",
-    "detalle": "mano_d"
+    "detalle": "mano_d",
+    "margen": {
+      "frontal": 1.4
+    }
   },
   "poses": [
     {
@@ -22,30 +25,30 @@
       "pelvis": {
         "posicion": [
           0,
-          0.5,
-          -0.2
+          0.53,
+          -0.22
         ],
         "orientacion": {
-          "inclinacion": 88
+          "inclinacion": 80
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": -18
+        "flexion": -10
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            0.3,
-            -1,
-            0
+            0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -57,12 +60,12 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            -0.3,
-            -1,
-            0
+            -0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -76,12 +79,12 @@
           "objetivo": [
             -0.12,
             0.17,
-            -0.52
+            -0.62
           ],
           "rodilla_hacia": [
-            -0.2,
+            -0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
@@ -91,12 +94,12 @@
           "objetivo": [
             0.12,
             0.17,
-            -0.52
+            -0.62
           ],
           "rodilla_hacia": [
-            0.2,
+            0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
@@ -111,30 +114,30 @@
       "pelvis": {
         "posicion": [
           0,
-          0.5,
-          -0.1
+          0.53,
+          -0.07
         ],
         "orientacion": {
-          "inclinacion": 88
+          "inclinacion": 82
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": -18
+        "flexion": -10
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            0.3,
-            -1,
-            0
+            0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -146,12 +149,12 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            -0.3,
-            -1,
-            0
+            -0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -165,12 +168,12 @@
           "objetivo": [
             -0.12,
             0.17,
-            -0.52
+            -0.49
           ],
           "rodilla_hacia": [
-            -0.2,
+            -0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
@@ -180,12 +183,12 @@
           "objetivo": [
             0.12,
             0.17,
-            -0.52
+            -0.49
           ],
           "rodilla_hacia": [
-            0.2,
+            0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
@@ -200,30 +203,30 @@
       "pelvis": {
         "posicion": [
           0,
-          0.5,
-          -0.2
+          0.53,
+          -0.22
         ],
         "orientacion": {
-          "inclinacion": 88
+          "inclinacion": 80
         }
       },
       "columna": {
         "flexion": 0
       },
       "cuello": {
-        "flexion": -18
+        "flexion": -10
       },
       "brazos": {
         "i": {
           "objetivo": [
             0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            0.3,
-            -1,
-            0
+            0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -235,12 +238,12 @@
           "objetivo": [
             -0.17,
             0.09,
-            0.42
+            0.38
           ],
           "codo_hacia": [
-            -0.3,
-            -1,
-            0
+            -0.25,
+            0,
+            -1
           ],
           "mano_plana": true,
           "cierre": 0,
@@ -254,12 +257,12 @@
           "objetivo": [
             -0.12,
             0.17,
-            -0.52
+            -0.62
           ],
           "rodilla_hacia": [
-            -0.2,
+            -0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
@@ -269,12 +272,12 @@
           "objetivo": [
             0.12,
             0.17,
-            -0.52
+            -0.62
           ],
           "rodilla_hacia": [
-            0.2,
+            0.1,
             -1,
-            0.2
+            0.3
           ],
           "tobillo": {
             "dorsiflexion": -20
