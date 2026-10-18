@@ -1,0 +1,63 @@
+{
+  "id": "rotacion-lumbar-tumbado",
+  "grupo_id": "movilidad",
+  "orden": 12,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "alterno",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Lying lumbar rotation with knees to one side",
+  "resumen": "Lying on your back with knees bent and arms out to the sides, let your knees drop together to one side without forcing, then slowly pass to the other.",
+  "movimiento_id": "rotacion-lumbar-tumbado",
+  "ejecucion": [
+    "Lie on your back with your knees bent and your feet flat on the floor, together, and your arms out to the sides with the palms down.",
+    "Let your knees drop together to one side, only as far as they go without effort, keeping both shoulders on the floor. Do not help with your hand.",
+    "Return to the centre slowly and pass to the other side, alternating without bouncing and breathing normally.",
+    "Do 8 to 10 repetitions per set, counting each side as one, and two sets."
+  ],
+  "precauciones": [
+    "Do not force the knee towards the floor with your hand or lift a shoulder to go further.",
+    "With acute low back pain, or a herniated disc with pain running down the leg, do not do it, or stop if the pain travels down.",
+    "With osteoporosis, do not force the rotation: reduce the range to where you feel no stretch.",
+    "In late pregnancy, shorten the range and do not lower your knees all the way to the floor."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "oblicuos",
+      "erectores"
+    ],
+    "sinergista": [
+      "gluteo_medio"
+    ],
+    "estabilizador": [
+      "abdomen"
+    ]
+  },
+  "matices": "No trial tests this exercise, and its support is the weakest in the set. The closest thing is a case-control study of 15 people with chronic low back pain and 15 without, measuring standing rotation: maximum range of rotation did not differ between groups, but the group with pain moved the spine more relative to the pelvis, which the authors interpret as poorly coordinated rotation, not a lack of rotation. Hence more rotation is not better, and the card does not promise to relieve low back pain or improve posture: it is gentle, low-amplitude mobility. It is a standing measurement, not of this exercise, and the sample is small. The 8-10 repetitions are common practice, not a proven dose. If the knees do not fall together, or the pelvis does not turn with them, the exercise changes.",
+  "fuentes": [
+    {
+      "titulo": "Relative mobility of the pelvis and spine during trunk axial rotation in chronic low back pain patients: a case-control study",
+      "autor": "Taniguchi, Tateuchi, Ibuki and Ichihashi, PLoS One, 2017",
+      "url": "https://doi.org/10.1371/journal.pone.0186369"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    }
+  ]
+}

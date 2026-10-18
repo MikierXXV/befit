@@ -1,0 +1,68 @@
+{
+  "id": "gato-camello",
+  "grupo_id": "movilidad",
+  "orden": 10,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Gato-camello",
+  "resumen": "A cuatro apoyos, redondear la espalda empujando el suelo con las manos y pasar despacio a arquearla con el pecho adelante, alternando con la respiración.",
+  "movimiento_id": "gato-camello",
+  "ejecucion": [
+    "Ponte a cuatro apoyos con las manos bajo los hombros y las rodillas bajo las caderas, la espalda en posición neutra y la mirada al suelo.",
+    "Exhala y redondea la espalda empujando el suelo con las manos, metiendo el coxis y bajando la cabeza hacia el pecho (el gato).",
+    "Inhala y pasa a arquear suavemente: el pecho y el coxis hacia delante y arriba, la cabeza siguiendo la columna sin echarla atrás (la vaca). No fuerces el final del recorrido.",
+    "Alterna despacio, sin rebotes y moviendo toda la columna, no solo el cuello. Haz de 8 a 10 ciclos por serie, dos series."
+  ],
+  "precauciones": [
+    "Si el dolor lumbar empeora al redondear o al arquear, reduce el recorrido hasta donde no moleste.",
+    "Con hernia discal que irradia a la pierna, para si aparece hormigueo o dolor que baja por ella.",
+    "Con osteoporosis, no fuerces la flexión: redondea solo hasta una espalda suavemente curvada.",
+    "Si molestan las muñecas o las rodillas, apóyate en los antebrazos o pon una toalla doblada bajo las rodillas."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores"
+    ],
+    "sinergista": [
+      "abdomen"
+    ],
+    "estabilizador": [
+      "serrato",
+      "gluteo_mayor"
+    ]
+  },
+  "matices": "Ningún ensayo prueba este ejercicio: no hay estudio que lo compare con no hacerlo ni que mida qué cambia. Se describe como movilidad suave de la columna sin carga, no como un estiramiento; lo de que «lubrica» o «suelta» la columna es un razonamiento de la práctica clínica, no una medida. Tampoco hay base para decir que alivie el dolor lumbar ni que mejore la postura, y los expertos no recomiendan estirar ni movilizar con ese fin. Las 8-10 repeticiones lentas son práctica habitual, no una pauta con evidencia. Se pide no forzar el final de cada rango porque la flexión repetida de la columna es lo que se aconseja limitar cuando hay dolor, aunque aquí no haya carga. El maniquí reparte el movimiento entre la zona lumbar y la torácica con una proporción fija, que no es la de cada persona.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

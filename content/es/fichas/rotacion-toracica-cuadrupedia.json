@@ -1,0 +1,70 @@
+{
+  "id": "rotacion-toracica-cuadrupedia",
+  "grupo_id": "movilidad",
+  "orden": 11,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Rotación torácica en cuadrupedia",
+  "resumen": "A cuatro apoyos con una mano en la nuca, abrir el codo hacia el techo siguiéndolo con la mirada para girar la parte alta de la espalda con la cadera quieta.",
+  "movimiento_id": "rotacion-toracica-cuadrupedia",
+  "ejecucion": [
+    "Ponte a cuatro apoyos con las manos bajo los hombros y las rodillas bajo las caderas. Lleva una mano detrás de la cabeza, con el codo apuntando hacia el lado, y apoya el otro brazo en el suelo.",
+    "Gira abriendo el codo hacia el techo, con la mirada siguiendo el codo. La cadera y las rodillas no se mueven: el giro sale de la parte alta de la espalda.",
+    "Haz una pausa corta soltando el aire y vuelve despacio al punto de partida, sin rebotes.",
+    "Haz de 8 a 10 repeticiones respirando con normalidad, cambia de lado y haz dos series por lado."
+  ],
+  "precauciones": [
+    "Con osteoporosis o una fractura vertebral, consulta antes: conviene limitar los giros repetidos y no forzar el final.",
+    "Si baja dolor u hormigueo hacia el brazo o la pierna, para; con dolor en las costillas, no fuerces el giro.",
+    "Si el hombro del brazo que apoya o del que abre duele (lesión o cirugía), reduce el arco o consulta antes.",
+    "Si molestan las muñecas o las rodillas, apóyate en el antebrazo o pon una toalla doblada bajo las rodillas."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "trapecio_medio"
+    ],
+    "sinergista": [
+      "oblicuos",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "serrato"
+    ]
+  },
+  "matices": "Este es el de mejor respaldo de los cuatro, pero indirecto. Un estudio de 39 adultos sanos comparó durante dos semanas esta rotación con una variante de pie y las dos mejoraron la rotación torácica de forma parecida; no tenía grupo de control, así que parte de la mejora puede ser aprendizaje de la prueba o el paso del tiempo. Estar a cuatro apoyos limita lo que gira la zona lumbar, y por eso se usa para medir la rotación torácica, aunque esa prueba no demuestra que el ejercicio sea mejor que otros. Los ensayos de programas de movilidad torácica (futbolistas, voleibolistas) dieron resultados mixtos y no aíslan este ejercicio; en el de futbolistas la cifosis, su resultado principal, no cambió. Por eso no se dice que mejore la postura ni que reduzca la curva de la espalda. Las 8-10 repeticiones son práctica habitual, no una pauta probada.",
+  "fuentes": [
+    {
+      "titulo": "Comparative analysis of thoracic rotation exercises: range of motion improvement in standing and quadruped variants",
+      "autor": "Murofushi, Mitomo, Hirohata y cols., Acta Med Okayama, 2024",
+      "url": "https://doi.org/10.18926/AMO/67200"
+    },
+    {
+      "titulo": "Reliability and validity of visual estimation in determining thorax rotation mobility using the quadruped lumbar-locked position",
+      "autor": "Whetstone, Matsel, Patton, Gehres y Schwartzkopf-Phifer, Int J Sports Phys Ther, 2024",
+      "url": "https://doi.org/10.26603/001c.116154"
+    },
+    {
+      "titulo": "Effects of adding thoracic spine exercises to routine soccer training on spinal alignment and mobility in professional male soccer players: a randomized controlled study",
+      "autor": "Bayram y Kaya, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01633-9"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

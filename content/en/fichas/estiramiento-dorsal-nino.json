@@ -1,0 +1,68 @@
+{
+  "id": "estiramiento-dorsal-nino",
+  "grupo_id": "movilidad",
+  "orden": 9,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Child's pose lat stretch with arms forward",
+  "resumen": "On all fours, sit back onto your heels with your arms stretched forward and walk your hands to one side to stretch the opposite side of your back.",
+  "movimiento_id": "estiramiento-dorsal-nino",
+  "ejecucion": [
+    "Get on all fours on a soft surface. Sit back onto your heels with your knees slightly wider than your hips and stretch both arms forward along the floor.",
+    "Walk your hands to one side, to your right, until your trunk leans and you feel a stretch along your left side, from the armpit to the waist.",
+    "Sink your chest towards the floor with the arm and shoulder long, not shrugged towards your ear. Keep your hips against your heels; if they lift, shorten the hand walk.",
+    "Hold for 30 seconds, breathing calmly, without bouncing. Bring your hands back to the centre, repeat towards the other side and do two sets per side."
+  ],
+  "precauciones": [
+    "With knee arthritis or a knee replacement, put a folded towel under your knees and shins, or skip the position.",
+    "If the shoulder hurts overhead, rest your hands lower, on a bench or a chair, and reach less far.",
+    "Late pregnancy: spread your knees wide enough for your abdomen to sit between them.",
+    "A stretch is fine, sharp pain is not; if you feel tingling or numbness in the arm, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "dorsal"
+    ],
+    "sinergista": [
+      "serrato"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "abdomen"
+    ]
+  },
+  "matices": "No trial has tested this exercise, and that is stated plainly: the technique comes from clinical and exercise guides, not from a study. What exists is an observational study in athletes (swimmers, kayakers, rugby players) linking latissimus length to shoulder flexion, which does not show that stretching the lat increases it. Two sets of 30 s is practice consistent with the general recommendations (60 s accumulated per exercise, per the ACSM; 2-3 sets of 30-120 s for long-term range, per an expert consensus), and a meta-analysis finds no extra range with more volume. It does not claim to improve posture or prevent injury: experts do not recommend stretching for that purpose. Better after training than before strength or speed work. The lat is mapped to the lats zone; teres major, which is also stretched, has no zone of its own.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

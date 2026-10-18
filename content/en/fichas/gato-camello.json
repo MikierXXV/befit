@@ -1,0 +1,68 @@
+{
+  "id": "gato-camello",
+  "grupo_id": "movilidad",
+  "orden": 10,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Cat-cow",
+  "resumen": "On all fours, round your back by pushing the floor away with your hands, then slowly move into an arch with the chest forward, alternating with your breathing.",
+  "movimiento_id": "gato-camello",
+  "ejecucion": [
+    "Get on all fours with your hands under your shoulders and your knees under your hips, your back neutral and your eyes on the floor.",
+    "Exhale and round your back by pushing the floor away with your hands, tucking your tailbone and lowering your head towards your chest (the cat).",
+    "Inhale and move into a gentle arch: chest and tailbone forward and up, your head following the spine without tipping back (the cow). Do not force the end of the range.",
+    "Alternate slowly, without bouncing, moving the whole spine and not just the neck. Do 8 to 10 cycles per set, two sets."
+  ],
+  "precauciones": [
+    "If lower back pain gets worse when rounding or arching, reduce the range to where it does not hurt.",
+    "With a herniated disc that radiates into the leg, stop if tingling or pain runs down it.",
+    "With osteoporosis, do not force the rounding: curl only to a gently rounded back.",
+    "If your wrists or knees hurt, rest on your forearms or put a folded towel under your knees."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores"
+    ],
+    "sinergista": [
+      "abdomen"
+    ],
+    "estabilizador": [
+      "serrato",
+      "gluteo_mayor"
+    ]
+  },
+  "matices": "No trial tests this exercise: no study compares it with doing nothing or measures what changes. It is described as gentle, unloaded spinal mobility, not as a stretch; the idea that it lubricates or loosens the spine is clinical reasoning, not a measurement. There is also no basis for saying it relieves low back pain or improves posture, and experts do not recommend stretching or mobilising for that purpose. The slow 8-10 repetitions are common practice, not an evidence-based dose. You are asked not to force the end of each range because repeated spinal flexion is what is advised against when there is pain, even though there is no load here. The mannequin splits the movement between the lumbar and thoracic spine in a fixed proportion, which is not any one person's.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

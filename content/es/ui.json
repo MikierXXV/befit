@@ -142,6 +142,11 @@
     "$comment_etapas": "Las etapas las nombra el movimiento, que es común a todos los idiomas: ahí van claves, no texto. Añadir una etapa nueva al movimiento obliga a traducirla aquí, y el validador de idiomas lo caza.",
     "etapas": {
       "inicio": "Inicio",
+      "vaca": "Vaca",
+      "gato": "Gato",
+      "centro": "Centro",
+      "un lado": "Un lado",
+      "otro lado": "Otro lado",
       "sostener": "Sostener",
       "arriba": "Arriba",
       "abajo": "Abajo",
@@ -161,7 +166,8 @@
       "giro": "Giro",
       "toque": "Toque",
       "estiramiento": "estiramiento",
-      "cerrado": "cerrado"
+      "cerrado": "cerrado",
+      "rodilla a la pared": "rodilla a la pared"
     },
     "sin_3d": "Tu navegador no puede mostrar el maniquí. Los pasos de ejecución están debajo.",
     "lado": {

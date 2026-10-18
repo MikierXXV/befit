@@ -1,0 +1,70 @@
+{
+  "id": "rotacion-toracica-cuadrupedia",
+  "grupo_id": "movilidad",
+  "orden": 11,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Quadruped thoracic rotation",
+  "resumen": "On all fours with one hand behind your head, open the elbow towards the ceiling, following it with your eyes, to rotate the upper back with the hips still.",
+  "movimiento_id": "rotacion-toracica-cuadrupedia",
+  "ejecucion": [
+    "Get on all fours with your hands under your shoulders and your knees under your hips. Put one hand behind your head, elbow pointing out to the side, and keep the other arm on the floor.",
+    "Rotate by opening the elbow towards the ceiling, with your eyes following the elbow. The hips and knees do not move: the turn comes from the upper back.",
+    "Pause briefly, breathing out, and return slowly to the start, without bouncing.",
+    "Do 8 to 10 repetitions, breathing normally, switch sides and do two sets per side."
+  ],
+  "precauciones": [
+    "With osteoporosis or a vertebral fracture, check with a professional first: repeated twisting is best limited and the end of the range should not be forced.",
+    "If pain or tingling runs down the arm or leg, stop; with rib pain, do not force the turn.",
+    "If the shoulder of the supporting or the opening arm hurts (injury or surgery), reduce the arc or check first.",
+    "If your wrists or knees hurt, rest on your forearm or put a folded towel under your knees."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "trapecio_medio"
+    ],
+    "sinergista": [
+      "oblicuos",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "serrato"
+    ]
+  },
+  "matices": "This is the best supported of the four, but only indirectly. A study of 39 healthy adults compared this rotation with a standing variant over two weeks and both improved thoracic rotation similarly; it had no control group, so part of the improvement may be test learning or the passage of time. Being on all fours limits how much the lumbar spine rotates, which is why it is used to measure thoracic rotation, although that test does not show the exercise is better than others. Trials of thoracic mobility programmes (footballers, volleyball players) gave mixed results and do not isolate this exercise; in the footballers' trial, kyphosis, its main outcome, did not change. So it does not claim to improve posture or reduce the curve of the back. The 8-10 repetitions are common practice, not a proven dose.",
+  "fuentes": [
+    {
+      "titulo": "Comparative analysis of thoracic rotation exercises: range of motion improvement in standing and quadruped variants",
+      "autor": "Murofushi, Mitomo, Hirohata et al., Acta Med Okayama, 2024",
+      "url": "https://doi.org/10.18926/AMO/67200"
+    },
+    {
+      "titulo": "Reliability and validity of visual estimation in determining thorax rotation mobility using the quadruped lumbar-locked position",
+      "autor": "Whetstone, Matsel, Patton, Gehres and Schwartzkopf-Phifer, Int J Sports Phys Ther, 2024",
+      "url": "https://doi.org/10.26603/001c.116154"
+    },
+    {
+      "titulo": "Effects of adding thoracic spine exercises to routine soccer training on spinal alignment and mobility in professional male soccer players: a randomized controlled study",
+      "autor": "Bayram and Kaya, BMC Sports Sci Med Rehabil, 2026",
+      "url": "https://doi.org/10.1186/s13102-026-01633-9"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

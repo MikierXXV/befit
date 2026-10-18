@@ -138,6 +138,11 @@
     },
     "etapas": {
       "inicio": "Start",
+      "vaca": "Cow",
+      "gato": "Cat",
+      "centro": "Centre",
+      "un lado": "One side",
+      "otro lado": "Other side",
       "sostener": "Hold",
       "arriba": "Top",
       "abajo": "Bottom",
@@ -157,7 +162,8 @@
       "giro": "Twist",
       "toque": "Tap",
       "estiramiento": "stretch",
-      "cerrado": "closed"
+      "cerrado": "closed",
+      "rodilla a la pared": "knee to wall"
     },
     "sin_3d": "Your browser can't show the figure. The step-by-step is below.",
     "lado": {

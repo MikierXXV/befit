@@ -1,0 +1,68 @@
+{
+  "id": "estiramiento-dorsal-nino",
+  "grupo_id": "movilidad",
+  "orden": 9,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Dorsal en postura del niño con brazos al frente",
+  "resumen": "A cuatro apoyos, sentarse hacia atrás sobre los talones con los brazos estirados al frente y llevar las manos a un lado para estirar el costado contrario de la espalda.",
+  "movimiento_id": "estiramiento-dorsal-nino",
+  "ejecucion": [
+    "Ponte a cuatro apoyos sobre una superficie blanda. Siéntate hacia atrás sobre los talones, con las rodillas separadas un poco más que la cadera, y estira los dos brazos al frente en el suelo.",
+    "Camina con las manos hacia un lado, hacia tu derecha, hasta que el tronco se incline y notes tirantez en el costado izquierdo, desde la axila hasta la cintura.",
+    "Hunde el pecho hacia el suelo con el brazo y el hombro largos, sin encogerlos hacia la oreja. Mantén la cadera pegada a los talones; si se despega, acorta el paso de las manos.",
+    "Mantén 30 segundos respirando con calma, sin rebotes. Vuelve las manos al centro, repite hacia el otro lado y haz dos series por lado."
+  ],
+  "precauciones": [
+    "Con artrosis o prótesis de rodilla, pon una toalla doblada bajo las rodillas y las espinillas, o no hagas la postura.",
+    "Si el hombro molesta arriba, apoya las manos más abajo, sobre un banco o una silla, y adelanta menos los brazos.",
+    "Embarazo avanzado: separa las rodillas lo bastante para que el abdomen quede entre ellas.",
+    "Tirantez sí, dolor punzante no; si hay hormigueo o adormecimiento en el brazo, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "dorsal"
+    ],
+    "sinergista": [
+      "serrato"
+    ],
+    "estabilizador": [
+      "gluteo_mayor",
+      "abdomen"
+    ]
+  },
+  "matices": "No hay ningún ensayo que pruebe este ejercicio, y se dice sin rodeos: la técnica sale de guías clínicas y de ejercicio, no de un estudio. Lo que sí hay es un estudio observacional en deportistas (nadadores, piragüistas, rugby) que relaciona la longitud del dorsal con la flexión del hombro, y no demuestra que estirar el dorsal la aumente. Las dos series de 30 s son práctica compatible con las recomendaciones generales (60 s acumulados por ejercicio, según el ACSM; 2-3 series de 30-120 s para el rango a largo plazo, según un consenso de expertos), y un meta-análisis no ve más rango con más volumen. No se promete mejorar la postura ni prevenir lesiones: los expertos no recomiendan estirar con ese fin. Mejor después de entrenar que antes de un esfuerzo de fuerza o de velocidad. El dorsal se anota en la zona «dorsal» del mapa; el redondo mayor, que también se estira, no tiene zona propia.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}
