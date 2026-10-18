@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z y la pared DELANTE (cara en z 0,84). De cara a la pared, antebrazos y manos apoyados en ella (objetivo a z 0,72, como el gemelo), codos a 90° al empezar. Al subir, las manos deslizan por la pared hasta ~1,9 m. ESCÁPULA: el rig solo tiene clavícula (elevación y protracción), sin rotación del omóplato. Basta con la elevación de la clavícula —ella es la parte visible de la rotación ascendente: a plena elevación la clavícula sube del orden de 25-35°, y el rango del rig llega a 35°— más un poco de protracción (el serrato empuja el omóplato hacia delante contra la pared). No se añade eje nuevo: el omóplato que rueda no se vería con este esqueleto sin omóplato, y un eje inventado no se podría validar contra nada. La ficha lo dice en matices.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z y la pared DELANTE (cara en z 0,84). De pie a un paso de ella, erguido (rodillas casi estiradas), con los antebrazos VERTICALES apoyados por el canto del meñique (pronación 0: palmas hacia dentro): muñeca y codo a z ~0,78-0,79, que es el eje del antebrazo con su grosor contra la pared. Codos a ~90° y a la altura del hombro al empezar, y paralelos (codo_hacia poco abierto: con más, los antebrazos hacían una V). Al subir, las manos deslizan hasta 1,9 m y la pelvis se acerca 3 cm a la pared, que es lo que hace quien sube sin despegar los codos; los pies no se mueven. ESCÁPULA: el rig solo tiene clavícula (elevación y protracción), sin rotación del omóplato. La elevación se queda en 12°: con 28° el maniquí encogía los hombros hacia las orejas, que es justo lo que la ficha pide evitar, y lo poco que se ve de la rotación ascendente no compensa. Algo de protracción, porque el serrato empuja el omóplato contra la pared. El omóplato que rueda no se vería con este esqueleto sin omóplato, y un eje inventado no se podría validar contra nada. La ficha lo dice en matices.",
   "id": "deslizamientos-pared",
   "duracion": 4.5,
   "asimetria": 0.05,
@@ -36,8 +36,8 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
-          0.46
+          0.918,
+          0.55
         ]
       },
       "columna": {
@@ -49,35 +49,37 @@
       "brazos": {
         "d": {
           "objetivo": [
-            -0.22,
-            1.56,
-            0.72
+            -0.21,
+            1.7,
+            0.78
           ],
           "codo_hacia": [
-            -0.5,
+            -0.3,
             -1,
             0
           ],
           "escapula": {
             "elevacion": 0,
             "protraccion": 0
-          }
+          },
+          "pronacion": 0
         },
         "i": {
           "objetivo": [
-            0.22,
-            1.56,
-            0.72
+            0.21,
+            1.7,
+            0.78
           ],
           "codo_hacia": [
-            0.5,
+            0.3,
             -1,
             0
           ],
           "escapula": {
             "elevacion": 0,
             "protraccion": 0
-          }
+          },
+          "pronacion": 0
         }
       },
       "piernas": {
@@ -85,7 +87,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.46
+            0.5800000000000001
           ],
           "rodilla_hacia": [
             0.2,
@@ -104,8 +106,8 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
-          0.46
+          0.918,
+          0.5800000000000001
         ]
       },
       "columna": {
@@ -117,35 +119,37 @@
       "brazos": {
         "d": {
           "objetivo": [
-            -0.22,
-            1.92,
-            0.72
+            -0.23,
+            1.9,
+            0.78
           ],
           "codo_hacia": [
-            -0.5,
+            -0.3,
             -1,
             0
           ],
           "escapula": {
-            "elevacion": 28,
-            "protraccion": 8
-          }
+            "elevacion": 12,
+            "protraccion": 10
+          },
+          "pronacion": 0
         },
         "i": {
           "objetivo": [
-            0.22,
-            1.92,
-            0.72
+            0.23,
+            1.9,
+            0.78
           ],
           "codo_hacia": [
-            0.5,
+            0.3,
             -1,
             0
           ],
           "escapula": {
-            "elevacion": 28,
-            "protraccion": 8
-          }
+            "elevacion": 12,
+            "protraccion": 10
+          },
+          "pronacion": 0
         }
       },
       "piernas": {
@@ -153,7 +157,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.46
+            0.5800000000000001
           ],
           "rodilla_hacia": [
             0.2,
@@ -172,8 +176,8 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
-          0.46
+          0.918,
+          0.55
         ]
       },
       "columna": {
@@ -185,35 +189,37 @@
       "brazos": {
         "d": {
           "objetivo": [
-            -0.22,
-            1.56,
-            0.72
+            -0.21,
+            1.7,
+            0.78
           ],
           "codo_hacia": [
-            -0.5,
+            -0.3,
             -1,
             0
           ],
           "escapula": {
             "elevacion": 0,
             "protraccion": 0
-          }
+          },
+          "pronacion": 0
         },
         "i": {
           "objetivo": [
-            0.22,
-            1.56,
-            0.72
+            0.21,
+            1.7,
+            0.78
           ],
           "codo_hacia": [
-            0.5,
+            0.3,
             -1,
             0
           ],
           "escapula": {
             "elevacion": 0,
             "protraccion": 0
-          }
+          },
+          "pronacion": 0
         }
       },
       "piernas": {
@@ -221,7 +227,7 @@
           "objetivo": [
             0.11,
             0.104,
-            0.46
+            0.5800000000000001
           ],
           "rodilla_hacia": [
             0.2,
