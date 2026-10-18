@@ -121,6 +121,9 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
     const valores = f.valores();
     if (!valores.length) return '';
     const marcados = ruta.filtros[f.campo] ?? [];
+    // Con a lo sumo una opción que lleve a algo (movilidad es un solo grupo) la faceta solo estorba:
+    // dieciséis casillas apagadas y una que repite el filtro de arriba.
+    if (!marcados.length && valores.filter((v) => cuantasCon(f.campo, v) > 0).length < 2) return '';
     const opciones = valores.map((v) => {
       const n = cuantasCon(f.campo, v);
       const nombre = f.nombre(v);
