@@ -12,7 +12,8 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "tres_cuartos"
+    "vista": "detalle",
+    "detalle": "mano_d"
   },
   "poses": [
     {
