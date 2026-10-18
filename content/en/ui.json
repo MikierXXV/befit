@@ -356,7 +356,9 @@
     "listo": "Done",
     "objetivo": "{series} × {rango}",
     "rango_reps": "{rango} reps",
-    "rango_tiempo": "{rango} s"
+    "rango_tiempo": "{rango} s",
+    "rango_reps_lado": "{rango} reps per side",
+    "rango_tiempo_lado": "{rango} s per side"
   },
   "hoy": {
     "titulo": "Today",

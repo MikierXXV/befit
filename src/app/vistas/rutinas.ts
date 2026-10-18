@@ -11,7 +11,7 @@ import { FICHAS, GRUPOS, RUTINAS, etiqueta, fichaPorId, type Ficha } from '../co
 import {
   borrarRutina, buscarRutina, copiar, empezarDia, enlaceCompartir, guardarCompartida, guardarRutina, misRutinas, nuevaRutina,
 } from '../mis-rutinas';
-import { deEnlace, LIMITES, type Objetivo, type Rutina } from '../rutinas.js';
+import { claveRango, deEnlace, LIMITES, type Objetivo, type Rutina } from '../rutinas.js';
 import { enlace, irA } from '../rutas';
 import { t } from '../textos';
 
@@ -25,7 +25,8 @@ const plural = (clave: string, n: number): string =>
 /** «8–12 rep.» o «30–45 s»: la unidad la pone la ficha, que es la que sabe cómo se mide. */
 export function textoRango(o: Objetivo): string {
   const rango = o.min === o.max ? numero(o.min) : `${numero(o.min)}–${numero(o.max)}`;
-  return t(fichaPorId(o.ejercicio)?.medida === 'tiempo' ? 'rutinas.rango_tiempo' : 'rutinas.rango_reps').replace('{rango}', rango);
+  const f = fichaPorId(o.ejercicio);
+  return t(`rutinas.${claveRango(f?.medida, f?.lateralidad)}`).replace('{rango}', rango);
 }
 
 /** «3 × 8–12 rep.» */

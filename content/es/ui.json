@@ -360,7 +360,9 @@
     "listo": "Listo",
     "objetivo": "{series} × {rango}",
     "rango_reps": "{rango} rep.",
-    "rango_tiempo": "{rango} s"
+    "rango_tiempo": "{rango} s",
+    "rango_reps_lado": "{rango} rep. por lado",
+    "rango_tiempo_lado": "{rango} s por lado"
   },
   "hoy": {
     "titulo": "Hoy",

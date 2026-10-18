@@ -123,6 +123,17 @@ export function progreso(dia, seriesDeHoy) {
 }
 
 /**
+ * La clave de `ui.json` (bajo `rutinas`) del rango de un ejercicio: la unidad la da su `medida` y,
+ * si cada serie es un lado y luego el otro, el rango lo dice («30 s por lado»), o «Hoy» daría 30 s en total.
+ *
+ * @param {string | undefined} medida
+ * @param {string | undefined} lateralidad
+ */
+export function claveRango(medida, lateralidad) {
+  return `${medida === 'tiempo' ? 'rango_tiempo' : 'rango_reps'}${lateralidad === 'por_lado' ? '_lado' : ''}`;
+}
+
+/**
  * Lo mínimo para rehacer una rutina en otro dispositivo, en una cadena que cabe en una URL.
  *
  * Solo ids y números, sin claves: `nombre|día~ejercicio,series,min,max;…|…`. Medido con la de torso

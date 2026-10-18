@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { aEnlace, copiarRutina, deEnlace, normalizarObjetivo, normalizarPlan, normalizarRutina, progreso } from '../src/app/rutinas.js';
+import { aEnlace, claveRango, copiarRutina, deEnlace, normalizarObjetivo, normalizarPlan, normalizarRutina, progreso } from '../src/app/rutinas.js';
 
 const o = (ejercicio, series = 3, min = 8, max = 12) => ({ ejercicio, series, min, max });
 const rutina = { id: 'r1', nombre: 'Torso y pierna', dias: [{ nombre: 'Torso A', ejercicios: [o('press-banca', 3, 6, 10), o('remo-barra')] }, { nombre: 'Pierna A', ejercicios: [o('plancha-lateral', 3, 20, 40)] }] };
@@ -82,5 +82,16 @@ test('las rutinas de inicio del contenido pasan por la misma puerta sin perder n
     const r = JSON.parse(readFileSync(`content/es/rutinas/${f}`, 'utf8'));
     const n = normalizarRutina(r);
     assert.deepEqual(n.dias.map((d) => d.ejercicios), r.dias.map((d) => d.ejercicios), f);
+  }
+});
+
+test('un ejercicio por lado dice «por lado» en su rango, y la clave existe en los dos idiomas', () => {
+  assert.equal(claveRango('tiempo', 'por_lado'), 'rango_tiempo_lado');
+  assert.equal(claveRango('repeticiones', 'por_lado'), 'rango_reps_lado');
+  assert.equal(claveRango('tiempo', 'ambos'), 'rango_tiempo');
+  assert.equal(claveRango(undefined, undefined), 'rango_reps');
+  for (const idioma of ['es', 'en']) {
+    const ui = JSON.parse(readFileSync(new URL(`../content/${idioma}/ui.json`, import.meta.url), 'utf8'));
+    for (const clave of ['rango_reps', 'rango_tiempo', 'rango_reps_lado', 'rango_tiempo_lado']) assert.ok(ui.rutinas[clave], `${idioma}: rutinas.${clave}`);
   }
 });
