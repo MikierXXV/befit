@@ -164,7 +164,9 @@
       "toque": "Tap",
       "estiramiento": "stretch",
       "cerrado": "closed",
-      "rodilla a la pared": "knee to wall"
+      "rodilla a la pared": "knee to wall",
+      "soltar": "Release",
+      "paso atrás": "Step back"
     },
     "sin_3d": "Your browser can't show the figure. The step-by-step is below.",
     "lado": {

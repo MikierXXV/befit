@@ -168,7 +168,9 @@
       "toque": "Toque",
       "estiramiento": "estiramiento",
       "cerrado": "cerrado",
-      "rodilla a la pared": "rodilla a la pared"
+      "rodilla a la pared": "rodilla a la pared",
+      "soltar": "Soltar",
+      "paso atrás": "Paso atrás"
     },
     "sin_3d": "Tu navegador no puede mostrar el maniquí. Los pasos de ejecución están debajo.",
     "lado": {
