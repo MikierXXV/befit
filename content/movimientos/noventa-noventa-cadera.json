@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Dinámico y alterno: sentado en el suelo en 90/90 —la pierna de delante con la cadera en rotación externa y la de atrás en interna, las dos rodillas a 90° y apoyadas, tronco erguido y manos sobre los muslos— y cambio de lado subiendo las dos rodillas y bajándolas al otro lado, con las manos apoyadas detrás y el tronco algo echado atrás. La pelvis carga sobre el glúteo de la pierna de delante (ladeo de 33°) y la columna se inclina al otro lado para dejar el tronco erguido: con la pelvis plana, la cadera de delante pide más de 60° de rotación externa (con la carga, 53°) y la de atrás pasa de 45° de interna (con la carga, 38°). Las piernas van por ángulos y no con objetivo, para que el validador mire la rotación; se calcularon a partir de dónde caen rodilla y tobillo, y las poses de paso del cambio llevan rodilla y tobillo a medio camino: interpolando los ángulos, el pie de atrás se hundía en el suelo al subir la rodilla. La rodilla de atrás sube antes que su pie avanza, y las manos dejan los muslos antes de que las piernas se muevan.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Dinámico y alterno: sentado en el suelo en 90/90 —la pierna de delante con la cadera en rotación externa y la de atrás en interna, las dos rodillas a 90° y apoyadas, manos sobre los muslos— y cambio de lado subiendo las dos rodillas y bajándolas al otro lado, con las manos apoyadas detrás solo durante el cambio. En las posturas el tronco va erguido y algo inclinado sobre la pierna de delante: la pelvis se inclina 8° hacia delante (a -8°, hacia atrás, la lateral se leía «sentado despatarrado») y carga sobre el glúteo de delante (ladeo de 31°), y la columna se inclina al otro lado. Con la pelvis plana, la cadera de delante pide más de 60° de rotación externa; con la carga, 58,5°, y la de atrás, 29° de interna. Las piernas van por ángulos y no con objetivo, para que el validador mire la rotación; se resolvieron a partir de dónde caen rodilla y tobillo. En el cambio, el pie barre en arco alrededor de la cadera sin alejarse, y la rodilla gira alrededor de la recta cadera-tobillo, como un limpiaparabrisas: interpolando las posiciones a lo bruto, a mitad de camino la pierna de atrás quedaba casi estirada (49-56° de rodilla). El ladeo se deshace al final del cambio, porque cargada sobre el glúteo de delante la cadera de atrás necesita menos rotación interna para subir la rodilla; y la pelvis se echa atrás a la vez que las manos bajan al suelo, porque sin eso no llegan. Las manos dejan los muslos hacia fuera y arriba antes de bajar, para no atravesarlos.",
   "id": "noventa-noventa-cadera",
   "duracion": 9,
   "cartel": {
@@ -17,25 +17,24 @@
     {
       "t": 0,
       "curva": "suave",
-      "etiqueta": "un lado",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
+          0.116,
           0
         ],
         "orientacion": {
-          "inclinacion": -8,
-          "ladeo": -33
+          "inclinacion": 8,
+          "ladeo": -31
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 34
+        "flexion": 6,
+        "lateral": 35
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -10,
+        "lateral": 10
       },
       "brazos": {
         "i": {
@@ -68,12 +67,12 @@
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 100.5,
-            "abduccion": 29.7,
-            "rotacion": 53.3
+            "flexion": 110.9,
+            "abduccion": 21.8,
+            "rotacion": 58.5
           },
           "rodilla": {
-            "flexion": 89.9
+            "flexion": 88
           },
           "tobillo": {
             "dorsiflexion": 0
@@ -81,18 +80,19 @@
         },
         "d": {
           "cadera": {
-            "flexion": 29.8,
-            "abduccion": 31.8,
-            "rotacion": -37.4
+            "flexion": 36.9,
+            "abduccion": 38.8,
+            "rotacion": -28.7
           },
           "rodilla": {
-            "flexion": 90.4
+            "flexion": 89.6
           },
           "tobillo": {
             "dorsiflexion": -45
           }
         }
-      }
+      },
+      "etiqueta": "un lado"
     },
     {
       "t": 0.16,
@@ -100,21 +100,21 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
+          0.116,
           0
         ],
         "orientacion": {
-          "inclinacion": -8,
-          "ladeo": -33
+          "inclinacion": 8,
+          "ladeo": -31
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 34
+        "flexion": 6,
+        "lateral": 35
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -10,
+        "lateral": 10
       },
       "brazos": {
         "i": {
@@ -147,12 +147,12 @@
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 100.5,
-            "abduccion": 29.7,
-            "rotacion": 53.3
+            "flexion": 110.9,
+            "abduccion": 21.8,
+            "rotacion": 58.5
           },
           "rodilla": {
-            "flexion": 89.9
+            "flexion": 88
           },
           "tobillo": {
             "dorsiflexion": 0
@@ -160,12 +160,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 29.8,
-            "abduccion": 31.8,
-            "rotacion": -37.4
+            "flexion": 36.9,
+            "abduccion": 38.8,
+            "rotacion": -28.7
           },
           "rodilla": {
-            "flexion": 90.4
+            "flexion": 89.6
           },
           "tobillo": {
             "dorsiflexion": -45
@@ -179,59 +179,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.004
+          0.111,
+          -0.006
         ],
         "orientacion": {
-          "inclinacion": -11.6,
-          "ladeo": -32
+          "inclinacion": -1.9,
+          "ladeo": -30.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 33
+        "flexion": 4.2,
+        "lateral": 34.4
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -7,
+        "lateral": 9.8
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.29,
-            0.221,
-            -0.031
+            0.312,
+            0.263,
+            0.024
           ],
           "codo_hacia": [
-            0.568,
+            0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         },
         "d": {
           "objetivo": [
-            -0.313,
-            0.221,
-            -0.093
+            -0.329,
+            0.263,
+            -0.021
           ],
           "codo_hacia": [
-            -0.568,
+            -0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 103.1,
-            "abduccion": 26.4,
-            "rotacion": 43.8
+            "flexion": 129.2,
+            "abduccion": 14.7,
+            "rotacion": 23.7
           },
           "rodilla": {
-            "flexion": 82.4
+            "flexion": 94
           },
           "tobillo": {
             "dorsiflexion": -7
@@ -239,12 +247,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 66.6,
-            "abduccion": 34.3,
-            "rotacion": -38.5
+            "flexion": 77.2,
+            "abduccion": 45.4,
+            "rotacion": -39.1
           },
           "rodilla": {
-            "flexion": 81.8
+            "flexion": 95.7
           },
           "tobillo": {
             "dorsiflexion": -43
@@ -258,59 +266,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.008
+          0.106,
+          -0.012
         ],
         "orientacion": {
-          "inclinacion": -15.2,
-          "ladeo": -28.6
+          "inclinacion": -11.8,
+          "ladeo": -27.9
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 29.5
+        "flexion": 2.4,
+        "lateral": 31.5
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -4,
+        "lateral": 9
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.264,
-            0.166,
-            -0.094
+            0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            0.468,
+            0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.279,
-            0.166,
-            -0.133
+            -0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            -0.468,
+            -0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 103.7,
-            "abduccion": 23.5,
-            "rotacion": 34.2
+            "flexion": 131.1,
+            "abduccion": 6.8,
+            "rotacion": 1.3
           },
           "rodilla": {
-            "flexion": 72.3
+            "flexion": 95.9
           },
           "tobillo": {
             "dorsiflexion": -14
@@ -318,12 +334,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 76.2,
-            "abduccion": 30.8,
-            "rotacion": -19.8
+            "flexion": 98.2,
+            "abduccion": 39.5,
+            "rotacion": -37.6
           },
           "rodilla": {
-            "flexion": 53.1
+            "flexion": 96.8
           },
           "tobillo": {
             "dorsiflexion": -41
@@ -337,59 +353,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.012
+          0.102,
+          -0.018
         ],
         "orientacion": {
-          "inclinacion": -18.8,
-          "ladeo": -22.3
+          "inclinacion": -21.7,
+          "ladeo": -22.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 22.9
+        "flexion": 0.6,
+        "lateral": 25.2
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -1,
+        "lateral": 7.2
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.24,
-            0.117,
-            -0.137
-          ],
-          "codo_hacia": [
-            0.399,
-            0,
-            -0.886
-          ],
-          "mano_plana": true
-        },
-        "d": {
-          "objetivo": [
-            -0.249,
-            0.117,
+            0.3,
+            0.05,
             -0.16
           ],
           "codo_hacia": [
-            -0.399,
+            0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.3,
+            0.05,
+            -0.16
+          ],
+          "codo_hacia": [
+            -0.3,
+            0,
+            -1
+          ],
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 102.7,
-            "abduccion": 21.2,
-            "rotacion": 20.5
+            "flexion": 120.7,
+            "abduccion": 1.8,
+            "rotacion": -16.2
           },
           "rodilla": {
-            "flexion": 60.8
+            "flexion": 91.7
           },
           "tobillo": {
             "dorsiflexion": -21
@@ -397,12 +421,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 83.9,
-            "abduccion": 27.2,
-            "rotacion": 0.2
+            "flexion": 103.5,
+            "abduccion": 35.7,
+            "rotacion": -24.2
           },
           "rodilla": {
-            "flexion": 49.7
+            "flexion": 91
           },
           "tobillo": {
             "dorsiflexion": -39
@@ -417,58 +441,66 @@
         "posicion": [
           0,
           0.1,
-          -0.016
+          -0.02
         ],
         "orientacion": {
-          "inclinacion": -22.4,
-          "ladeo": -12.8
+          "inclinacion": -25,
+          "ladeo": -13.3
         }
       },
       "columna": {
         "flexion": 0,
-        "lateral": 13.2
+        "lateral": 15
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 0
+        "lateral": 4.3
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.219,
-            0.076,
-            -0.172
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            0.345,
+            0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.223,
-            0.076,
-            -0.182
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.345,
+            -0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 100.7,
-            "abduccion": 19.3,
-            "rotacion": 0.7
+            "flexion": 110.1,
+            "abduccion": 5.2,
+            "rotacion": -22.1
           },
           "rodilla": {
-            "flexion": 56.1
+            "flexion": 81.2
           },
           "tobillo": {
             "dorsiflexion": -28
@@ -476,12 +508,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 91.2,
-            "abduccion": 23.1,
-            "rotacion": -0.5
+            "flexion": 102.7,
+            "abduccion": 29.9,
+            "rotacion": -13.1
           },
           "rodilla": {
-            "flexion": 56.6
+            "flexion": 80.1
           },
           "tobillo": {
             "dorsiflexion": -37
@@ -492,7 +524,6 @@
     {
       "t": 0.34,
       "curva": "suave",
-      "etiqueta": "rodillas arriba",
       "pelvis": {
         "posicion": [
           0,
@@ -500,7 +531,7 @@
           -0.02
         ],
         "orientacion": {
-          "inclinacion": -26,
+          "inclinacion": -25,
           "ladeo": 0
         }
       },
@@ -515,40 +546,48 @@
       "brazos": {
         "i": {
           "objetivo": [
-            0.2,
-            0.04,
-            -0.2
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
             0.3,
             0,
             -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.2,
-            0.04,
-            -0.2
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
             -0.3,
             0,
             -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 98.1,
+            "flexion": 99.2,
             "abduccion": 18.1,
-            "rotacion": -10.8
+            "rotacion": -10.9
           },
           "rodilla": {
-            "flexion": 64.6
+            "flexion": 64.8
           },
           "tobillo": {
             "dorsiflexion": -35
@@ -556,78 +595,87 @@
         },
         "d": {
           "cadera": {
-            "flexion": 98.1,
+            "flexion": 99.2,
             "abduccion": 18.1,
-            "rotacion": -10.8
+            "rotacion": -10.9
           },
           "rodilla": {
-            "flexion": 64.6
+            "flexion": 64.8
           },
           "tobillo": {
             "dorsiflexion": -35
           }
         }
-      }
+      },
+      "etiqueta": "rodillas arriba"
     },
     {
-      "t": 0.372,
+      "t": 0.376,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
           0.1,
-          -0.016
+          -0.02
         ],
         "orientacion": {
-          "inclinacion": -22.4,
-          "ladeo": 12.8
+          "inclinacion": -25,
+          "ladeo": 13.3
         }
       },
       "columna": {
         "flexion": 0,
-        "lateral": -13.2
+        "lateral": -15
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 0
+        "lateral": -4.3
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.223,
-            0.076,
-            -0.182
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            0.345,
+            0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.219,
-            0.076,
-            -0.172
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.345,
+            -0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 91.2,
-            "abduccion": 23.1,
-            "rotacion": -0.5
+            "flexion": 102.7,
+            "abduccion": 29.9,
+            "rotacion": -13.1
           },
           "rodilla": {
-            "flexion": 56.6
+            "flexion": 80.1
           },
           "tobillo": {
             "dorsiflexion": -37
@@ -635,12 +683,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 100.7,
-            "abduccion": 19.3,
-            "rotacion": 0.7
+            "flexion": 110.1,
+            "abduccion": 5.2,
+            "rotacion": -22.1
           },
           "rodilla": {
-            "flexion": 56.1
+            "flexion": 81.2
           },
           "tobillo": {
             "dorsiflexion": -28
@@ -649,64 +697,72 @@
       }
     },
     {
-      "t": 0.404,
+      "t": 0.412,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.012
+          0.102,
+          -0.018
         ],
         "orientacion": {
-          "inclinacion": -18.8,
-          "ladeo": 22.3
+          "inclinacion": -21.7,
+          "ladeo": 22.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -22.9
+        "flexion": 0.6,
+        "lateral": -25.2
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -1,
+        "lateral": -7.2
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.249,
-            0.117,
+            0.3,
+            0.05,
             -0.16
           ],
           "codo_hacia": [
-            0.399,
+            0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.24,
-            0.117,
-            -0.137
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.399,
+            -0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 83.9,
-            "abduccion": 27.2,
-            "rotacion": 0.2
+            "flexion": 103.5,
+            "abduccion": 35.7,
+            "rotacion": -24.2
           },
           "rodilla": {
-            "flexion": 49.7
+            "flexion": 91
           },
           "tobillo": {
             "dorsiflexion": -39
@@ -714,12 +770,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 102.7,
-            "abduccion": 21.2,
-            "rotacion": 20.5
+            "flexion": 120.7,
+            "abduccion": 1.8,
+            "rotacion": -16.2
           },
           "rodilla": {
-            "flexion": 60.8
+            "flexion": 91.7
           },
           "tobillo": {
             "dorsiflexion": -21
@@ -728,64 +784,72 @@
       }
     },
     {
-      "t": 0.436,
+      "t": 0.448,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.008
+          0.106,
+          -0.012
         ],
         "orientacion": {
-          "inclinacion": -15.2,
-          "ladeo": 28.6
+          "inclinacion": -11.8,
+          "ladeo": 27.9
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -29.5
+        "flexion": 2.4,
+        "lateral": -31.5
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -4,
+        "lateral": -9
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.279,
-            0.166,
-            -0.133
+            0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            0.468,
+            0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.264,
-            0.166,
-            -0.094
+            -0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            -0.468,
+            -0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 76.2,
-            "abduccion": 30.8,
-            "rotacion": -19.8
+            "flexion": 98.2,
+            "abduccion": 39.5,
+            "rotacion": -37.6
           },
           "rodilla": {
-            "flexion": 53.1
+            "flexion": 96.8
           },
           "tobillo": {
             "dorsiflexion": -41
@@ -793,12 +857,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 103.7,
-            "abduccion": 23.5,
-            "rotacion": 34.2
+            "flexion": 131.1,
+            "abduccion": 6.8,
+            "rotacion": 1.3
           },
           "rodilla": {
-            "flexion": 72.3
+            "flexion": 95.9
           },
           "tobillo": {
             "dorsiflexion": -14
@@ -807,64 +871,72 @@
       }
     },
     {
-      "t": 0.468,
+      "t": 0.484,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.004
+          0.111,
+          -0.006
         ],
         "orientacion": {
-          "inclinacion": -11.6,
-          "ladeo": 32
+          "inclinacion": -1.9,
+          "ladeo": 30.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -33
+        "flexion": 4.2,
+        "lateral": -34.4
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -7,
+        "lateral": -9.8
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.313,
-            0.221,
-            -0.093
+            0.329,
+            0.263,
+            -0.021
           ],
           "codo_hacia": [
-            0.568,
+            0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         },
         "d": {
           "objetivo": [
-            -0.29,
-            0.221,
-            -0.031
+            -0.312,
+            0.263,
+            0.024
           ],
           "codo_hacia": [
-            -0.568,
+            -0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 66.6,
-            "abduccion": 34.3,
-            "rotacion": -38.5
+            "flexion": 77.2,
+            "abduccion": 45.4,
+            "rotacion": -39.1
           },
           "rodilla": {
-            "flexion": 81.8
+            "flexion": 95.7
           },
           "tobillo": {
             "dorsiflexion": -43
@@ -872,12 +944,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 103.1,
-            "abduccion": 26.4,
-            "rotacion": 43.8
+            "flexion": 129.2,
+            "abduccion": 14.7,
+            "rotacion": 23.7
           },
           "rodilla": {
-            "flexion": 82.4
+            "flexion": 94
           },
           "tobillo": {
             "dorsiflexion": -7
@@ -888,25 +960,24 @@
     {
       "t": 0.5,
       "curva": "suave",
-      "etiqueta": "otro lado",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
+          0.116,
           0
         ],
         "orientacion": {
-          "inclinacion": -8,
-          "ladeo": 33
+          "inclinacion": 8,
+          "ladeo": 31
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -34
+        "flexion": 6,
+        "lateral": -35
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -10,
+        "lateral": -10
       },
       "brazos": {
         "i": {
@@ -939,12 +1010,12 @@
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 29.8,
-            "abduccion": 31.8,
-            "rotacion": -37.4
+            "flexion": 36.9,
+            "abduccion": 38.8,
+            "rotacion": -28.7
           },
           "rodilla": {
-            "flexion": 90.4
+            "flexion": 89.6
           },
           "tobillo": {
             "dorsiflexion": -45
@@ -952,18 +1023,19 @@
         },
         "d": {
           "cadera": {
-            "flexion": 100.5,
-            "abduccion": 29.7,
-            "rotacion": 53.3
+            "flexion": 110.9,
+            "abduccion": 21.8,
+            "rotacion": 58.5
           },
           "rodilla": {
-            "flexion": 89.9
+            "flexion": 88
           },
           "tobillo": {
             "dorsiflexion": 0
           }
         }
-      }
+      },
+      "etiqueta": "otro lado"
     },
     {
       "t": 0.66,
@@ -971,21 +1043,21 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
+          0.116,
           0
         ],
         "orientacion": {
-          "inclinacion": -8,
-          "ladeo": 33
+          "inclinacion": 8,
+          "ladeo": 31
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -34
+        "flexion": 6,
+        "lateral": -35
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -10,
+        "lateral": -10
       },
       "brazos": {
         "i": {
@@ -1018,12 +1090,12 @@
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 29.8,
-            "abduccion": 31.8,
-            "rotacion": -37.4
+            "flexion": 36.9,
+            "abduccion": 38.8,
+            "rotacion": -28.7
           },
           "rodilla": {
-            "flexion": 90.4
+            "flexion": 89.6
           },
           "tobillo": {
             "dorsiflexion": -45
@@ -1031,12 +1103,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 100.5,
-            "abduccion": 29.7,
-            "rotacion": 53.3
+            "flexion": 110.9,
+            "abduccion": 21.8,
+            "rotacion": 58.5
           },
           "rodilla": {
-            "flexion": 89.9
+            "flexion": 88
           },
           "tobillo": {
             "dorsiflexion": 0
@@ -1050,59 +1122,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.004
+          0.111,
+          -0.006
         ],
         "orientacion": {
-          "inclinacion": -11.6,
-          "ladeo": 32
+          "inclinacion": -1.9,
+          "ladeo": 30.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -33
+        "flexion": 4.2,
+        "lateral": -34.4
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -7,
+        "lateral": -9.8
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.313,
-            0.221,
-            -0.093
+            0.329,
+            0.263,
+            -0.021
           ],
           "codo_hacia": [
-            0.568,
+            0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         },
         "d": {
           "objetivo": [
-            -0.29,
-            0.221,
-            -0.031
+            -0.312,
+            0.263,
+            0.024
           ],
           "codo_hacia": [
-            -0.568,
+            -0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 66.6,
-            "abduccion": 34.3,
-            "rotacion": -38.5
+            "flexion": 77.2,
+            "abduccion": 45.4,
+            "rotacion": -39.1
           },
           "rodilla": {
-            "flexion": 81.8
+            "flexion": 95.7
           },
           "tobillo": {
             "dorsiflexion": -43
@@ -1110,12 +1190,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 103.1,
-            "abduccion": 26.4,
-            "rotacion": 43.8
+            "flexion": 129.2,
+            "abduccion": 14.7,
+            "rotacion": 23.7
           },
           "rodilla": {
-            "flexion": 82.4
+            "flexion": 94
           },
           "tobillo": {
             "dorsiflexion": -7
@@ -1129,59 +1209,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.008
+          0.106,
+          -0.012
         ],
         "orientacion": {
-          "inclinacion": -15.2,
-          "ladeo": 28.6
+          "inclinacion": -11.8,
+          "ladeo": 27.9
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -29.5
+        "flexion": 2.4,
+        "lateral": -31.5
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -4,
+        "lateral": -9
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.279,
-            0.166,
-            -0.133
+            0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            0.468,
+            0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.264,
-            0.166,
-            -0.094
+            -0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            -0.468,
+            -0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 76.2,
-            "abduccion": 30.8,
-            "rotacion": -19.8
+            "flexion": 98.2,
+            "abduccion": 39.5,
+            "rotacion": -37.6
           },
           "rodilla": {
-            "flexion": 53.1
+            "flexion": 96.8
           },
           "tobillo": {
             "dorsiflexion": -41
@@ -1189,12 +1277,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 103.7,
-            "abduccion": 23.5,
-            "rotacion": 34.2
+            "flexion": 131.1,
+            "abduccion": 6.8,
+            "rotacion": 1.3
           },
           "rodilla": {
-            "flexion": 72.3
+            "flexion": 95.9
           },
           "tobillo": {
             "dorsiflexion": -14
@@ -1208,59 +1296,67 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.012
+          0.102,
+          -0.018
         ],
         "orientacion": {
-          "inclinacion": -18.8,
-          "ladeo": 22.3
+          "inclinacion": -21.7,
+          "ladeo": 22.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": -22.9
+        "flexion": 0.6,
+        "lateral": -25.2
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -1,
+        "lateral": -7.2
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.249,
-            0.117,
+            0.3,
+            0.05,
             -0.16
           ],
           "codo_hacia": [
-            0.399,
+            0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.24,
-            0.117,
-            -0.137
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.399,
+            -0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 83.9,
-            "abduccion": 27.2,
-            "rotacion": 0.2
+            "flexion": 103.5,
+            "abduccion": 35.7,
+            "rotacion": -24.2
           },
           "rodilla": {
-            "flexion": 49.7
+            "flexion": 91
           },
           "tobillo": {
             "dorsiflexion": -39
@@ -1268,12 +1364,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 102.7,
-            "abduccion": 21.2,
-            "rotacion": 20.5
+            "flexion": 120.7,
+            "abduccion": 1.8,
+            "rotacion": -16.2
           },
           "rodilla": {
-            "flexion": 60.8
+            "flexion": 91.7
           },
           "tobillo": {
             "dorsiflexion": -21
@@ -1288,58 +1384,66 @@
         "posicion": [
           0,
           0.1,
-          -0.016
+          -0.02
         ],
         "orientacion": {
-          "inclinacion": -22.4,
-          "ladeo": 12.8
+          "inclinacion": -25,
+          "ladeo": 13.3
         }
       },
       "columna": {
         "flexion": 0,
-        "lateral": -13.2
+        "lateral": -15
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 0
+        "lateral": -4.3
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.223,
-            0.076,
-            -0.182
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            0.345,
+            0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.219,
-            0.076,
-            -0.172
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.345,
+            -0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 91.2,
-            "abduccion": 23.1,
-            "rotacion": -0.5
+            "flexion": 102.7,
+            "abduccion": 29.9,
+            "rotacion": -13.1
           },
           "rodilla": {
-            "flexion": 56.6
+            "flexion": 80.1
           },
           "tobillo": {
             "dorsiflexion": -37
@@ -1347,12 +1451,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 100.7,
-            "abduccion": 19.3,
-            "rotacion": 0.7
+            "flexion": 110.1,
+            "abduccion": 5.2,
+            "rotacion": -22.1
           },
           "rodilla": {
-            "flexion": 56.1
+            "flexion": 81.2
           },
           "tobillo": {
             "dorsiflexion": -28
@@ -1363,7 +1467,6 @@
     {
       "t": 0.84,
       "curva": "suave",
-      "etiqueta": "rodillas arriba",
       "pelvis": {
         "posicion": [
           0,
@@ -1371,7 +1474,7 @@
           -0.02
         ],
         "orientacion": {
-          "inclinacion": -26,
+          "inclinacion": -25,
           "ladeo": 0
         }
       },
@@ -1386,40 +1489,48 @@
       "brazos": {
         "i": {
           "objetivo": [
-            0.2,
-            0.04,
-            -0.2
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
             0.3,
             0,
             -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.2,
-            0.04,
-            -0.2
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
             -0.3,
             0,
             -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 98.1,
+            "flexion": 99.2,
             "abduccion": 18.1,
-            "rotacion": -10.8
+            "rotacion": -10.9
           },
           "rodilla": {
-            "flexion": 64.6
+            "flexion": 64.8
           },
           "tobillo": {
             "dorsiflexion": -35
@@ -1427,78 +1538,87 @@
         },
         "d": {
           "cadera": {
-            "flexion": 98.1,
+            "flexion": 99.2,
             "abduccion": 18.1,
-            "rotacion": -10.8
+            "rotacion": -10.9
           },
           "rodilla": {
-            "flexion": 64.6
+            "flexion": 64.8
           },
           "tobillo": {
             "dorsiflexion": -35
           }
         }
-      }
+      },
+      "etiqueta": "rodillas arriba"
     },
     {
-      "t": 0.872,
+      "t": 0.876,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
           0.1,
-          -0.016
+          -0.02
         ],
         "orientacion": {
-          "inclinacion": -22.4,
-          "ladeo": -12.8
+          "inclinacion": -25,
+          "ladeo": -13.3
         }
       },
       "columna": {
         "flexion": 0,
-        "lateral": 13.2
+        "lateral": 15
       },
       "cuello": {
         "flexion": 0,
-        "lateral": 0
+        "lateral": 4.3
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.219,
-            0.076,
-            -0.172
+            0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            0.345,
+            0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.223,
-            0.076,
-            -0.182
+            -0.3,
+            0.05,
+            -0.16
           ],
           "codo_hacia": [
-            -0.345,
+            -0.3,
             0,
-            -0.948
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 100.7,
-            "abduccion": 19.3,
-            "rotacion": 0.7
+            "flexion": 110.1,
+            "abduccion": 5.2,
+            "rotacion": -22.1
           },
           "rodilla": {
-            "flexion": 56.1
+            "flexion": 81.2
           },
           "tobillo": {
             "dorsiflexion": -28
@@ -1506,12 +1626,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 91.2,
-            "abduccion": 23.1,
-            "rotacion": -0.5
+            "flexion": 102.7,
+            "abduccion": 29.9,
+            "rotacion": -13.1
           },
           "rodilla": {
-            "flexion": 56.6
+            "flexion": 80.1
           },
           "tobillo": {
             "dorsiflexion": -37
@@ -1520,64 +1640,72 @@
       }
     },
     {
-      "t": 0.904,
+      "t": 0.912,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.012
+          0.102,
+          -0.018
         ],
         "orientacion": {
-          "inclinacion": -18.8,
-          "ladeo": -22.3
+          "inclinacion": -21.7,
+          "ladeo": -22.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 22.9
+        "flexion": 0.6,
+        "lateral": 25.2
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -1,
+        "lateral": 7.2
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.24,
-            0.117,
-            -0.137
-          ],
-          "codo_hacia": [
-            0.399,
-            0,
-            -0.886
-          ],
-          "mano_plana": true
-        },
-        "d": {
-          "objetivo": [
-            -0.249,
-            0.117,
+            0.3,
+            0.05,
             -0.16
           ],
           "codo_hacia": [
-            -0.399,
+            0.3,
             0,
-            -0.886
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.3,
+            0.05,
+            -0.16
+          ],
+          "codo_hacia": [
+            -0.3,
+            0,
+            -1
+          ],
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 102.7,
-            "abduccion": 21.2,
-            "rotacion": 20.5
+            "flexion": 120.7,
+            "abduccion": 1.8,
+            "rotacion": -16.2
           },
           "rodilla": {
-            "flexion": 60.8
+            "flexion": 91.7
           },
           "tobillo": {
             "dorsiflexion": -21
@@ -1585,12 +1713,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 83.9,
-            "abduccion": 27.2,
-            "rotacion": 0.2
+            "flexion": 103.5,
+            "abduccion": 35.7,
+            "rotacion": -24.2
           },
           "rodilla": {
-            "flexion": 49.7
+            "flexion": 91
           },
           "tobillo": {
             "dorsiflexion": -39
@@ -1599,64 +1727,72 @@
       }
     },
     {
-      "t": 0.936,
+      "t": 0.948,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.008
+          0.106,
+          -0.012
         ],
         "orientacion": {
-          "inclinacion": -15.2,
-          "ladeo": -28.6
+          "inclinacion": -11.8,
+          "ladeo": -27.9
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 29.5
+        "flexion": 2.4,
+        "lateral": 31.5
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -4,
+        "lateral": 9
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.264,
-            0.166,
-            -0.094
+            0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            0.468,
+            0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         },
         "d": {
           "objetivo": [
-            -0.279,
-            0.166,
-            -0.133
+            -0.322,
+            0.179,
+            -0.104
           ],
           "codo_hacia": [
-            -0.468,
+            -0.3,
             0,
-            -0.808
+            -1
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -10,
+            "protraccion": -12
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 103.7,
-            "abduccion": 23.5,
-            "rotacion": 34.2
+            "flexion": 131.1,
+            "abduccion": 6.8,
+            "rotacion": 1.3
           },
           "rodilla": {
-            "flexion": 72.3
+            "flexion": 95.9
           },
           "tobillo": {
             "dorsiflexion": -14
@@ -1664,12 +1800,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 76.2,
-            "abduccion": 30.8,
-            "rotacion": -19.8
+            "flexion": 98.2,
+            "abduccion": 39.5,
+            "rotacion": -37.6
           },
           "rodilla": {
-            "flexion": 53.1
+            "flexion": 96.8
           },
           "tobillo": {
             "dorsiflexion": -41
@@ -1678,64 +1814,72 @@
       }
     },
     {
-      "t": 0.968,
+      "t": 0.984,
       "curva": "suave",
       "pelvis": {
         "posicion": [
           0,
-          0.1,
-          -0.004
+          0.111,
+          -0.006
         ],
         "orientacion": {
-          "inclinacion": -11.6,
-          "ladeo": -32
+          "inclinacion": -1.9,
+          "ladeo": -30.4
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 33
+        "flexion": 4.2,
+        "lateral": 34.4
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -7,
+        "lateral": 9.8
       },
       "brazos": {
         "i": {
           "objetivo": [
-            0.29,
-            0.221,
-            -0.031
+            0.312,
+            0.263,
+            0.024
           ],
           "codo_hacia": [
-            0.568,
+            0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         },
         "d": {
           "objetivo": [
-            -0.313,
-            0.221,
-            -0.093
+            -0.329,
+            0.263,
+            -0.021
           ],
           "codo_hacia": [
-            -0.568,
+            -0.496,
             0,
-            -0.694
+            -0.776
           ],
-          "mano_plana": true
+          "mano_plana": true,
+          "escapula": {
+            "elevacion": -7.2,
+            "protraccion": -8.6
+          }
         }
       },
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 103.1,
-            "abduccion": 26.4,
-            "rotacion": 43.8
+            "flexion": 129.2,
+            "abduccion": 14.7,
+            "rotacion": 23.7
           },
           "rodilla": {
-            "flexion": 82.4
+            "flexion": 94
           },
           "tobillo": {
             "dorsiflexion": -7
@@ -1743,12 +1887,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 66.6,
-            "abduccion": 34.3,
-            "rotacion": -38.5
+            "flexion": 77.2,
+            "abduccion": 45.4,
+            "rotacion": -39.1
           },
           "rodilla": {
-            "flexion": 81.8
+            "flexion": 95.7
           },
           "tobillo": {
             "dorsiflexion": -43
@@ -1762,21 +1906,21 @@
       "pelvis": {
         "posicion": [
           0,
-          0.1,
+          0.116,
           0
         ],
         "orientacion": {
-          "inclinacion": -8,
-          "ladeo": -33
+          "inclinacion": 8,
+          "ladeo": -31
         }
       },
       "columna": {
-        "flexion": 0,
-        "lateral": 34
+        "flexion": 6,
+        "lateral": 35
       },
       "cuello": {
-        "flexion": 0,
-        "lateral": 0
+        "flexion": -10,
+        "lateral": 10
       },
       "brazos": {
         "i": {
@@ -1809,12 +1953,12 @@
       "piernas": {
         "i": {
           "cadera": {
-            "flexion": 100.5,
-            "abduccion": 29.7,
-            "rotacion": 53.3
+            "flexion": 110.9,
+            "abduccion": 21.8,
+            "rotacion": 58.5
           },
           "rodilla": {
-            "flexion": 89.9
+            "flexion": 88
           },
           "tobillo": {
             "dorsiflexion": 0
@@ -1822,12 +1966,12 @@
         },
         "d": {
           "cadera": {
-            "flexion": 29.8,
-            "abduccion": 31.8,
-            "rotacion": -37.4
+            "flexion": 36.9,
+            "abduccion": 38.8,
+            "rotacion": -28.7
           },
           "rodilla": {
-            "flexion": 90.4
+            "flexion": 89.6
           },
           "tobillo": {
             "dorsiflexion": -45
