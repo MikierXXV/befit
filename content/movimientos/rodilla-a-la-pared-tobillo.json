@@ -1,10 +1,11 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), como en el gemelo. El pie izquierdo, plano a unos 10 cm de la pared (la cara está en Z 0,84), es el que se mueve: la rodilla avanza hacia la pared con el talón en el suelo (dorsiflexión) y vuelve. La pierna derecha queda atrás, como apoyo.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. La pared está DELANTE (+Z), como en el gemelo. El pie izquierdo, plano a unos 10 cm de la pared (la cara está en Z 0,84), es el que se mueve: la rodilla avanza hacia la pared con el talón en el suelo (dorsiflexión) y vuelve. La pierna derecha queda atrás, como apoyo. Las manos, planas en la pared a la altura del pecho (palma contra ella, dedos arriba); al avanzar se doblan los codos y la muñeca se extiende menos para que la palma no se despegue. Tronco recto: inclinado, la cabeza llegaba a 8 cm de la pared.",
   "id": "rodilla-a-la-pared-tobillo",
   "duracion": 5,
   "lado": "i",
   "cartel": {
     "fase": 0.5,
+    "vista": "lateral",
     "encuadre": "cuerpo"
   },
   "asimetria": 0,
@@ -41,7 +42,7 @@
           0.38
         ],
         "orientacion": {
-          "inclinacion": 3
+          "inclinacion": 0
         }
       },
       "columna": {
@@ -53,18 +54,20 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
-            1.25,
-            0.74
+            0.25,
+            1.3,
+            0.795
           ],
           "codo_hacia": [
-            0.4,
+            0.6,
             -1,
-            0
+            -0.2
           ],
+          "pronacion": 75,
           "muneca": {
-            "extension": 90
-          }
+            "extension": 85
+          },
+          "cierre": 0.1
         }
       },
       "piernas": {
@@ -109,7 +112,7 @@
           0.51
         ],
         "orientacion": {
-          "inclinacion": 6
+          "inclinacion": 2
         }
       },
       "columna": {
@@ -121,18 +124,20 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
-            1.25,
-            0.74
+            0.25,
+            1.3,
+            0.795
           ],
           "codo_hacia": [
-            0.4,
+            0.6,
             -1,
-            0
+            -0.2
           ],
+          "pronacion": 75,
           "muneca": {
-            "extension": 90
-          }
+            "extension": 62
+          },
+          "cierre": 0.1
         }
       },
       "piernas": {
@@ -176,7 +181,7 @@
           0.51
         ],
         "orientacion": {
-          "inclinacion": 6
+          "inclinacion": 2
         }
       },
       "columna": {
@@ -188,18 +193,20 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
-            1.25,
-            0.74
+            0.25,
+            1.3,
+            0.795
           ],
           "codo_hacia": [
-            0.4,
+            0.6,
             -1,
-            0
+            -0.2
           ],
+          "pronacion": 75,
           "muneca": {
-            "extension": 90
-          }
+            "extension": 62
+          },
+          "cierre": 0.1
         }
       },
       "piernas": {
@@ -244,7 +251,7 @@
           0.38
         ],
         "orientacion": {
-          "inclinacion": 3
+          "inclinacion": 0
         }
       },
       "columna": {
@@ -256,18 +263,20 @@
       "brazos": {
         "ambos": {
           "objetivo": [
-            0.2,
-            1.25,
-            0.74
+            0.25,
+            1.3,
+            0.795
           ],
           "codo_hacia": [
-            0.4,
+            0.6,
             -1,
-            0
+            -0.2
           ],
+          "pronacion": 75,
           "muneca": {
-            "extension": 90
-          }
+            "extension": 85
+          },
+          "cierre": 0.1
         }
       },
       "piernas": {
