@@ -5,7 +5,7 @@
   "lado": "d",
   "asimetria": 0.15,
   "respiracion": {
-    "amplitud": 0.004,
+    "amplitud": 0.0015,
     "ciclos": 1
   },
   "camara": {
@@ -24,7 +24,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
+          0.918,
           0
         ]
       },
@@ -85,7 +85,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
+          0.918,
           0
         ]
       },
@@ -147,7 +147,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
+          0.918,
           0
         ]
       },
@@ -208,7 +208,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
+          0.918,
           0
         ]
       },
@@ -270,7 +270,7 @@
       "pelvis": {
         "posicion": [
           0,
-          0.905,
+          0.918,
           0
         ]
       },
