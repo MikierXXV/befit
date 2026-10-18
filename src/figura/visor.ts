@@ -31,7 +31,7 @@ export interface Movimiento {
   /* Qué lado hace el maniquí: 'd' o 'i'. `lado_rotulo: 'brazo'` lo nombra como brazo. Sin él, no se rotula. */
   lado?: 'd' | 'i';
   lado_rotulo?: 'brazo';
-  camara: { vista: Vista; detalle?: string; proporcion?: string };
+  camara: { vista: Vista; detalle?: string; proporcion?: string; margen?: Partial<Record<Vista, number>> };
   implementos?: Record<string, { tipo: string; [k: string]: unknown }>;
   poses: Array<{ t: number; etiqueta?: string; [k: string]: unknown }>;
 }
@@ -265,6 +265,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
     /*
      * Distancia: la que hace que la caja del movimiento quepa justo, mirada desde donde toca. Se
      * proyectan las medias medidas de la caja sobre los ejes de la cámara y se toma la que manda.
+     * Ajustar la cara cercana de una caja honda —una cuadrupedia vista de frente— deja la cabeza y
+     * los hombros pegados a la lente y el gesto fuera de cuadro: el movimiento lo aleja con
+     * `camara.margen` por vista (1,08 si no lo dice).
      */
     const haciaCamara = desde.clone().normalize();
     const derecha = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), haciaCamara).normalize();
@@ -275,7 +278,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
     const tanX = tanY * camara.aspect;
     const distancia = detalle
       ? 0.17 / tanY
-      : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * 1.08 + proyectar(haciaCamara);
+      : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * (movimiento.camara.margen?.[vista] ?? 1.08) +proyectar(haciaCamara);
 
     camara.position.copy(objetivo).addScaledVector(haciaCamara, distancia);
     camara.lookAt(objetivo);
