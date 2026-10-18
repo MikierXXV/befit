@@ -13,6 +13,7 @@
   },
   "nombre": "Círculos de muñeca",
   "resumen": "Con los antebrazos apoyados o los brazos al frente y los puños sueltos, dibujar círculos lentos con la mano moviendo solo la muñeca, en un sentido y en el otro.",
+  "movimiento_id": "circulos-muneca",
   "ejecucion": [
     "De pie o sentado, pon los brazos al frente a media altura, o apoya los antebrazos, con los puños sueltos.",
     "Dibuja círculos lentos y amplios con la mano, moviendo solo la muñeca: el codo y el hombro no se mueven.",

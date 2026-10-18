@@ -93,6 +93,8 @@ export const RANGOS = {
   'antebrazo.pronacion': [-90, 90],
   'codo.flexion': [0, 150],
   'muneca.extension': [-80, 95],
+  /* Desviación radial (negativa, hacia el pulgar) y cubital (positiva, hacia el meñique): unos 20° y 30° según la AAOS. Con la extensión, hace el círculo de muñeca. */
+  'muneca.desviacion': [-20, 30],
   'cadera.flexion': [-30, 130],
   'cadera.abduccion': [-30, 50],
   'cadera.rotacion': [-45, 45],
@@ -744,6 +746,11 @@ function posarBrazo(esq, pose, l, Ftorax, implementos, anotar, avisos) {
     if (typeof extension === 'number') {
       Fmano.multiply(eje(new Vector3(0, 0, 1), SIGNO[l] * extension));
       anotar(l, 'muneca.extension', extension);
+    }
+    const desviacion = m.muneca?.desviacion;
+    if (typeof desviacion === 'number') {
+      Fmano.multiply(eje(new Vector3(1, 0, 0), SIGNO[l] * desviacion));
+      anotar(l, 'muneca.desviacion', desviacion);
     }
     orientar(esq, huesos[`mano_${l}`], Fmano);
   }

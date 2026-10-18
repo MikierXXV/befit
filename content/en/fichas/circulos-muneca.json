@@ -13,6 +13,7 @@
   },
   "nombre": "Wrist circles",
   "resumen": "With your arms in front of you or your forearms resting and your fists loose, draw slow circles with the hand, moving only the wrist, in one direction and then the other.",
+  "movimiento_id": "circulos-muneca",
   "ejecucion": [
     "Standing or sitting, hold your arms out in front at mid height, or rest your forearms, with loose fists.",
     "Draw slow, wide circles with the hand, moving only the wrist: the elbow and shoulder stay still.",
