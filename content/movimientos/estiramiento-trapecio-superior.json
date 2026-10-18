@@ -1,9 +1,9 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. De pie, lado derecho (d): la cabeza se inclina hacia el hombro derecho (cuello.lateral positivo = hacia −X) con un poco de giro hacia el lado contrario y de flexión; los brazos cuelgan para que los hombros se queden bajos. La ayuda opcional de la mano sobre la cabeza no se anima: la cabeza inclinada y el antebrazo ocupan el mismo sitio y el validador (con razón) no deja que se atraviesen.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. De pie, lado derecho (d): la cabeza se inclina hacia el hombro derecho (cuello.lateral positivo = hacia −X) con un poco de giro hacia el lado contrario y de flexión; los brazos cuelgan para que los hombros se queden bajos. La ayuda opcional de la mano sobre la cabeza no se anima: la cabeza inclinada y el antebrazo ocupan el mismo sitio y el validador (con razón) no deja que se atraviesen. El brazo izquierdo (el contrario) baja el hombro con `escapula.elevacion` -9 mientras la cabeza se inclina, que es lo que dice la ficha («fija ese hombro abajo»); las manos, medio cerradas y no con los dedos tiesos. La nariz apenas gira (7°).",
   "id": "estiramiento-trapecio-superior",
   "duracion": 6,
   "lado": "d",
-  "asimetria": 0,
+  "asimetria": 0.15,
   "respiracion": {
     "amplitud": 0.004,
     "ciclos": 1
@@ -39,12 +39,13 @@
       "brazos": {
         "d": {
           "hombro": {
-            "flexion": 0,
-            "abduccion": 7
+            "flexion": 2,
+            "abduccion": 6
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 12
+          },
+          "cierre": 0.35
         },
         "i": {
           "hombro": {
@@ -52,8 +53,13 @@
             "abduccion": 7
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 10
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
+          "cierre": 0.35
         }
       },
       "piernas": {
@@ -89,26 +95,32 @@
       "cuello": {
         "flexion": 4,
         "lateral": 24,
-        "rotacion": 7
+        "rotacion": 4
       },
       "brazos": {
         "d": {
           "hombro": {
-            "flexion": 0,
-            "abduccion": 7
+            "flexion": 2,
+            "abduccion": 6
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 12
+          },
+          "cierre": 0.35
         },
         "i": {
           "hombro": {
             "flexion": 0,
-            "abduccion": 7
+            "abduccion": 9
           },
           "codo": {
             "flexion": 8
-          }
+          },
+          "escapula": {
+            "elevacion": -4.5,
+            "protraccion": 0
+          },
+          "cierre": 0.3
         }
       },
       "piernas": {
@@ -145,26 +157,32 @@
       "cuello": {
         "flexion": 8,
         "lateral": 38,
-        "rotacion": 12
+        "rotacion": 7
       },
       "brazos": {
         "d": {
           "hombro": {
-            "flexion": 0,
-            "abduccion": 7
+            "flexion": 2,
+            "abduccion": 6
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 12
+          },
+          "cierre": 0.35
         },
         "i": {
           "hombro": {
             "flexion": 0,
-            "abduccion": 7
+            "abduccion": 11
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 6
+          },
+          "escapula": {
+            "elevacion": -9,
+            "protraccion": 0
+          },
+          "cierre": 0.25
         }
       },
       "piernas": {
@@ -200,26 +218,32 @@
       "cuello": {
         "flexion": 4,
         "lateral": 24,
-        "rotacion": 7
+        "rotacion": 4
       },
       "brazos": {
         "d": {
           "hombro": {
-            "flexion": 0,
-            "abduccion": 7
+            "flexion": 2,
+            "abduccion": 6
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 12
+          },
+          "cierre": 0.35
         },
         "i": {
           "hombro": {
             "flexion": 0,
-            "abduccion": 7
+            "abduccion": 9
           },
           "codo": {
             "flexion": 8
-          }
+          },
+          "escapula": {
+            "elevacion": -4.5,
+            "protraccion": 0
+          },
+          "cierre": 0.3
         }
       },
       "piernas": {
@@ -261,12 +285,13 @@
       "brazos": {
         "d": {
           "hombro": {
-            "flexion": 0,
-            "abduccion": 7
+            "flexion": 2,
+            "abduccion": 6
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 12
+          },
+          "cierre": 0.35
         },
         "i": {
           "hombro": {
@@ -274,8 +299,13 @@
             "abduccion": 7
           },
           "codo": {
-            "flexion": 8
-          }
+            "flexion": 10
+          },
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 0
+          },
+          "cierre": 0.35
         }
       },
       "piernas": {
