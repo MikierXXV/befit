@@ -654,7 +654,16 @@ function posarBrazo(esq, pose, l, Ftorax, implementos, anotar, avisos) {
     // Mano apoyada: palma abajo y dedos hacia delante. Siguiendo al antebrazo, la mano del remo
     // metía los dedos 15 cm dentro del banco; el validador contó 2.500 vértices dentro.
     const rumbo = eje(new Vector3(0, 1, 0), pose.pelvis?.orientacion?.giro ?? 0);
-    const Fmano = mapearBase(ABAJO, new Vector3(-SIGNO[l], 0, 0), DELANTE.clone().applyQuaternion(rumbo), ABAJO);
+    /*
+     * `"mano_plana": "atras"` deja los dedos hacia las rodillas, que es como se estiran los flexores
+     * de la muñeca en cuadrupedia: llevando el peso atrás, el antebrazo se inclina hacia los talones
+     * y la extensión crece. Con los dedos hacia delante, ir atrás la REDUCÍA, y el maniquí hacía lo
+     * contrario de lo que decía la ficha. El codo, con `codo_hacia` hacia delante: el pliegue mira
+     * atrás, como con el brazo en rotación externa y el antebrazo en supinación.
+     */
+    const atras = m.mano_plana === 'atras';
+    const dedos = DELANTE.clone().multiplyScalar(atras ? -1 : 1).applyQuaternion(rumbo);
+    const Fmano = mapearBase(ABAJO, new Vector3(-SIGNO[l], 0, 0), dedos, ABAJO);
     orientar(esq, huesos[`mano_${l}`], Fmano);
 
     /*
@@ -668,8 +677,9 @@ function posarBrazo(esq, pose, l, Ftorax, implementos, anotar, avisos) {
      * Ahora se APUNTA, que no depende de ningún convenio: hacia delante y 35° hacia la línea media,
      * que es donde cae el pulgar de una mano apoyada en el suelo.
      */
-    const haciaDentro = new Vector3(-SIGNO[l], 0, 0);
-    const destinoPulgar = DELANTE.clone().multiplyScalar(0.82)
+    // Con los dedos hacia atrás el pulgar cae por fuera, hacia el costado.
+    const haciaDentro = new Vector3(-SIGNO[l] * (atras ? -1 : 1), 0, 0);
+    const destinoPulgar = DELANTE.clone().multiplyScalar(atras ? -0.82 : 0.82)
       .addScaledVector(haciaDentro, 0.57).normalize().applyQuaternion(rumbo);
     for (const h of huesos[`falanges_${l}`]) {
       if (!h.name.includes('thumb')) continue;
@@ -682,7 +692,7 @@ function posarBrazo(esq, pose, l, Ftorax, implementos, anotar, avisos) {
       h.updateMatrixWorld(true);
     }
     const antebrazo = ABAJO.clone().applyQuaternion(Fantebrazo);
-    anotar(l, 'muneca.extension', Math.acos(Math.max(-1, Math.min(1, antebrazo.dot(DELANTE.clone().applyQuaternion(rumbo))))) / GRAD);
+    anotar(l, 'muneca.extension', Math.acos(Math.max(-1, Math.min(1, antebrazo.dot(dedos)))) / GRAD);
   } else if (barraDeMano(m, implementos, l)) {
     orientar(esq, huesos[`mano_${l}`], marcoAgarre(posicion(huesos[`mano_${l}`]), barraDeMano(m, implementos, l), Fantebrazo, l));
   } else if (enMano) {
