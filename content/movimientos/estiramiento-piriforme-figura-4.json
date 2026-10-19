@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z), las dos rodillas dobladas con los pies en el suelo. El tobillo derecho (d) se cruza sobre la cara anterior del muslo izquierdo, justo encima de la rodilla, con la rodilla derecha abierta hacia fuera; el objetivo del tobillo se calcula del muslo izquierdo en cada pose para que vaya pegado a él. La pierna izquierda va por ángulos (cadera, rodilla) y sube hasta ~116° de flexión de cadera con la rodilla a 90°; las manos la cogen por detrás del muslo, la izquierda por fuera y la derecha por el hueco entre las piernas (entra por encima del pecho). Secuencia: pies en el suelo, cruzar, subir el muslo al pecho, sostener y volver.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z), las dos rodillas dobladas con los pies en el suelo. El tobillo derecho (d) se cruza sobre la cara anterior del muslo izquierdo, justo encima de la rodilla, con la rodilla derecha abierta hacia fuera; el objetivo del tobillo se calcula del muslo izquierdo en cada pose para que vaya pegado a él (si cambia la flexión de la cadera izquierda, se recalcula). La pierna izquierda va por ángulos (cadera, rodilla) y sube hasta ~116° de flexión de cadera con la rodilla a 90°. Las manos se juntan detrás del muslo izquierdo, a un tercio de su largo desde la cadera y 6 cm por detrás de su eje, separadas 17 cm entre muñecas para que los dedos lo rodeen sin meterse una en otra; la izquierda llega por fuera y la derecha por el hueco entre la espinilla cruzada y el muslo (sube por fuera, x −0,32, y entra por encima del pecho). Los objetivos se calcularon pose a pose desde el muslo posado. Para alcanzar se despegan cabeza y hombros (columna 40°, cuello 28°) con las escápulas en protracción 20°. Secuencia: pies en el suelo, cruzar, subir el muslo al pecho, sostener y volver.",
   "id": "estiramiento-piriforme-figura-4",
   "duracion": 6,
   "lado": "d",
@@ -190,16 +190,16 @@
       "brazos": {
         "d": {
           "objetivo": [
-            -0.27,
-            0.08,
-            -0.2
+            -0.32,
+            0.2,
+            -0.3
           ],
           "codo_hacia": [
             -1,
-            0.25,
-            0
+            0.3,
+            -0.2
           ],
-          "mano_plana": true
+          "cierre": 0.2
         },
         "i": {
           "objetivo": [
@@ -260,37 +260,47 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 34
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 24
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.16,
-            0.4,
-            -0.3
+            -0.13,
+            0.42,
+            -0.12
           ],
           "codo_hacia": [
             -1,
-            0.1,
-            -0.3
+            0.6,
+            -0.2
           ],
-          "cierre": 0.3
+          "cierre": 0.3,
+          "pronacion": 0,
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 10
+          }
         },
         "i": {
           "objetivo": [
-            0.28,
-            0.24,
-            -0.24
+            0.26,
+            0.48,
+            -0.1
           ],
           "codo_hacia": [
             1,
-            0.1,
-            -0.3
+            0.6,
+            -0.2
           ],
-          "cierre": 0.3
+          "cierre": 0.3,
+          "pronacion": 0,
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 10
+          }
         }
       },
       "piernas": {
@@ -338,46 +348,46 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 30
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 21
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.05,
-            0.337,
-            -0.101
+            -0.017,
+            0.326,
+            0
           ],
           "codo_hacia": [
-            -0.8,
+            -1,
             0.6,
             -0.2
           ],
           "cierre": 0.6,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         },
         "i": {
           "objetivo": [
-            0.23,
-            0.337,
-            -0.101
+            0.183,
+            0.326,
+            0.02
           ],
           "codo_hacia": [
-            0.8,
+            1,
             0.6,
             -0.2
           ],
           "cierre": 0.6,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         }
       },
@@ -427,46 +437,46 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 30
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 21
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.05,
-            0.327,
-            -0.137
+            -0.017,
+            0.33,
+            -0.011
           ],
           "codo_hacia": [
-            -0.8,
+            -1,
             0.6,
             -0.2
           ],
           "cierre": 0.8,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         },
         "i": {
           "objetivo": [
-            0.23,
-            0.327,
-            -0.137
+            0.183,
+            0.33,
+            -0.011
           ],
           "codo_hacia": [
-            0.8,
+            1,
             0.6,
             -0.2
           ],
           "cierre": 0.8,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         }
       },
@@ -516,46 +526,46 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 30
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 21
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.05,
-            0.322,
-            -0.149
+            -0.017,
+            0.33,
+            -0.021
           ],
           "codo_hacia": [
-            -0.8,
+            -1,
             0.6,
             -0.2
           ],
           "cierre": 0.8,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         },
         "i": {
           "objetivo": [
-            0.23,
-            0.322,
-            -0.149
+            0.183,
+            0.33,
+            -0.021
           ],
           "codo_hacia": [
-            0.8,
+            1,
             0.6,
             -0.2
           ],
           "cierre": 0.8,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         }
       },
@@ -604,46 +614,46 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 30
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 21
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.05,
-            0.337,
-            -0.101
+            -0.017,
+            0.326,
+            0
           ],
           "codo_hacia": [
-            -0.8,
+            -1,
             0.6,
             -0.2
           ],
           "cierre": 0.6,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         },
         "i": {
           "objetivo": [
-            0.23,
-            0.337,
-            -0.101
+            0.183,
+            0.326,
+            0.02
           ],
           "codo_hacia": [
-            0.8,
+            1,
             0.6,
             -0.2
           ],
           "cierre": 0.6,
-          "pronacion": 60,
+          "pronacion": 0,
           "escapula": {
-            "elevacion": -10,
-            "protraccion": 15
+            "elevacion": 0,
+            "protraccion": 20
           }
         }
       },
@@ -692,37 +702,47 @@
         }
       },
       "columna": {
-        "flexion": 0
+        "flexion": 30
       },
       "cuello": {
-        "flexion": 0
+        "flexion": 21
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.16,
-            0.4,
-            -0.3
+            -0.13,
+            0.44,
+            -0.18
           ],
           "codo_hacia": [
             -1,
-            0.1,
-            -0.3
+            0.6,
+            -0.2
           ],
-          "cierre": 0.3
+          "cierre": 0.3,
+          "pronacion": 0,
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 10
+          }
         },
         "i": {
           "objetivo": [
-            0.28,
-            0.24,
-            -0.24
+            0.26,
+            0.48,
+            -0.1
           ],
           "codo_hacia": [
             1,
-            0.1,
-            -0.3
+            0.6,
+            -0.2
           ],
-          "cierre": 0.3
+          "cierre": 0.3,
+          "pronacion": 0,
+          "escapula": {
+            "elevacion": 0,
+            "protraccion": 10
+          }
         }
       },
       "piernas": {
@@ -778,16 +798,16 @@
       "brazos": {
         "d": {
           "objetivo": [
-            -0.27,
-            0.08,
-            -0.2
+            -0.32,
+            0.2,
+            -0.3
           ],
           "codo_hacia": [
             -1,
-            0.25,
-            0
+            0.3,
+            -0.2
           ],
-          "mano_plana": true
+          "cierre": 0.2
         },
         "i": {
           "objetivo": [
