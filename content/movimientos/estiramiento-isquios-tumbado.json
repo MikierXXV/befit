@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z, los pies hacia +Z), la pierna izquierda (i) doblada con el pie plano en el suelo todo el ciclo. La derecha (d) se recoge primero con la rodilla doblada (cadera 92°, rodilla 95°), las manos la cogen por detrás del muslo, cerca de la ingle (la derecha por fuera, la izquierda por el hueco entre las piernas, con las palmas hacia el muslo y los dedos rodeando la cara posterior), y con el muslo sujeto se estira la rodilla hasta ~12° con la cadera a 106°. Los objetivos de las manos se calcularon pose a pose desde el muslo derecho posado (a un cuarto de su largo, 13 cm por fuera y 4 cm por detrás la derecha; en el eje y 4 cm por detrás la izquierda): si cambia la pierna, se recalculan. Para llegar sin estirar los brazos de más se despegan cabeza y hombros (columna 38°, cuello 26°) y las escápulas van en protracción 20°. Al subir y al bajar, las manos pasan por encima del pecho (la izquierda por encima de su propio muslo) para no atravesar las piernas.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z, los pies hacia +Z), la pierna izquierda (i) doblada con el pie plano en el suelo todo el ciclo. La derecha (d) se recoge primero con la rodilla doblada (cadera 92°, rodilla 95°), las manos la cogen por detrás del muslo, cerca de la ingle (la derecha por fuera, la izquierda por el hueco entre las piernas, con las palmas hacia el muslo y los dedos rodeando la cara posterior), y con el muslo sujeto se estira la rodilla hasta ~12° con la cadera a 122°. Los objetivos de las manos se calcularon pose a pose desde el muslo derecho posado (a un 55 % de su largo, 15 cm por fuera y 3 cm por detrás la derecha; 10 cm por dentro la izquierda): si cambia la pierna, se recalculan. Para llegar sin estirar los brazos de más se despega solo un poco la cabeza (columna 11°, cuello 6° en el agarre; 22°/13° al subir y bajar las manos): las manos cogen el muslo hacia la mitad (no cerca de la ingle) y la cadera sube más para acercarlo, que es lo que evita el abdominal y las escápulas van en protracción 20°. Al subir y al bajar, las manos pasan por encima del pecho (la izquierda por encima de su propio muslo) para no atravesar las piernas.",
   "id": "estiramiento-isquios-tumbado",
   "duracion": 6,
   "lado": "d",
@@ -184,10 +184,10 @@
         }
       },
       "columna": {
-        "flexion": 28
+        "flexion": 22
       },
       "cuello": {
-        "flexion": 18
+        "flexion": 13
       },
       "brazos": {
         "d": {
@@ -264,17 +264,17 @@
         }
       },
       "columna": {
-        "flexion": 38
+        "flexion": 11
       },
       "cuello": {
-        "flexion": 26
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.205,
-            0.282,
-            0.021
+            -0.208,
+            0.405,
+            -0.024
           ],
           "codo_hacia": [
             -1,
@@ -290,9 +290,9 @@
         },
         "i": {
           "objetivo": [
-            -0.005,
-            0.282,
-            0.021
+            0.042,
+            0.405,
+            -0.024
           ],
           "codo_hacia": [
             0.4,
@@ -310,7 +310,7 @@
       "piernas": {
         "d": {
           "cadera": {
-            "flexion": 92,
+            "flexion": 100,
             "abduccion": -8,
             "rotacion": 0
           },
@@ -352,17 +352,17 @@
         }
       },
       "columna": {
-        "flexion": 38
+        "flexion": 11
       },
       "cuello": {
-        "flexion": 26
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.205,
-            0.288,
-            -0.004
+            -0.208,
+            0.384,
+            -0.105
           ],
           "codo_hacia": [
             -1,
@@ -378,9 +378,9 @@
         },
         "i": {
           "objetivo": [
-            -0.005,
-            0.288,
-            -0.004
+            0.042,
+            0.384,
+            -0.105
           ],
           "codo_hacia": [
             0.4,
@@ -398,7 +398,7 @@
       "piernas": {
         "d": {
           "cadera": {
-            "flexion": 106,
+            "flexion": 122,
             "abduccion": -8,
             "rotacion": 0
           },
@@ -440,17 +440,17 @@
         }
       },
       "columna": {
-        "flexion": 38
+        "flexion": 11
       },
       "cuello": {
-        "flexion": 26
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.205,
-            0.288,
-            -0.004
+            -0.208,
+            0.379,
+            -0.105
           ],
           "codo_hacia": [
             -1,
@@ -466,9 +466,9 @@
         },
         "i": {
           "objetivo": [
-            -0.005,
-            0.288,
-            -0.004
+            0.042,
+            0.379,
+            -0.105
           ],
           "codo_hacia": [
             0.4,
@@ -486,7 +486,7 @@
       "piernas": {
         "d": {
           "cadera": {
-            "flexion": 106,
+            "flexion": 122,
             "abduccion": -8,
             "rotacion": 0
           },
@@ -527,17 +527,17 @@
         }
       },
       "columna": {
-        "flexion": 38
+        "flexion": 11
       },
       "cuello": {
-        "flexion": 26
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.205,
-            0.282,
-            0.021
+            -0.208,
+            0.397,
+            -0.024
           ],
           "codo_hacia": [
             -1,
@@ -553,9 +553,9 @@
         },
         "i": {
           "objetivo": [
-            -0.005,
-            0.282,
-            0.021
+            0.042,
+            0.397,
+            -0.024
           ],
           "codo_hacia": [
             0.4,
@@ -573,7 +573,7 @@
       "piernas": {
         "d": {
           "cadera": {
-            "flexion": 92,
+            "flexion": 100,
             "abduccion": -8,
             "rotacion": 0
           },
@@ -615,10 +615,10 @@
         }
       },
       "columna": {
-        "flexion": 28
+        "flexion": 22
       },
       "cuello": {
-        "flexion": 18
+        "flexion": 13
       },
       "brazos": {
         "d": {
@@ -639,7 +639,7 @@
           "objetivo": [
             0.1,
             0.46,
-            -0.08
+            -0.14
           ],
           "codo_hacia": [
             1,
