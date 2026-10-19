@@ -1,5 +1,5 @@
 {
-  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z), las dos rodillas dobladas con los pies en el suelo. El tobillo derecho (d) se cruza sobre la cara anterior del muslo izquierdo, justo encima de la rodilla, con la rodilla derecha abierta hacia fuera; el objetivo del tobillo se calcula del muslo izquierdo en cada pose para que vaya pegado a él (si cambia la flexión de la cadera izquierda, se recalcula). La pierna izquierda va por ángulos (cadera, rodilla) y sube hasta ~116° de flexión de cadera con la rodilla a 90°. Las manos se juntan detrás del muslo izquierdo, a un tercio de su largo desde la cadera y 6 cm por detrás de su eje, separadas 17 cm entre muñecas para que los dedos lo rodeen sin meterse una en otra; la izquierda llega por fuera y la derecha por el hueco entre la espinilla cruzada y el muslo (sube por fuera, x −0,32, y entra por encima del pecho). Los objetivos se calcularon pose a pose desde el muslo posado. Para alcanzar se despegan cabeza y hombros (columna 40°, cuello 28°) con las escápulas en protracción 20°. Secuencia: pies en el suelo, cruzar, subir el muslo al pecho, sostener y volver.",
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Estático por lado: boca arriba (inclinación −90, la cabeza hacia −Z), las dos rodillas dobladas con los pies en el suelo. El tobillo derecho (d) se cruza sobre la cara anterior del muslo izquierdo, justo encima de la rodilla, con la rodilla derecha abierta hacia fuera; el objetivo del tobillo se calcula del muslo izquierdo en cada pose para que vaya pegado a él (si cambia la flexión de la cadera izquierda, se recalcula). La pierna izquierda va por ángulos (cadera, rodilla) y sube hasta ~116° de flexión de cadera con la rodilla a 90°. Las manos se juntan detrás del muslo izquierdo, a un tercio de su largo desde la cadera y 6 cm por detrás de su eje, separadas 17 cm entre muñecas para que los dedos lo rodeen sin meterse una en otra; la izquierda llega por fuera y la derecha por el hueco entre la espinilla cruzada y el muslo (sube por fuera, x −0,32, y entra por encima del pecho). Los objetivos se calcularon pose a pose desde el muslo posado. Para alcanzar basta con despegar apenas la cabeza (columna 9°, cuello 6° en el agarre; hasta 34° solo al subir las manos) con las escápulas en protracción 20°; la mano derecha va 5 cm más hacia fuera del centro de lo que estaba, y las manos quedan separadas unos 22 cm entre muñecas. Secuencia: pies en el suelo, cruzar, subir el muslo al pecho, sostener y volver.",
   "id": "estiramiento-piriforme-figura-4",
   "duracion": 6,
   "lado": "d",
@@ -348,15 +348,15 @@
         }
       },
       "columna": {
-        "flexion": 30
+        "flexion": 9
       },
       "cuello": {
-        "flexion": 21
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.017,
+            -0.067,
             0.326,
             0
           ],
@@ -437,15 +437,15 @@
         }
       },
       "columna": {
-        "flexion": 30
+        "flexion": 9
       },
       "cuello": {
-        "flexion": 21
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.017,
+            -0.067,
             0.33,
             -0.011
           ],
@@ -526,15 +526,15 @@
         }
       },
       "columna": {
-        "flexion": 30
+        "flexion": 9
       },
       "cuello": {
-        "flexion": 21
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.017,
+            -0.067,
             0.33,
             -0.021
           ],
@@ -614,17 +614,17 @@
         }
       },
       "columna": {
-        "flexion": 30
+        "flexion": 9
       },
       "cuello": {
-        "flexion": 21
+        "flexion": 6
       },
       "brazos": {
         "d": {
           "objetivo": [
-            -0.017,
+            -0.067,
             0.326,
-            0
+            -0.011
           ],
           "codo_hacia": [
             -1,
@@ -642,7 +642,7 @@
           "objetivo": [
             0.183,
             0.326,
-            0.02
+            -0.011
           ],
           "codo_hacia": [
             1,
@@ -702,10 +702,10 @@
         }
       },
       "columna": {
-        "flexion": 30
+        "flexion": 20
       },
       "cuello": {
-        "flexion": 21
+        "flexion": 14
       },
       "brazos": {
         "d": {
