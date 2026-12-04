@@ -96,6 +96,10 @@
     }
   },
   "ficha": {
+    "posicion": "{n} de {m}",
+    "por_reps": "Por repeticiones",
+    "por_tiempo": "Por tiempo",
+    "detalles": "Pasos, músculos y registro",
     "volver": "Volver al catálogo",
     "ejecucion": "Cómo se hace",
     "material": "Material",
@@ -123,6 +127,7 @@
     "entradilla": "Lo que has guardado en este dispositivo."
   },
   "figura": {
+    "tinte": "Músculos",
     "pausa": "Pausa",
     "seguir": "Seguir",
     "velocidad": "Velocidad",

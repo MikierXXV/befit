@@ -265,7 +265,14 @@ for (const vista of VISTAS) {
       await pagina.goto(BASE + ruta, { waitUntil: 'networkidle', timeout: 60000 });
       // El maniquí llega en un paquete aparte: medir antes es medir un hueco vacío.
       await pagina.waitForTimeout(900);
-      const fallos = await pagina.evaluate(medir, { TOLERANCIA, TACTIL: TACTIL[vista.nombre] });
+      let fallos = await pagina.evaluate(medir, { TOLERANCIA, TACTIL: TACTIL[vista.nombre] });
+      // En el móvil la ficha lleva una hoja plegada: se mide también desplegada, o lo de dentro no se mira.
+      const asa = pagina.locator('.ficha-fija .asa');
+      if (await asa.isVisible()) {
+        await asa.click();
+        await pagina.waitForTimeout(200);
+        fallos = [...new Set([...fallos, ...await pagina.evaluate(medir, { TOLERANCIA, TACTIL: TACTIL[vista.nombre] })])];
+      }
       if (fallos.length) {
         console.log(`\n── ${vista.nombre} · ${tema} · ${ruta || '/'} ─────────────`);
         for (const f of fallos) console.log(`  ✗ ${f}`);

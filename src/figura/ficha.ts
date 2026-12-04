@@ -111,8 +111,14 @@ export async function montarFigura(
     .join('');
 
   const lienzo = contenedor.querySelector<HTMLCanvasElement>('.lienzo')!;
-  const visor = await crearVisor(lienzo);
+  const visor = await crearVisor(lienzo, ficha.musculos);
   visor.cargar(mov);
+
+  // Interruptor del tinte muscular: solo si hay algo que señalar en el maniquí.
+  if (visor.hayTinte) {
+    contenedor.querySelector('.controles')!.insertAdjacentHTML('beforeend',
+      `<span class="grupo tinte"><button type="button" data-tinte aria-pressed="true">${t('figura.tinte')}</button></span>`);
+  }
 
   const grupoVistas = contenedor.querySelector('.vistas')!;
   // El cartel puede pedir su propia vista: un cuerpo tumbado, de tres cuartos, sale ancho y diminuto en un cartel vertical.
@@ -138,6 +144,13 @@ export async function montarFigura(
    */
   contenedor.querySelector('.musculos')!.insertAdjacentHTML('beforeend',
     `<p class="nota-roles">${t('figura.roles_origen')}</p>`);
+
+  /*
+   * El mapa muscular va donde la página le haga sitio: en la ficha fija, dentro del panel, para que
+   * la escena sea solo escena. Sin ranura —«Hoy», la plantilla base— se queda bajo el maniquí.
+   */
+  const mapaMuscular = contenedor.querySelector<HTMLElement>('.musculos')!;
+  contenedor.closest('.ficha')?.querySelector('.musculos-ranura')?.replaceChildren(mapaMuscular);
 
   /*
    * El lado. El movimiento declara el que hace el maniquí (`lado`) y la ficha lo rotula; «ver el
@@ -234,6 +247,11 @@ export async function montarFigura(
       velocidad = Number(b.dataset.velocidad);
       b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }
+    if (b.dataset.tinte !== undefined) {
+      const si = b.getAttribute('aria-pressed') !== 'true';
+      visor.tintar(si);
+      b.setAttribute('aria-pressed', String(si));
+    }
     if (b.dataset.vista) {
       vista = b.dataset.vista as Vista;
       grupoVistas.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -266,6 +284,7 @@ export async function montarFigura(
       observador.disconnect();
       visor.destruir();
       contenedor.replaceChildren();
+      mapaMuscular.remove();
     },
   };
 }

@@ -583,24 +583,6 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 
 /* --------------------------------------------------------------------- ficha -- */
 
-/*
- * EL HUECO DEL MANIQUÍ SE RESERVA AQUÍ, en el CSS crítico, y no en el del módulo.
- *
- * El módulo llega en un paquete aparte —con Three.js detrás— unos 300 ms después. Hasta entonces el
- * contenedor está vacío y mide cero: cuando el lienzo aparece, empuja hacia abajo el resto de la
- * ficha. Medido por la auditoría: CLS de 0,28 a 0,35 con un presupuesto de 0,1.
- */
-.ficha .figura:empty::before {
-  content: '';
-  aspect-ratio: var(--proporcion-lienzo, 1);
-  /* MISMO TOPE QUE EL LIENZO de figura.css. Si los dos números se separan, el hueco reservado y lo
-     que luego llega miden distinto y vuelve exactamente el salto que esta regla evita. */
-  max-height: min(72svh, 720px);
-  border-radius: var(--radio-grande);
-  background: var(--fondo-hundido);
-}
-
-.ficha { padding-block: var(--e4) var(--e8); }
 .ficha .acciones {
   display: flex;
   align-items: center;
@@ -621,11 +603,18 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   align-items: center;
   gap: var(--e2);
   margin: 0;
-  color: var(--acento-chip, var(--texto-secundario));
+  color: var(--texto-secundario);
   font-size: var(--t-micro);
   font-weight: var(--peso-medio);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+.ficha header .grupo::before {
+  content: '';
+  width: var(--e2);
+  height: var(--e2);
+  border-radius: 50%;
+  background: var(--acento-chip, var(--separador));
 }
 .ficha header h1 { margin: 0; font-size: var(--t-grande); line-height: var(--il-apretado); }
 
@@ -652,6 +641,87 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 .ficha .cuerpo > :last-child { margin-bottom: 0; }
 .ficha h2 { font-size: var(--t-medio); margin-bottom: var(--e4); }
 .ficha section { margin-bottom: var(--e8); }
+
+/*
+ * LA FICHA FIJA. Escena arriba y hoja abajo; a partir de 45 rem de contenedor (720 px), escena a la
+ * izquierda y panel lateral. Va aquí, en el CSS crítico, porque es lo que reserva el hueco del
+ * maniquí antes de que llegue su módulo. El alto es el de la ventana menos la barra: la página no
+ * se desplaza, se desplaza el panel por dentro.
+ */
+.ficha { container-type: inline-size; padding-block: var(--e2) 0; --acento: var(--accion); }
+.ficha-fija {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--e2);
+  height: calc(100vh - var(--alto-barra) - var(--e2) - 1px);
+  height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px);
+  min-height: 28rem;
+}
+/* Con la barra del descanso puesta, la hoja acaba encima de ella y no debajo. */
+body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 7.5rem); }
+.ficha-fija.abierta { grid-template-rows: minmax(0, 1fr) var(--panel-desplegado); }
+.ficha-fija .escena { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.ficha-fija .acciones { position: absolute; z-index: 1; inset: var(--e2) var(--e2) auto; margin: 0; pointer-events: none; }
+.ficha-fija .acciones > * { pointer-events: auto; }
+.ficha-fija .figura { flex: 1; margin: 0; }
+.ficha-fija .figura:empty { border-radius: var(--radio-grande); background: var(--escena-fondo-borde); }
+/* `?cartel`: la pieza vuelve a medirse por su proporción y no lleva nada encima, o el cartel del
+   catálogo saldría con otro encuadre y con los botones dentro. */
+.ficha-fija:has(.figura.cartel) { display: block; height: auto; min-height: 0; }
+.ficha-fija:has(.figura.cartel) :is(.acciones, .hoja) { display: none; }
+.ficha-fija .hoja {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--panel-plegado);
+  margin-inline: calc(-1 * var(--e4));
+  padding-inline: var(--e4);
+  border-top: 1px solid var(--separador);
+  border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+  background: var(--fondo-elevado);
+  overflow: hidden;
+}
+.ficha-fija .asa { display: grid; place-items: center; flex: none; min-height: 44px; border: 0; background: none; cursor: pointer; }
+.ficha-fija .asa::before {
+  content: '';
+  width: 3rem;
+  height: 4px;
+  border-radius: var(--radio-pildora);
+  background: var(--borde-interactivo);
+}
+.ficha-fija header { flex: none; padding-bottom: var(--e3); }
+.ficha-fija header h1 {
+  max-width: none;
+  font-size: var(--poster-ficha);
+  font-weight: var(--poster-peso);
+  line-height: var(--poster-interlineado);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ficha-fija .posicion { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); margin: 0; font-weight: var(--peso-semibold); }
+.ficha-fija .posicion span + span { color: var(--texto-secundario); font-weight: var(--peso-regular); }
+.ficha-fija .cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--e3) calc(var(--e4) + env(safe-area-inset-bottom, 0px));
+}
+.ficha-fija:not(.abierta) .cuerpo { display: none; }
+/* Con la hoja desplegada en estrecho, la escena es tan baja que volver y favorito tapaban la barra. */
+@container (max-width: 44.99rem) {
+  .ficha-fija.abierta .acciones { display: none; }
+}
+.ficha-fija .cuerpo .pie { margin-block: var(--e8) 0; }
+.ficha-fija .musculos-ranura { margin-bottom: var(--e8); }
+
+@container (min-width: 45rem) {
+  .ficha-fija,
+  .ficha-fija.abierta { grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--panel-ancho); gap: var(--e4); }
+  .ficha-fija .hoja { margin: 0 0 var(--e2); border: 1px solid var(--separador); border-radius: var(--radio-grande); padding-top: var(--e4); }
+  .ficha-fija .asa { display: none; }
+  .ficha-fija:not(.abierta) .cuerpo { display: block; }
+  .ficha-fija .escena { padding-bottom: var(--e2); }
+}
 
 /*
  * LOS PASOS SON UN RECORRIDO, no una lista de frases.

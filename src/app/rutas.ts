@@ -19,6 +19,8 @@ export interface Ruta {
   modo?: 'semana' | 'mes';
   /** Una rutina que llega por enlace, en el formato de `aEnlace()`. */
   compartida?: string;
+  /** En una ficha: de dónde se llegó («hoy» o «<rutina>.<día>»), para el «N de M». */
+  de?: string;
   busqueda?: string;
   filtros: Record<string, string[]>;
   ids?: string[];
@@ -37,7 +39,7 @@ export function rutaActual(): Ruta {
   }
 
   const partes = (camino ?? '').split('/').filter(Boolean);
-  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], filtros };
+  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], de: parametros.get('de') ?? undefined, filtros };
   if (partes[0] === 'datos') return { vista: 'datos', filtros };
   if (partes[0] === 'hoy') return { vista: 'hoy', id: partes[1], filtros };
   if (partes[0] === 'rutinas') return { vista: 'rutinas', filtros };
@@ -56,6 +58,7 @@ export function rutaActual(): Ruta {
 export function enlace(ruta: Partial<Ruta> & { vista: Ruta['vista'] }): string {
   const parametros = new URLSearchParams();
   if (ruta.busqueda) parametros.set('q', ruta.busqueda);
+  if (ruta.de) parametros.set('de', ruta.de);
   for (const [campo, valores] of Object.entries(ruta.filtros ?? {})) {
     if (valores.length) parametros.set(campo, valores.join(','));
   }

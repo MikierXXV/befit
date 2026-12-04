@@ -74,7 +74,8 @@ for (const nombre of ['Sentadilla trasera con barra', 'Press de banca con barra'
   await maniqui(`ficha ${nombre}`);
 }
 // 2. En una ficha, anotar y pasar al siguiente del grupo con los vecinos.
-await p.goto(`${BASE}#/f/sentadilla-barra`); await p.waitForSelector('.anotar');
+// En el móvil la ficha arranca con la hoja plegada: primero se despliega.
+await p.goto(`${BASE}#/f/sentadilla-barra`); await p.locator('.ficha-fija .asa').tap(); await p.waitForSelector('.anotar');
 await p.fill('input[name=peso]', '60'); await p.fill('input[name=reps]', '8'); await p.locator('.anotar button[type=submit]').tap();
 await p.locator('.vecinos a').last().tap();
 await maniqui('ficha vecina tras anotar');

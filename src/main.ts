@@ -20,12 +20,14 @@ import { alternar, enlaceCompartir, esFavorito, favoritos, recibirDeEnlace } fro
 import { alCambiarRuta, enlace, irA, rutaActual, type Ruta } from './app/rutas';
 import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
 import { ICONOS } from './app/iconos';
+import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
+import { leerOrigen, posicionDe } from './app/posicion.js';
 import { t } from './app/textos';
 import { montarCalendario } from './app/vistas/calendario';
 import { montarDatos } from './app/vistas/datos';
 import { fechaDeHoy, montarHoy } from './app/vistas/hoy';
 import { montarProgreso } from './app/vistas/progreso';
-import { montarCompartida, montarEditor, montarListaRutinas, montarRutina } from './app/vistas/rutinas';
+import { montarCompartida, montarEditor, montarListaRutinas, montarRutina, textoObjetivo } from './app/vistas/rutinas';
 import { montarRegistro } from './app/vistas/registro';
 
 const cargarFigura = Object.values(
@@ -372,6 +374,15 @@ function textoPauta(f: Ficha): string {
   return f.lateralidad && f.lateralidad !== 'ambos' ? `${base} ${t(`ficha.lateralidad.${f.lateralidad}`)}` : base;
 }
 
+/** «2 de 8» y lo que toca hacer: del día de rutina del que se viene, o del grupo. */
+function situacion(f: Ficha, ruta: Ruta): string {
+  const origen = leerOrigen(ruta.de);
+  const plan = !origen ? null : origen.tipo === 'hoy' ? planDeHoy() : diaPlaneado(origen);
+  const { n, m, objetivo } = posicionDe(f.id, plan?.ejercicios ?? [], FICHAS.filter((x) => x.grupo_id === f.grupo_id).map((x) => x.id));
+  const toca = objetivo ? textoObjetivo(objetivo) : f.pauta ? textoPauta(f) : t(f.medida === 'tiempo' ? 'ficha.por_tiempo' : 'ficha.por_reps');
+  return `<p class="posicion"><span>${t('ficha.posicion').replace('{n}', String(n)).replace('{m}', String(m))}</span><span>${escapar(toca)}</span></p>`;
+}
+
 async function pintarFicha(ruta: Ruta): Promise<void> {
   const f = fichaPorId(ruta.id!);
   if (!f) { irA({ vista: 'catalogo', filtros: {} }); return; }
@@ -382,8 +393,15 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
   const proporcion = proporcionDe(f.movimiento_id);
 
   portadaEl.hidden = true;
+  /*
+   * LA FICHA FIJA: la escena ocupa la pantalla y todo lo demás vive en un panel —hoja inferior en
+   * el móvil, columna a la derecha en ancho— que se desplaza por dentro. La página no se desplaza:
+   * el maniquí no se pierde de vista mientras se leen los pasos o se anota una serie.
+   */
   sitio.innerHTML = `
     <article class="ficha">
+    <div class="ficha-fija">
+      <div class="escena">
       <!--
         Volver y guardar, la misma fila y en los dos extremos: son las dos acciones de la pantalla
         y estaban a alturas distintas, una arriba del todo y la otra flotando junto al título.
@@ -395,18 +413,22 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
         ${botonFavorito(f)}
       </div>
       <!--
-        EL MANIQUÍ VA PRIMERO, antes que el título.
+        EL MANIQUÍ VA PRIMERO.
 
         Es a lo que se entra: quien abre un ejercicio viene a ver cómo se hace, no a leer cómo se
         llama. Con el encabezado delante, en un móvil había que bajar para encontrar el movimiento,
         y el nombre ya venía leído desde la tarjeta del catálogo.
       -->
       <div class="figura" ${proporcion ? `style="--proporcion-lienzo: ${proporcion}"` : ''}></div>
+      </div>
+      <div class="hoja">
+      <button type="button" class="asa" aria-expanded="false" aria-controls="hoja-cuerpo"><span class="oculto">${t('ficha.detalles')}</span></button>
       <header>
         <p class="grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
         <h1>${escapar(f.nombre)}</h1>
+        ${situacion(f, ruta)}
       </header>
-      <div class="cuerpo">
+      <div class="cuerpo" id="hoja-cuerpo">
       <p class="resumen">${escapar(f.resumen)}</p>
       <!--
         ORDEN DE LECTURA: qué necesitas, cómo se hace, qué no está cerrado, de dónde sale.
@@ -432,6 +454,7 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
       <section class="registro"></section>
       ${f.ejecucion?.length ? `<section><h2>${t('ficha.ejecucion')}</h2>
         <ol class="pasos">${f.ejecucion.map((p) => `<li>${escapar(p)}</li>`).join('')}</ol></section>` : ''}
+      <div class="musculos-ranura figura-aparte"></div>
       ${f.precauciones?.length ? `<section class="precauciones"><h2>${t('ficha.precauciones')}</h2>
         <ul>${f.precauciones.map((p) => `<li>${escapar(p)}</li>`).join('')}</ul></section>` : ''}
       ${f.matices ? `<section class="matices"><h2>${t('ficha.matices')}</h2><p>${escapar(f.matices)}</p></section>` : ''}
@@ -441,17 +464,17 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
         (s) => `<li>${s.url ? `<a href="${escapar(s.url)}" rel="noreferrer">${escapar(s.titulo)}</a>` : escapar(s.titulo)}${s.autor ? ` · ${escapar(s.autor)}` : ''}</li>`,
       ).join('')}</ul></section>` : ''}
       ${vecinos(f, ruta)}
+      ${aviso()}
       </div>
-    </article>
-    ${aviso()}`;
+      </div>
+    </div>
+    </article>`;
 
-  /*
-   * El acento del grupo entra como variable en la ficha, no como clase: los estilos del módulo del
-   * maniquí pintan los tres grados de esfuerzo mezclando `--acento` con el fondo, y así el mapa de
-   * cada grupo sale en su color sin que el módulo sepa cuántos grupos hay ni cómo se llaman.
-   */
-  const acento = grupo?.color_acento?.[temaActual()];
-  if (acento) sitio.querySelector<HTMLElement>('.ficha')!.style.setProperty('--acento', acento);
+  const asa = sitio.querySelector<HTMLButtonElement>('.asa')!;
+  asa.addEventListener('click', () => {
+    const abierta = sitio.querySelector('.ficha-fija')!.classList.toggle('abierta');
+    asa.setAttribute('aria-expanded', String(abierta));
+  });
 
   montarRegistro(sitio.querySelector<HTMLElement>('.registro')!, f);
 

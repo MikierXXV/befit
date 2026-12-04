@@ -133,7 +133,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
     <div class="hoy-cabeza">${cabeza()}</div>
     ${activo ? `
       <section class="activo" aria-labelledby="activo-titulo">
-        <h2 id="activo-titulo"><a href="${enlace({ vista: 'ficha', id: activo.id, filtros: {} })}">${escapar(activo.nombre)}</a></h2>
+        <h2 id="activo-titulo"><a href="${enlace({ vista: 'ficha', id: activo.id, de: 'hoy', filtros: {} })}">${escapar(activo.nombre)}</a></h2>
         ${objetivoDe(activo.id) ? `<p class="objetivo">${t('hoy.objetivo').replace('{objetivo}', textoObjetivo(objetivoDe(activo.id)!))}</p>` : ''}
         <!--
           El maniquí primero, como en la ficha: abrir un ejercicio es verlo. Pero COMPACTO y sin el

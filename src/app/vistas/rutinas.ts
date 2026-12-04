@@ -84,7 +84,7 @@ function dias(r: Rutina, conEmpezar: boolean): string {
       ${d.ejercicios.length ? `
         <ol class="objetivos">${d.ejercicios.map((o) => {
           const f = fichaPorId(o.ejercicio);
-          return `<li><a href="${enlace({ vista: 'ficha', id: o.ejercicio, filtros: {} })}">${escapar(f?.nombre ?? o.ejercicio)}</a>
+          return `<li><a href="${enlace({ vista: 'ficha', id: o.ejercicio, de: conEmpezar ? `${r.id}.${i}` : undefined, filtros: {} })}">${escapar(f?.nombre ?? o.ejercicio)}</a>
             <span class="objetivo">${textoObjetivo(o)}</span></li>`;
         }).join('')}
         </ol>` : `<p class="ayuda">${t('rutinas.dia_vacio')}</p>`}

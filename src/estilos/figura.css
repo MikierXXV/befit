@@ -35,7 +35,8 @@
   max-height: min(72svh, 720px);
   display: block;
   border-radius: var(--radio-grande);
-  background: var(--fondo-hundido);
+  /* El estudio: un degradado detrás del lienzo transparente, no geometría que dibujar. */
+  background: radial-gradient(ellipse 90% 75% at 50% 42%, var(--escena-fondo-centro), var(--escena-fondo-borde));
 }
 .figura .etapa {
   position: absolute;
@@ -173,6 +174,32 @@
 .figura.cartel .controles, .figura.cartel .etapa, .figura.cartel .musculos { display: none; }
 
 /*
+ * En la ficha fija la pieza ocupa el alto que le da la página: el lienzo se queda con lo que no
+ * usan la línea de tiempo ni los controles, en vez de calcularse por su proporción.
+ */
+.ficha-fija .figura:not(.cartel) { min-height: 0; margin: 0; }
+.ficha-fija .figura:not(.cartel) .caja,
+.ficha-fija .figura:not(.cartel) .escenario { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ficha-fija .figura:not(.cartel) .lienzo { flex: 1 1 0; min-height: 0; aspect-ratio: auto; max-height: none; }
+.ficha-fija .figura:not(.cartel) .lado-rotulo { top: 4rem; }
+.ficha-fija .figura:not(.cartel) .controles { margin-top: var(--e2); gap: var(--e2); }
+/* El interruptor del tinte va sobre la escena, bajo el favorito: en la fila de controles era una
+   tercera fila entera, quitada al maniquí. */
+.ficha-fija .figura:not(.cartel) .controles .tinte { position: absolute; top: 4rem; right: var(--e2); }
+.ficha-fija .figura:not(.cartel) .controles .tinte button { font-size: var(--t-pequeno); }
+.ficha-fija .figura:not(.cartel) .controles .tinte button[aria-pressed='true'] {
+  background: var(--fondo-elevado);
+  color: var(--texto);
+  border-color: var(--accion);
+}
+/* En estrecho, los rótulos de los grupos se van (el nombre sigue en su aria-label): cada fila de
+   controles es alto que se le quita al maniquí. Desplegada la hoja, quedan la línea de tiempo y él. */
+@container (max-width: 44.99rem) {
+  .ficha-fija .figura .controles .rotulo { display: none; }
+  .ficha-fija.abierta .figura .controles { display: none; }
+}
+
+/*
  * En modo cartel, el lienzo va SIN fondo. La imagen se guarda con transparencia y el fondo lo pone
  * la tarjeta del catálogo: con el fondo incrustado, los carteles hechos en tema claro salían como
  * nueve rectángulos blancos sobre el tema oscuro.
@@ -187,7 +214,7 @@
  * se centra, con lo que queda por debajo del alto del lienzo. Cuando hay dos columnas, el ancho lo
  * manda la rejilla y este tope no llega a aplicarse.
  */
-.figura .mapas {
+.musculos .mapas {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--e2);
@@ -197,7 +224,7 @@
 @container (min-width: 44rem) {
   .figura .mapas { max-width: none; margin-inline: 0; }
 }
-.figura .mapa { width: 100%; height: auto; }
+.musculos .mapa { width: 100%; height: auto; }
 
 /*
  * Los tres grados de esfuerzo. Son TRES y no una escala continua a propósito: pintar "70 % de
@@ -216,18 +243,18 @@
  * desaparecía: quedaban los músculos pintados flotando sin nadie debajo. Mismo número para los dos
  * temas, elegido mirando el que peor lo tenía.
  */
-.figura .zona { fill: color-mix(in oklab, var(--texto) 24%, var(--fondo)); stroke: var(--fondo); stroke-width: 0.15; }
-.figura .zona.principal { fill: var(--acento); }
-.figura .zona.sinergista { fill: color-mix(in oklab, var(--acento) 70%, var(--fondo)); }
-.figura .zona.estabilizador { fill: color-mix(in oklab, var(--acento) 45%, var(--fondo)); }
+.musculos .zona { fill: color-mix(in oklab, var(--texto) 24%, var(--fondo)); stroke: var(--fondo); stroke-width: 0.15; }
+.musculos .zona.principal { fill: var(--acento); }
+.musculos .zona.sinergista { fill: color-mix(in oklab, var(--acento) 70%, var(--fondo)); }
+.musculos .zona.estabilizador { fill: color-mix(in oklab, var(--acento) 45%, var(--fondo)); }
 
-.figura .leyenda { list-style: none; padding: 0; display: grid; gap: var(--e1); font-size: var(--t-pequeno); }
-.figura .muestra { display: inline-block; width: 12px; height: 12px; border-radius: var(--radio-pequeno); margin-right: var(--e2); vertical-align: -1px; }
-.figura .muestra.principal { background: var(--acento); }
-.figura .muestra.sinergista { background: color-mix(in oklab, var(--acento) 70%, var(--fondo)); }
-.figura .muestra.estabilizador { background: color-mix(in oklab, var(--acento) 45%, var(--fondo)); }
+.musculos .leyenda { list-style: none; padding: 0; display: grid; gap: var(--e1); font-size: var(--t-pequeno); }
+.musculos .muestra { display: inline-block; width: 12px; height: 12px; border-radius: var(--radio-pequeno); margin-right: var(--e2); vertical-align: -1px; }
+.musculos .muestra.principal { background: var(--acento); }
+.musculos .muestra.sinergista { background: color-mix(in oklab, var(--acento) 70%, var(--fondo)); }
+.musculos .muestra.estabilizador { background: color-mix(in oklab, var(--acento) 45%, var(--fondo)); }
 
-.figura .nota-roles { margin: var(--e3) 0 0; color: var(--texto-secundario); font-size: var(--t-micro); }
+.musculos .nota-roles { margin: var(--e3) 0 0; color: var(--texto-secundario); font-size: var(--t-micro); }
 
 @media (pointer: coarse) {
   /* Los segmentados se nombran aparte: su regla lleva una clase más y gana a la general por
