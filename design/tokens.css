@@ -100,7 +100,8 @@
   --poster-portada: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
   --panel-ancho: clamp(22.5rem, 30vw, 25rem);
   --panel-plegado: 8rem;
-  --panel-desplegado: 65%;
+  --panel-desplegado: 48%;
+  --panel-recogido: 3.5rem;
   --tinte-principal: 0.9;
   --tinte-sinergista: 0.45;
 

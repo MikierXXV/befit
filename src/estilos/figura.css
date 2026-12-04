@@ -192,11 +192,28 @@
   color: var(--texto);
   border-color: var(--accion);
 }
+.figura .controles .vista-lista { display: none; }
 /* En estrecho, los rótulos de los grupos se van (el nombre sigue en su aria-label): cada fila de
-   controles es alto que se le quita al maniquí. Desplegada la hoja, quedan la línea de tiempo y él. */
+   controles es alto que se le quita al maniquí. Desplegada la hoja, los controles caben en una fila:
+   la velocidad sin su pastilla y las vistas en una lista. */
 @container (max-width: 44.99rem) {
   .ficha-fija .figura .controles .rotulo { display: none; }
-  .ficha-fija.abierta .figura .controles { display: none; }
+  .ficha-fija.abierta .figura .controles .segmentado { flex-wrap: nowrap; padding: 0; }
+  .ficha-fija.abierta .figura .controles .vistas .segmentado { display: none; }
+  .ficha-fija.abierta .figura .controles .vista-lista {
+    display: block;
+    min-height: 44px;
+    padding: 0 var(--e3);
+    border: 1px solid var(--separador);
+    border-radius: var(--radio-pildora);
+    background: var(--fondo-elevado);
+    color: var(--texto);
+    font: inherit;
+    font-size: var(--t-pequeno);
+  }
+  /* El interruptor del tinte y el rótulo del lado suben: arriba ya no están volver ni favorito. */
+  .ficha-fija.abierta .figura:not(.cartel) .controles .tinte { top: var(--e2); }
+  .ficha-fija.abierta .figura:not(.cartel) .lado-rotulo { top: var(--e3); }
 }
 
 /*

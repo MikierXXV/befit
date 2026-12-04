@@ -41,6 +41,14 @@ export interface Movimiento {
  * Metal y acolchado, neutros. El maniquí, la escena y el material de entreno salen de los tokens
  * (`colorDelTema`): lo único vivo en la escena es el naranja de la marca.
  */
+/*
+ * El material de entreno pone buena parte de su color por sí mismo: solo con las luces, el naranja de
+ * la marca salía a la sombra y en tema claro se leía como óxido, otro color que el de los botones.
+ */
+const PROPIO = { difuso: 0.35, emisivo: 0.72 };
+/** Opacidad de la sombra: la de una barra con discos, entera, pesaba más que el maniquí. */
+const SOMBRA = 0.45;
+
 const COLOR = {
   metal: 0x3b3f45,
   banco: 0x4a4f57,
@@ -95,6 +103,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
   const sol = new THREE.DirectionalLight(0xffffff, 2.2);
   sol.position.set(-1.5, 4, 2.5);
   sol.castShadow = true;
+  sol.shadow.intensity = SOMBRA;
   // Mapa de sombra de 1024 y cámara de sombra ajustada al maniquí: la sombra solo tiene que decir
   // dónde está el suelo. Pendiente de medir en el móvil de gama baja si compensa o se quita.
   sol.shadow.mapSize.set(1024, 1024);
@@ -236,8 +245,10 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
   }
 
   /**
-   * Discos translúcidos cuando se interponen. De perfil, un disco de 45 cm tapa justo el tronco y
-   * las caderas: en la hoja lateral de la sentadilla no se veía nada del movimiento.
+   * Lo que se interpone se quita de en medio. De perfil, un disco de 45 cm tapa justo el tronco y las
+   * caderas: en la hoja lateral de la sentadilla no se veía nada del movimiento. El material de
+   * entreno no se deja a medias —translúcido, el disco naranja parecía un halo o un fallo—: no se
+   * pinta (sigue dando sombra) y queda el del otro lado. El resto, metal y acolchado, se vela.
    */
   const torax = esq.huesos.columna[2];
   function despejar() {
@@ -246,12 +257,16 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       if (!(o instanceof THREE.Mesh) || !o.userData.despejable) return;
       const delante = camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
       const m = o.material as THREE.MeshStandardMaterial;
+      if (m.userData.entreno) {
+        m.colorWrite = !delante;
+        m.depthWrite = !delante;
+        return;
+      }
       // Cambiar `transparent` cambia el programa de sombreado, y three.js no se entera solo: sin
-      // needsUpdate, la primera versión dejaba los discos opacos en todas las viñetas laterales.
+      // needsUpdate, la primera versión dejaba las piezas opacas en todas las viñetas laterales.
       if (m.transparent !== delante) m.needsUpdate = true;
       m.transparent = delante;
-      // El naranja translúcido teñía el cuerpo que hay detrás, como si trabajara: apenas un velo.
-      m.opacity = delante ? (m.color.equals(colorTinte.value) ? 0.07 : 0.22) : 1;
+      m.opacity = delante ? 0.22 : 1;
       m.depthWrite = !delante;
     });
   }
@@ -410,7 +425,15 @@ function tintePorVertice(malla: THREE.SkinnedMesh, musculos: Musculos, opacidad:
 function crearImplemento(def: { tipo: string; [k: string]: unknown }, entreno: THREE.Color): THREE.Object3D {
   const g = new THREE.Group();
   /* El material de entreno —lo que pesa o lo que se empuja— va en el naranja de la marca. */
-  const peso = () => new THREE.MeshStandardMaterial({ color: entreno, roughness: 0.55 });
+  const peso = () => {
+    const m = new THREE.MeshStandardMaterial({
+      color: entreno.clone().multiplyScalar(PROPIO.difuso),
+      emissive: entreno.clone().multiplyScalar(PROPIO.emisivo),
+      roughness: 0.55,
+    });
+    m.userData.entreno = true;
+    return m;
+  };
   const metal = material(COLOR.metal, 0.35, 0.8);
   if (def.tipo === 'barra') {
     // Barra olímpica: 2,2 m, 28 mm de grosor. Los discos, de 45 cm: más pequeños y la barra en el

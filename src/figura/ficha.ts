@@ -87,6 +87,7 @@ export async function montarFigura(
         <span class="grupo vistas" role="group" aria-label="${t('figura.vista')}">
           <span class="rotulo">${t('figura.vista')}</span>
           <span class="segmentado"></span>
+          <select class="vista-lista" aria-label="${t('figura.vista')}"></select>
         </span>
       </div>
     </div>
@@ -133,6 +134,12 @@ export async function montarFigura(
     b.setAttribute('aria-pressed', String(v === vista));
     return b;
   }));
+  // Las mismas vistas en lista, para cuando la hoja desplegada solo deja una fila de controles.
+  const listaVistas = grupoVistas.querySelector<HTMLSelectElement>('.vista-lista')!;
+  listaVistas.replaceChildren(...vistasDe(mov).map((v) => new Option(t(`figura.vistas.${v}`), v, false, v === vista)));
+  listaVistas.addEventListener('change', () => {
+    segmentoVistas.querySelector<HTMLButtonElement>(`[data-vista="${listaVistas.value}"]`)!.click();
+  });
 
   pintarMapa(contenedor.querySelector<HTMLElement>('.mapas')!, ficha.musculos ?? {});
   contenedor.querySelector('.leyenda')!.innerHTML = (['principal', 'sinergista', 'estabilizador'] as Rol[])
@@ -254,6 +261,7 @@ export async function montarFigura(
     }
     if (b.dataset.vista) {
       vista = b.dataset.vista as Vista;
+      listaVistas.value = vista;
       grupoVistas.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }
   });

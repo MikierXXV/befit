@@ -680,14 +680,20 @@ body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--
   background: var(--fondo-elevado);
   overflow: hidden;
 }
-.ficha-fija .asa { display: grid; place-items: center; flex: none; min-height: 44px; border: 0; background: none; cursor: pointer; }
+/* El asa es una flecha: arriba para desplegar, abajo para plegar. La hoja y su cabecera, además,
+   se deslizan con el dedo (`app/panel.ts`); `touch-action` evita que el gesto lo gaste el navegador. */
+.ficha-fija .asa { --lateral: 0; display: grid; place-items: center; flex: none; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: var(--texto-secundario); cursor: pointer; touch-action: none; }
 .ficha-fija .asa::before {
   content: '';
-  width: 3rem;
-  height: 4px;
-  border-radius: var(--radio-pildora);
-  background: var(--borde-interactivo);
+  width: 0.7rem;
+  height: 0.7rem;
+  border: solid currentColor;
+  border-width: 3px 0 0 3px;
+  rotate: 45deg;
+  translate: 0 0.15rem;
 }
+.ficha-fija.abierta .asa::before { rotate: 225deg; translate: 0 -0.15rem; }
+.ficha-fija header, .ficha-fija:not(.abierta) .hoja { touch-action: none; }
 .ficha-fija header { flex: none; padding-bottom: var(--e3); }
 .ficha-fija header h1 {
   max-width: none;
@@ -718,8 +724,17 @@ body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--
   .ficha-fija,
   .ficha-fija.abierta { grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--panel-ancho); gap: var(--e4); }
   .ficha-fija .hoja { margin: 0 0 var(--e2); border: 1px solid var(--separador); border-radius: var(--radio-grande); padding-top: var(--e4); }
-  .ficha-fija .asa { display: none; }
+  /* La flecha de la columna apunta hacia fuera para recogerla y hacia dentro para traerla. */
+  .ficha-fija .asa { --lateral: 1; align-self: flex-start; margin: calc(-1 * var(--e3)) 0 0 calc(-1 * var(--e3)); touch-action: auto; }
+  .ficha-fija .asa::before,
+  .ficha-fija.abierta .asa::before { rotate: 135deg; translate: -0.15rem 0; }
+  .ficha-fija header, .ficha-fija:not(.abierta) .hoja { touch-action: auto; }
   .ficha-fija:not(.abierta) .cuerpo { display: block; }
+  .ficha-fija.recogida { grid-template-columns: minmax(0, 1fr) var(--panel-recogido); }
+  .ficha-fija.recogida .hoja { align-items: center; padding-inline: 0; }
+  .ficha-fija.recogida .hoja :is(header, .cuerpo) { display: none; }
+  .ficha-fija.recogida .asa { align-self: center; margin: 0; }
+  .ficha-fija.recogida .asa::before { rotate: -45deg; translate: 0.15rem 0; }
   .ficha-fija .escena { padding-bottom: var(--e2); }
 }
 

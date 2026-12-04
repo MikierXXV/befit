@@ -22,6 +22,7 @@ import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
 import { ICONOS } from './app/iconos';
 import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
+import { montarPanel } from './app/panel';
 import { t } from './app/textos';
 import { montarCalendario } from './app/vistas/calendario';
 import { montarDatos } from './app/vistas/datos';
@@ -470,11 +471,7 @@ async function pintarFicha(ruta: Ruta): Promise<void> {
     </div>
     </article>`;
 
-  const asa = sitio.querySelector<HTMLButtonElement>('.asa')!;
-  asa.addEventListener('click', () => {
-    const abierta = sitio.querySelector('.ficha-fija')!.classList.toggle('abierta');
-    asa.setAttribute('aria-expanded', String(abierta));
-  });
+  montarPanel(sitio.querySelector<HTMLElement>('.ficha-fija')!);
 
   montarRegistro(sitio.querySelector<HTMLElement>('.registro')!, f);
 
