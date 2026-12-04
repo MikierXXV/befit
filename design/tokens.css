@@ -21,7 +21,8 @@
 @font-face {
   font-family: 'Inter';
   src: url('/fuentes/inter-latin.woff2') format('woff2-variations');
-  font-weight: 400 600;
+  /* Hasta 900: los titulares poster usan el extremo del eje de la misma variable. */
+  font-weight: 400 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2212;
 }
@@ -92,6 +93,17 @@
   --il-titulo: 1.2;
   --il-texto: 1.65;
 
+  /* Titulares poster y ficha fija. Ver design/tokens.json. */
+  --poster-peso: 900;
+  --poster-interlineado: 0.92;
+  --poster-ficha: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  --poster-portada: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  --panel-ancho: clamp(22.5rem, 30vw, 25rem);
+  --panel-plegado: 8rem;
+  --panel-desplegado: 65%;
+  --tinte-principal: 0.9;
+  --tinte-sinergista: 0.45;
+
   /* ---- espaciado (escala de 4px) ---- */
   --e1: 0.25rem;  --e2: 0.5rem;   --e3: 0.75rem;  --e4: 1rem;
   --e6: 1.5rem;   --e8: 2rem;     --e12: 3rem;    --e16: 4rem;
@@ -157,6 +169,11 @@
    * favoritos era una mancha con un número dentro que no se leía—.
    */
   --claro-sobre-accion: #FFFFFF;
+  --claro-maniqui-cuerpo: #C9BCAA;
+  --claro-maniqui-articulacion: #9C8E7D;
+  --claro-escena-fondo-centro: #F7F6F9;
+  --claro-escena-fondo-borde: #CFCDD6;
+  --claro-escena-suelo: #BFBCC6;
   --claro-sombra: 0 1px 2px rgba(20, 20, 24, 0.05), 0 8px 24px rgba(20, 20, 24, 0.06);
 
   --oscuro-fondo: #0B0B0F;
@@ -170,6 +187,11 @@
   --oscuro-enlace: #FF7A1A;
   --oscuro-accion: #FF7A1A;
   --oscuro-sobre-accion: #14110C;
+  --oscuro-maniqui-cuerpo: #D8CEBF;
+  --oscuro-maniqui-articulacion: #A99C8B;
+  --oscuro-escena-fondo-centro: #2A2A38;
+  --oscuro-escena-fondo-borde: #0B0B0F;
+  --oscuro-escena-suelo: #2C2C38;
   --oscuro-sombra: 0 1px 2px rgba(0, 0, 0, 0.6), 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
@@ -202,6 +224,12 @@
   --accion: var(--claro-accion);
   --sobre-accion: var(--claro-sobre-accion);
   --sombra: var(--claro-sombra);
+  --maniqui-cuerpo: var(--claro-maniqui-cuerpo);
+  --maniqui-articulacion: var(--claro-maniqui-articulacion);
+  --escena-fondo-centro: var(--claro-escena-fondo-centro);
+  --escena-fondo-borde: var(--claro-escena-fondo-borde);
+  --escena-suelo: var(--claro-escena-suelo);
+  --entreno-implemento: var(--accion);
 }
 
 :root[data-tema="oscuro"],
@@ -219,6 +247,12 @@
   --accion: var(--oscuro-accion);
   --sobre-accion: var(--oscuro-sobre-accion);
   --sombra: var(--oscuro-sombra);
+  --maniqui-cuerpo: var(--oscuro-maniqui-cuerpo);
+  --maniqui-articulacion: var(--oscuro-maniqui-articulacion);
+  --escena-fondo-centro: var(--oscuro-escena-fondo-centro);
+  --escena-fondo-borde: var(--oscuro-escena-fondo-borde);
+  --escena-suelo: var(--oscuro-escena-suelo);
+  --entreno-implemento: var(--accion);
 }
 
 /*
@@ -242,6 +276,12 @@
     --separador: var(--oscuro-separador);
     --borde-interactivo: var(--oscuro-borde-interactivo);
     --foco: var(--oscuro-foco);
+    --maniqui-cuerpo: var(--oscuro-maniqui-cuerpo);
+    --maniqui-articulacion: var(--oscuro-maniqui-articulacion);
+    --escena-fondo-centro: var(--oscuro-escena-fondo-centro);
+    --escena-fondo-borde: var(--oscuro-escena-fondo-borde);
+    --escena-suelo: var(--oscuro-escena-suelo);
+    --entreno-implemento: var(--accion);
   }
 }
 
