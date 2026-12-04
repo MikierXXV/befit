@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { musculoDe, tinteDe } from './regiones.js';
 import { aplicarPose, geometriaBanco, geometriaKettlebell, geometriaMaquina, geometriaParalelas, poseEn, prepararEsqueleto } from './cinematica.js';
 
 export type Vista = 'frontal' | 'lateral' | 'tres_cuartos' | 'detalle';
@@ -37,16 +38,15 @@ export interface Movimiento {
 }
 
 /*
- * Colores del maniquí. Van aquí y no en la escena de cada ejercicio: un cuerpo neutro, sin piel ni
- * ropa, para que lo único que destaque sea la postura. Pasarán a tokens en la plantilla.
+ * Metal y acolchado, neutros. El maniquí, la escena y el material de entreno salen de los tokens
+ * (`colorDelTema`): lo único vivo en la escena es el naranja de la marca.
  */
 const COLOR = {
-  cuerpo: 0xd9d4cc,
-  articulaciones: 0x8c8479,
   metal: 0x3b3f45,
-  disco: 0x22252a,
   banco: 0x4a4f57,
 };
+
+type Musculos = Partial<Record<'principal' | 'sinergista' | 'estabilizador', string[]>>;
 
 /**
  * El suelo se toma del tema, no de una constante.
@@ -60,7 +60,7 @@ function colorDelTema(token: string, respaldo: number): THREE.Color {
   return valor ? new THREE.Color(valor) : new THREE.Color(respaldo);
 }
 
-export async function crearVisor(lienzo: HTMLCanvasElement) {
+export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos = {}) {
   const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'low-power', alpha: true });
   /*
    * SE DIBUJA A MÁS RESOLUCIÓN DE LA QUE TIENE LA PANTALLA, y luego el navegador lo reduce.
@@ -81,7 +81,17 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
   const escena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(35, 1, 0.05, 30);
 
-  escena.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a8, 1.6));
+  /*
+   * Estudio: un relleno suave, la clave de siempre (la única que hace sombra), un contraluz que
+   * recorta la silueta contra el fondo y una rasante que da el brillo del suelo. Luces y no un
+   * reflejo de verdad: un `Reflector` pintaría la escena dos veces por fotograma.
+   */
+  escena.add(new THREE.HemisphereLight(0xffffff, 0x8f887e, 1.2));
+  const contraluz = new THREE.DirectionalLight(0xffffff, 1.6);
+  contraluz.position.set(2, 2.5, -2.5);
+  const rasante = new THREE.DirectionalLight(0xffffff, 0.7);
+  rasante.position.set(0.5, 0.35, -3);
+  escena.add(contraluz, rasante);
   const sol = new THREE.DirectionalLight(0xffffff, 2.2);
   sol.position.set(-1.5, 4, 2.5);
   sol.castShadow = true;
@@ -100,7 +110,14 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
   if (!paraCartel) {
     const suelo = new THREE.Mesh(
       new THREE.CircleGeometry(1.8, 48).rotateX(-Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: colorDelTema('--fondo-hundido', 0xe9e6e1), roughness: 1 }),
+      new THREE.MeshStandardMaterial({
+        color: colorDelTema('--escena-suelo', 0x2c2c38),
+        roughness: 0.35,
+        // El borde se desvanece en el fondo en degradado, que lo pone el CSS detrás del lienzo.
+        alphaMap: desvanecido(),
+        transparent: true,
+        depthWrite: false,
+      }),
     );
     suelo.receiveShadow = true;
     escena.add(suelo);
@@ -111,13 +128,38 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
   loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}modelos/maniqui.glb`);
   const modelo = gltf.scene;
+  /*
+   * Los músculos que trabajan, teñidos sobre la propia piel: un atributo por vértice y dos líneas en
+   * el sombreado del material de siempre. Ni textura, ni segunda pasada, ni geometría nueva. El
+   * cartel va sin teñir: es la imagen del catálogo, no la ficha.
+   */
+  const estilos = getComputedStyle(document.documentElement);
+  const numero = (token: string, respaldo: number) => Number(estilos.getPropertyValue(token)) || respaldo;
+  const opacidad = { principal: numero('--tinte-principal', 0.9), sinergista: numero('--tinte-sinergista', 0.45) };
+  const tinte = { value: paraCartel ? 0 : 1 };
+  const colorTinte = { value: colorDelTema('--entreno-implemento', 0xff7a1a) };
+  let hayTinte = false;
+  const yeso = colorDelTema('--maniqui-cuerpo', 0xd8cebf);
+  const junta = colorDelTema('--maniqui-articulacion', 0xa99c8b);
+
+  modelo.updateMatrixWorld(true);
   modelo.traverse((o) => {
     if (!(o instanceof THREE.SkinnedMesh)) return;
     const articulacion = (o.material as THREE.Material).name === 'M_Joints';
-    o.material = new THREE.MeshStandardMaterial({
-      color: articulacion ? COLOR.articulaciones : COLOR.cuerpo,
-      roughness: 0.75,
-    });
+    // Un material por pieza: `despejar` y la caché de three.js cuentan con ello.
+    const mat = new THREE.MeshStandardMaterial({ color: articulacion ? junta : yeso, roughness: 0.55 });
+    mat.onBeforeCompile = (sombra) => {
+      sombra.uniforms.uTinte = tinte;
+      sombra.uniforms.uColorTinte = colorTinte;
+      sombra.vertexShader = `attribute float trabajo;\nvarying float vTrabajo;\n${sombra.vertexShader
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTrabajo = trabajo;')}`;
+      sombra.fragmentShader = `uniform float uTinte;\nuniform vec3 uColorTinte;\nvarying float vTrabajo;\n${sombra.fragmentShader
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uColorTinte, vTrabajo * uTinte);')}`;
+    };
+    o.material = mat;
+    const trabajo = tintePorVertice(o, musculos, opacidad);
+    hayTinte ||= trabajo.some((v) => v > 0);
+    o.geometry.setAttribute('trabajo', new THREE.BufferAttribute(trabajo, 1));
     o.castShadow = true;
     // La caja de recorte de una malla con piel se calcula en reposo (en T). Al agacharse, el cuerpo
     // sale de ella, y three.js descarta lo que cree fuera de cámara: sin esto, riesgo de maniquí a trozos.
@@ -137,7 +179,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
     implementos = new THREE.Group();
     mallas = {};
     for (const [nombre, def] of Object.entries(mov.implementos ?? {})) {
-      const malla = crearImplemento(def);
+      const malla = crearImplemento(def, colorTinte.value);
       mallas[nombre] = malla;
       implementos.add(malla);
     }
@@ -208,7 +250,8 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
       // needsUpdate, la primera versión dejaba los discos opacos en todas las viñetas laterales.
       if (m.transparent !== delante) m.needsUpdate = true;
       m.transparent = delante;
-      m.opacity = delante ? 0.22 : 1;
+      // El naranja translúcido teñía el cuerpo que hay detrás, como si trabajara: apenas un velo.
+      m.opacity = delante ? (m.color.equals(colorTinte.value) ? 0.07 : 0.22) : 1;
       m.depthWrite = !delante;
     });
   }
@@ -287,6 +330,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement) {
 
   return {
     render,
+    /** Si el ejercicio tiene algún músculo que se pueda señalar en el maniquí. */
+    hayTinte: hayTinte && !paraCartel,
+    tintar(si: boolean) { tinte.value = si ? 1 : 0; },
     cargar(mov: Movimiento) {
       movimiento = mov;
       montarImplementos(mov);
@@ -328,8 +374,43 @@ function cilindroX(radio: number, largo: number, mat: THREE.Material, x = 0, des
   return m;
 }
 
-function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Object3D {
+/** Degradado radial para que el suelo no acabe en un canto: blanco en el centro, nada en el borde. */
+function desvanecido(): THREE.Texture {
+  const lienzo = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
+  const g = lienzo.getContext('2d')!;
+  const degradado = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  degradado.addColorStop(0, '#fff');
+  degradado.addColorStop(0.55, '#ddd');
+  degradado.addColorStop(1, '#000');
+  g.fillStyle = degradado;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(lienzo);
+}
+
+/** Cuánto se tiñe cada vértice: el músculo de su hueso dominante y de hacia dónde mira en reposo. */
+function tintePorVertice(malla: THREE.SkinnedMesh, musculos: Musculos, opacidad: { principal: number; sinergista: number }) {
+  const huesos = malla.geometry.getAttribute('skinIndex');
+  const pesos = malla.geometry.getAttribute('skinWeight');
+  const normales = malla.geometry.getAttribute('normal');
+  const salida = new Float32Array(huesos.count);
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  for (let v = 0; v < huesos.count; v++) {
+    let mayor = 0;
+    for (let k = 1; k < 4; k++) if (pesos.getComponent(v, k) > pesos.getComponent(v, mayor)) mayor = k;
+    const hueso = malla.skeleton.bones[huesos.getComponent(v, mayor)]!.name;
+    // En metros y en reposo: la posición cruda del atributo viene cuantizada.
+    malla.getVertexPosition(v, p).applyMatrix4(malla.matrixWorld);
+    n.fromBufferAttribute(normales, v).normalize();
+    salida[v] = tinteDe(musculoDe(hueso, p.toArray(), n.toArray()), musculos, opacidad);
+  }
+  return salida;
+}
+
+function crearImplemento(def: { tipo: string; [k: string]: unknown }, entreno: THREE.Color): THREE.Object3D {
   const g = new THREE.Group();
+  /* El material de entreno —lo que pesa o lo que se empuja— va en el naranja de la marca. */
+  const peso = () => new THREE.MeshStandardMaterial({ color: entreno, roughness: 0.55 });
   const metal = material(COLOR.metal, 0.35, 0.8);
   if (def.tipo === 'barra') {
     // Barra olímpica: 2,2 m, 28 mm de grosor. Los discos, de 45 cm: más pequeños y la barra en el
@@ -337,8 +418,8 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Obj
     g.add(cilindroX(0.014, 2.2, metal));
     for (const s of [-1, 1]) {
       g.add(cilindroX(0.025, 0.42, metal, s * 0.88));
-      g.add(cilindroX(0.225, 0.045, material(COLOR.disco, 0.8, 0), s * 0.72, true));
-      g.add(cilindroX(0.19, 0.035, material(COLOR.disco, 0.8, 0), s * 0.765, true));
+      g.add(cilindroX(0.225, 0.045, peso(), s * 0.72, true));
+      g.add(cilindroX(0.19, 0.035, peso(), s * 0.765, true));
     }
   } else if (def.tipo === 'barra_fija') {
     /*
@@ -384,7 +465,7 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Obj
     g.add(cable);
   } else if (def.tipo === 'mancuerna') {
     g.add(cilindroX(0.016, 0.14, metal));
-    for (const s of [-1, 1]) g.add(cilindroX(0.06, 0.08, material(COLOR.disco, 0.8, 0), s * 0.11));
+    for (const s of [-1, 1]) g.add(cilindroX(0.06, 0.08, peso(), s * 0.11));
   } else if (def.tipo === 'banco') {
     // La forma sale de `geometriaBanco`, la misma que usa el validador: ver allí qué es cada medida.
     const { ancho, alto, asiento, respaldo } = geometriaBanco(def);
@@ -449,7 +530,7 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Obj
      * origen está en el asa y no en el suelo.
      */
     const { radio, bola, base, asa } = geometriaKettlebell(def);
-    const hierro = material(COLOR.disco, 0.8, 0);
+    const hierro = peso();
     // La esfera, abierta por abajo donde la corta la base (el ángulo se cuenta desde el polo de arriba).
     const corte = Math.acos((base - bola.y) / bola.radio);
     const cuerpo = new THREE.Mesh(new THREE.SphereGeometry(bola.radio, 32, 20, 0, Math.PI * 2, 0, corte), hierro);
@@ -480,7 +561,8 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }): THREE.Obj
         ? new THREE.BoxGeometry(p.medio!.x * 2, p.medio!.y * 2, p.medio!.z * 2)
         : new THREE.CylinderGeometry(p.radio!, p.radio!, p.medio_largo! * 2, 24).rotateZ(Math.PI / 2);
       // Un material por pieza: `despejar` cambia la opacidad de cada una por separado.
-      const m = new THREE.Mesh(geo, p.material === 'acolchado' ? cojin.clone() : metal.clone());
+      const rodillo = p.movil && p.material === 'acolchado' && p.forma === 'cilindro';
+      const m = new THREE.Mesh(geo, rodillo ? peso() : p.material === 'acolchado' ? cojin.clone() : metal.clone());
       m.name = p.nombre;
       m.position.copy(p.centro);
       m.quaternion.copy(p.q);
@@ -540,7 +622,10 @@ function liberar(raiz: THREE.Object3D) {
   raiz.traverse((o) => {
     if (o instanceof THREE.Mesh) {
       o.geometry.dispose();
-      (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose());
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+        (m as THREE.MeshStandardMaterial).alphaMap?.dispose();
+        m.dispose();
+      });
     }
   });
 }
