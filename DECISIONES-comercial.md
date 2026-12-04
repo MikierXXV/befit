@@ -145,7 +145,15 @@ y abrir `http://localhost:4173/#/f/sentadilla-barra` (base `/` en local). En el 
 - [ ] Lector de pantalla: canvas con `aria-label`, mapa con nombres en el idioma, pasos de `ejecucion` suficientes solos.
 - [ ] Capturas antes/después adjuntas para Migue.
 
-## 5. Fases 2 y 3 (esbozo; se detallan tras aprobar la demo)
+## 3b. Demo aprobada (04-12, Migue: «perfecto, procede») · ajustes decididos
+
+- **Web: el panel lateral arranca RECOGIDO** y aparece con la flecha o al hacer scroll hacia abajo
+  sobre la ficha. Recogido deja ver el maniquí a todo el ancho.
+- **El disco cercano se queda como está, sin aro.**
+- **Móvil: con la hoja desplegada, la cámara se acerca un poco** para que el maniquí se vea mayor
+  en el hueco que queda (solo distancia de cámara; el encuadre del ciclo no cambia).
+
+## 5. Fases 2 y 3 (esbozo original; el detalle que manda está en §8)
 
 **Fase 2 · Aspecto comercial en todo el sitio + modo entreno (t-5a535e)**
 1. Catálogo: tarjetas con cartel grande, título póster, punto de grupo; filtros como chips.
@@ -214,3 +222,190 @@ cada ajuste de la demo se escribe en dos sitios).
 - Skills: se copian en F2, no antes.
 - Sin riesgos nuevos para las 124 fichas, la PWA ni los movimientos: ninguna ficha toca
   `content/movimientos/`, `cinematica.js`, la malla ni `sw.js`. `main` y `plantilla-sitio` no se tocan.
+
+## 8. Fase 2 · fichas de ejecución (t-4e5fd7, 2026-12-04)
+
+Reglas para todas: rama `comercial`, un commit por ficha, sin push. Texto nuevo a `ui.json` es+en con
+`t()`; valores nuevos a `design/tokens.json`/`tokens.css`. **Presupuesto:** JS crítico en 197,5/200 kB:
+nada nuevo entra en el JS crítico; va en trozos perezosos con `import.meta.glob` (el patrón que ya
+usan `main.ts:35` para `figura/ficha.ts` y `vistas/progreso.ts:27` para `musculos.ts`). Cada ficha
+anota en su commit el JS crítico de `auditar` antes y después; si sube, se para y se avisa al jefe.
+Comprobación mínima de cada ficha de código: `npm run validar` y `npm run build`; las visuales,
+además, `npx vite preview --port 4173` (un solo preview) y lo que diga la ficha.
+
+**E0 · Hacer sitio en el JS crítico.** Hoy `main.ts` importa en estático todas las vistas
+(`calendario`, `datos`, `hoy`, `progreso`, `rutinas`, `registro`: ~85 kB de fuente). Pasar a
+`import.meta.glob` perezoso las que no pinta la primera pantalla: `calendario`, `datos`, `progreso`,
+y `montarEditor`/`montarCompartida` de `rutinas` (sacarlas a `vistas/rutinas-editor.ts`). `hoy` y
+`registro` se quedan si están en la primera pantalla; medirlo, no suponerlo. `pintarVista` pasa a
+`async` con el mismo «último gana» que ya usa `pintarFicha` (si la ruta cambió mientras cargaba, no
+pinta). *Ficheros:* `src/main.ts`, `src/app/vistas/rutinas.ts` (+ `rutinas-editor.ts`). *No tocar:*
+la lógica de las vistas, `sw.js` (los trozos nuevos ya los precachea por el manifiesto del build;
+comprobar que sí, y si no, subir `VERSION`). *Acepta si:* JS crítico ≤ 190 kB; `capturar` 0 errores
+mudos; `simular` pasa; la app abre sin conexión en cada vista (preview + DevTools offline). **Va
+primera y sola**: todas las demás tocan `main.ts` o necesitan el margen.
+
+**E1 · Ficha: ajustes de la demo.** (a) Web: panel lateral recogido al entrar, se abre con la flecha
+o con scroll hacia abajo sobre la ficha (un `wheel`/`scroll` con umbral, sin secuestrar el scroll de
+la página cuando ya está abierto) y se recoge con la flecha; estado en `sessionStorage` con
+try/catch, no en los datos del visitante. (b) Móvil: con la hoja desplegada se ocultan «Volver» y la
+estrella (siguen en el DOM, `hidden`/`inert`, y vuelven al plegar), y la cámara se acerca: el visor
+expone `acercar(factor)` (distancia de cámara × factor, 1 = la de hoy; ~0,85 desplegada) que la
+ficha llama al cambiar de altura; animado con la duración de movimiento de los tokens y sin animar
+con `prefers-reduced-motion`. (c) En pausa el botón de reproducir deja de ser naranja (neutro del
+tema); el naranja solo mientras reproduce. *Ficheros:* `src/estilos/figura.css`, `src/app/panel.ts`,
+`src/figura/ficha.ts`, `src/figura/visor.ts` (solo `acercar`), `pintarFicha` en `src/main.ts`,
+`ui.json`. *No tocar:* encuadre del ciclo, `cinematica.js`, disco cercano (se queda sin aro).
+*Acepta si:* `alineacion`, `simular`, `etapas` pasan; capturas 390×844 plegada/desplegada y
+1440×900 recogido/abierto, en los dos temas, a una hoja de contacto revisada por un subagente;
+`auditar`: 1 contexto vivo, 0 al volver.
+
+**E2 · Minimapa muscular delante/detrás.** En la hoja plegada (móvil) y en la cabecera del panel
+(web), dos siluetas pequeñas (frente y espalda, ~56 px de alto) con solo los `principal` en el
+naranja; tocarlas despliega la hoja hasta el mapa completo. Reutiliza `dibujar` de
+`src/figura/musculos.ts` con una opción `compacto` (sin alternativa textual duplicada: el
+`aria-label` dice «Trabaja: …» con los nombres del idioma; el mapa grande sigue siendo el completo).
+Vive en el trozo de la ficha, que ya es perezoso. *Ficheros:* `musculos.ts`, `ficha.ts`/`panel.ts`,
+`figura.css`, `ui.json`. *No tocar:* `ZONAS` ni el vocabulario de músculos. *Acepta si:* coincide
+con el mapa grande y con el tinte en 5 fichas de familias distintas; táctil ≥ 44 px; `alineacion`.
+
+**E3 · Estilo en catálogo (índice) y portada.** Tarjetas con cartel grande, nombre en `tipo.poster`,
+punto de grupo (el acento de grupo solo ahí), filtros como chips desplazables en una fila; cabecera
+póster en la portada. Retirar Newsreader si ya no queda ningún titular que la use (quitar la fuente
+de `index.html`/CSS y del precache, `npm run metricas`). *Ficheros:* `pintarCatalogo` en `main.ts`,
+`src/estilos/app.css`, `sitio.css`, `design/tokens.*`, `ui.json`. *No tocar:* `rutas.ts` (búsqueda y
+filtros siguen en el fragmento), carteles (se regeneran en E8). *Acepta si:* `capturar` en 2 temas ×
+2 anchos sin desbordes ni rótulos recortados; LCP ≤ 2,5 s y CLS ≤ 0,1 en `auditar` (el cartel
+grande es el candidato a LCP: `width`/`height` puestos y `loading="lazy"` salvo la primera fila).
+
+**E4 · Rutinas: portada «N min • N ejercicios • material» y estilo de rutinas, Hoy, Progreso y Tus
+datos.** Función pura `resumenDia(dia, fichaPorId)` en `src/app/rutinas.js` → `{minutos, ejercicios,
+material}` con test en `tests/rutinas.test.mjs`. Minutos: por ejercicio, `series ×` trabajo (medida
+`tiempo`: `max` s; `reps`: `max × 3 s`) `+ (series − 1) ×` `descansoDe` de la ficha `+ 30 s` de
+cambio; redondeado al minuto. Material: unión de `material` de las fichas sin `ninguno`, en el orden
+del día, con su nombre de `ui.json` (si `material` no tiene nombres traducidos ahí, se añaden). Se
+pinta en la cabecera de `montarRutina`, en las tarjetas de `montarListaRutinas` y en la tarjeta de
+«Hoy». El resto de vistas, mismos tokens, título póster y tarjetas que E3. *Ficheros:*
+`src/app/rutinas.js`, `tests/rutinas.test.mjs`, `src/app/vistas/{rutinas,hoy,progreso,datos}.ts`,
+`app.css`, `ui.json`. *No tocar:* contenido de rutinas, `datos.js`, la clave de `localStorage`.
+*Acepta si:* test pasa con un día de reps y uno de tiempo; `capturar` sin errores; los minutos de
+las 6 rutinas anotados en el commit para que Migue los vea razonables.
+
+**E5 · Móvil: barra inferior y botones para el pulgar.** Bajo 720 px, la navegación (hoy en
+`.barra` arriba, `app.css:51`) pasa a una barra inferior fija con 4-5 destinos e iconos de
+`iconos.ts`, con `env(safe-area-inset-bottom)`; arriba queda solo el título y el menú. Las acciones
+principales de cada vista (anotar serie, empezar rutina, siguiente) en el tercio inferior, ≥ 48 px.
+Convivencia: en la ficha fija la barra inferior **se oculta** (manda la hoja); la barra de descanso
+de `descanso.ts` se apila encima de la hoja o de la barra inferior, nunca debajo; `scroll-padding`
+y el hueco inferior de `#app` igual al alto de la barra (token). *Ficheros:* `app.css`, `figura.css`,
+`src/main.ts` (marcado de la barra), `iconos.ts` si falta un icono, `tokens.*`. *No tocar:*
+`descanso.ts` salvo su posición en CSS. *Acepta si:* `alineacion` (nada tapado por la barra),
+`simular`, `capturar` móvil sin táctiles < 44 px; en web nada cambia.
+
+**E6 · Modo entreno.** Se entra desde «Hoy» o desde un día de rutina con «Empezar» y es la ficha
+fija con el `de=` que ya existe (`posicion.js`), más `modo=entreno` en la ruta (`rutas.ts`). Se parte
+en tres, en orden:
+- **E6a · Recorrido.** Lógica pura nueva `src/app/entreno.js` (con `tests/entreno.test.mjs`):
+  dado el día y las series anotadas hoy, qué ejercicio y qué serie tocan, anterior/siguiente, y si
+  está terminado. En la hoja plegada: «3 de 5», barra de progreso por ejercicios (segmentada) y
+  botones anterior/siguiente grandes; `mantenerEncendida('entreno', true)` mientras dure y `false`
+  al salir. Todo en un trozo perezoso `src/app/entreno/` que solo carga con `modo=entreno`.
+- **E6b · Temporizadores.** Al anotar una serie arranca el descanso (`iniciarDescanso` de
+  `descanso.ts`, con `descansoPara`). En fichas de `medida: tiempo`, temporizador de la serie
+  (cuenta atrás de `max` s, cuenta con la hora de fin como `descanso.ts`, aviso con `avisos.ts`) que
+  al acabar propone anotarla; en reps, contador de serie «Serie 2 de 3». Sin texto en el código.
+- **E6c · Pantalla final.** Al acabar el último ejercicio, `#/fin?de=…`: series hechas, tiempo
+  total, mejor serie del día (de `calculos.js`, sin lógica nueva salvo lo que falte, pura y con
+  test) y «Volver a Hoy». Sin confeti ni animación que no se pueda quitar.
+*Ficheros:* `src/app/entreno.js`, `src/app/entreno/*`, `rutas.ts`, `pintarFicha` en `main.ts`,
+`figura.css`, `app.css`, `ui.json`, tests. *No tocar:* `datos.js` (las series se guardan como hoy),
+`sw.js` salvo que haya ruta nueva que precachear. *Acepta si:* tests; `simular` ampliado con un
+recorrido de entreno completo (3 ejercicios, una serie cada uno, hasta la pantalla final) y sigue
+bloqueando; `auditar` con la ficha en modo entreno: 1 contexto vivo al encadenar ejercicios (el
+anterior se destruye) y 0 al salir.
+
+**E7 · Revisión a ojo de las 124 y el etapas intermitente.** (a) Hoja de contacto por familia (16)
+con un fotograma por ficha en la ficha real: disco, mancuernas, kettlebell, máquinas en naranja,
+sombra y tinte muscular coherentes; la mira un subagente y devuelve la lista de fallos. Arreglos solo
+en `visor.ts`/tokens; si un fallo es de movimiento, se anota para un `animador-de-movimiento`, no se
+toca aquí. (b) `npm run etapas` falla a veces en `plancha-toque-hombro`: correrlo 10 veces sobre esa
+ficha, ver si es el rótulo o la espera (fuentes o maqueta sin asentar); el arreglo va en
+`scripts/check-etapas.mjs` (esperar `document.fonts.ready` y dos `requestAnimationFrame`) o en la
+ficha de rótulos si es real, **nunca** subiendo la tolerancia. *Acepta si:* 10 de 10 seguidas.
+
+**E8 · Carteles.** Después de E1-E7 (último cambio de `visor.ts`): `npm run carteles`, **recompilar**,
+`capturar`. Los 124 (y los de F3 que ya estén) con el naranja nuevo. *Acepta si:* el generador no da
+ninguno por vacío y la hoja de contacto del catálogo se ve uniforme.
+
+**E9 · Skills de proyecto.** Copiar `sistema-visual`, `escenografia`, `figura-animada` y
+`auditar-sitio` de las globales a `befit/.claude/skills/<nombre>/` y editar solo la copia con lo de
+§6, más lo aprendido en E1-E6 (hoja/panel, `acercar`, modo entreno, barra inferior). *No tocar:*
+las globales ni `plantilla-sitio`. *Acepta si:* cada copia nombra ficheros que existen (Grep) y no
+contradice este documento.
+
+**E10 · CLAUDE.md y QA final.** Actualizar `CLAUDE.md` (mapa: `entreno.js`, `entreno/`,
+`rutinas-editor.ts`; el acento de grupo ya no es el color del mapa) y pasar la lista de §4 entera.
+
+### Orden y paralelo
+
+1. **E0** sola.
+2. En paralelo: **E1** (ficha) ∥ **E4** (rutinas.js y vistas sin `main.ts`) ∥ **E7b** (script).
+3. Tras E1: **E2** (panel) ∥ **E3** (`pintarCatalogo` y `app.css`). E2 y E3 no comparten fichero
+   salvo `ui.json`: reclamarlo solo al escribir.
+4. Tras E3: **E5** (`app.css`, barra).
+5. Tras E1 y E5: **E6a → E6b → E6c** (en serie: comparten la hoja y `entreno.js`).
+6. **E7a** en cualquier momento tras E1 (solo mira; sus arreglos a `visor.ts` antes de E8).
+7. **E8** cuando no quede cambio de `visor.ts` pendiente; **E9** tras E6; **E10** al final.
+
+## 9. Fase 3 · lista definitiva (comprobada contra `content/es/fichas`, 2026-12-04)
+
+Criterio: entra si no hay ficha con ese gesto. Descartadas por variante de una existente:
+pectoral en marco de puerta (= `estiramiento-pectoral-esquina`), sóleo con rodilla flexionada
+(= `rodilla-a-la-pared-tobillo`), cuello en flexión/rotación (= `estiramiento-elevador-escapula`),
+hollow rock (= `hollow-hold` balanceándose), pallof con giro y arrodillado (= `press-pallof`),
+plancha lateral con elevación de pierna (= `plancha-lateral`), isquios de pie (=
+`estiramiento-isquios-tumbado`), antebrazo de pie (= `estiramiento-muneca-cuadrupedia`).
+**Rueda abdominal: fuera de la fase 3** porque necesita un implemento nuevo (rueda que rueda por el
+suelo: `cinematica.js`, visor y validador); si Migue la quiere, es un encargo aparte (jefe, con
+`necesita_humano`). Rotadores con toalla, igual (no hay implemento toalla).
+
+**Estiramientos (grupo `movilidad`), 5:**
+| id | Gesto | Implemento |
+|---|---|---|
+| `estiramiento-triceps-cabeza` | Codo arriba, mano a la espalda, la otra empuja el codo | ninguno (vigilar mano en cabeza: autocolisión) |
+| `estiramiento-dorsal-colgado` | Colgado pasivo de la barra, hombros relajados | `barra` alta, como `dominadas` (`agarre <id>`) |
+| `estiramiento-biceps-pared` | Brazo extendido atrás, palma en la pared, giro del tronco | `pared` |
+| `estiramiento-lateral-tronco` | De pie, brazos arriba, inclinación lateral | ninguno |
+| `estiramiento-cobra` | Boca abajo, se empuja con las manos y se extiende la columna, pelvis en el suelo | ninguno |
+
+**Core (grupo `core`), 5:**
+| id | Gesto | Implemento |
+|---|---|---|
+| `plancha-oso` | Cuadrupedia con rodillas a 3 cm del suelo, isométrica | ninguno |
+| `mountain-climber-lento` | Plancha alta llevando rodilla al pecho, alterno y controlado | ninguno |
+| `plancha-inversa` | Boca arriba sobre manos y talones, cadera alineada | ninguno |
+| `plancha-copenhagen` | Plancha lateral con la pierna de arriba en el banco | `banco` (apoyo `"con": "pies"`) |
+| `lenador-polea` | Rotación diagonal de alta a baja con la polea | polea (como `face-pull`/`curl-polea`) |
+
+**Ficha piloto: `plancha-oso`.** Estática, sin implemento, parte de una pose de cuadrupedia que ya
+existe (`perro-pajaro`, `rotacion-toracica-cuadrupedia`) y entra en «core exprés»: prueba el flujo
+entero (fichas es+en → movimiento en worktree → validar → hoja mirada → cartel → `orden` →
+`etapas` → `revisor-de-contenido`) con el menor riesgo. Tras ella, las otras 9 con un
+`animador-de-movimiento` cada una, en tandas de 3 (la RAM va justa: un preview por agente).
+
+**3 rutinas de 15 min** (gemelas es/en, con fuentes y `matices`; minutos con `resumenDia` de E4,
+entre 13 y 17). Ids y esqueleto; el contenido final lo cierra el `investigador-de-tema`:
+- `movilidad-diaria`: `gato-camello`, `rotacion-toracica-cuadrupedia`, `noventa-noventa-cadera`,
+  `estiramiento-flexor-cadera`, `rodilla-a-la-pared-tobillo`, `deslizamientos-pared`,
+  `estiramiento-lateral-tronco`.
+- `core-expres`: `plancha-oso`, `bicho-muerto`, `plancha-lateral`, `mountain-climber-lento`,
+  `hollow-hold`, `press-pallof`.
+- `estiramiento-post-entreno`: `estiramiento-cuadriceps-de-pie`, `estiramiento-isquios-tumbado`,
+  `estiramiento-piriforme-figura-4`, `estiramiento-pectoral-esquina`, `estiramiento-dorsal-nino`,
+  `estiramiento-triceps-cabeza`, `estiramiento-cobra`.
+Una rutina no puede referenciar fichas que aún no existen: cada una se escribe cuando sus fichas
+nuevas estén juntadas en `comercial` (la de movilidad y la de post-entreno pueden salir antes
+con existentes en el hueco y cambiarse después, pero mejor una sola vez).
+
+**Orden F3 respecto a F2:** el piloto puede empezar ya (no toca `src/`); los carteles de F3 se
+generan en E8 o después; las rutinas, tras E4 (para medir los minutos) y tras sus fichas.
