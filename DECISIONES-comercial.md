@@ -1,0 +1,216 @@
+# Decisiones · befit comercial (encargo e-62a9dd)
+
+Rama `comercial`, nunca `main`, sin push. Referencias de Migue: The Clay Gym y 3DFitOver50.
+Este documento es la fuente de verdad del encargo: lo que está aquí no se vuelve a discutir; lo que
+falte se añade aquí antes de implementarlo.
+
+**Intocable:** nombre «befit», logo y colores de marca (naranja de `design/tokens.json`, fondo
+`#0B0B0F`); las 124 fichas, las 6 rutinas, los movimientos de `content/movimientos/`, la PWA sin
+conexión (`public/sw.js`: si se toca, se sube `VERSION`) y las seis reglas de `CLAUDE.md`.
+`C:/Users/migue/plantilla-sitio` no se toca.
+
+**Rama de salida: `comercial` sale de `muestra-movilidad` (5680ee6), no de `main`.** Decidido en la
+revisión t-58889c (2026-12-04), mirado con `git log` de solo lectura:
+- `main` (d324db4 = `origin/main`, lo publicado) tiene **104 fichas**; las **124** que este documento
+  declara intocables solo existen en `muestra-movilidad`: 127 commits por delante, con las 20 de
+  movilidad (fichas es/en, movimientos, carteles), arreglos en `validar-movimiento.mjs`, `cinematica.js`,
+  `visor.ts`, `ficha.ts`, vistas y tests. `main` no tiene nada que no esté en ella (avance rápido).
+- No está publicada ni subida (no hay `origin/muestra-movilidad`), pero sí revisada: `docs/qa-lote-movilidad.md`
+  y `docs/qa-naturalidad-movilidad.md` dicen «se puede fusionar», y los últimos commits son correcciones
+  que pidió Migue a ojo. Salir de `main` perdería ese trabajo o obligaría a fusionarlo dos veces.
+- Consecuencias: `muestra-movilidad` **tampoco se toca** (se congela en 5680ee6; si recibe más
+  commits, se llevan a `comercial` con merge, no rebase); y `comercial` no puede llegar a `main` sin
+  arrastrar el lote de movilidad: si Migue rechazara la movilidad, habría que rehacer la rama. Eso lo
+  decide él al aprobar la demo, no se resuelve aquí.
+
+---
+
+## 1. Estilo (cerrado)
+
+| Decisión | Cómo se concreta | Dónde |
+|---|---|---|
+| **Escenario de estudio** | Fondo de la escena en degradado radial del tema (no plano), suelo circular con reflejo suave (material con `roughness` ~0,35 y una segunda luz rasante; **sin** `Reflector` ni render extra: duplicaría el coste por fotograma), dos focos (clave + contraluz) y la sombra de contacto que ya existe. | `src/figura/visor.ts` (luces, suelo) |
+| **Maniquí de arcilla/yeso con algo de brillo** | Un mismo tipo y parámetros de material (`MeshPhysicalMaterial`, o `MeshStandardMaterial` con `roughness` 0,55 y `clearcoat` bajo) — **una instancia por pieza, como hoy**: `despejar()` cambia la opacidad de cada pieza por separado (`visor.ts` ~l. 482), así que no se comparte un único material — en tono yeso cálido; articulaciones un punto más oscuras. Los colores salen de tokens (`--maniqui-cuerpo`, `--maniqui-articulacion`), leídos con `colorDelTema`, no de la constante `COLOR`. | `visor.ts`, `design/tokens.json` |
+| **Un solo acento: el de la marca** | El naranja de marca es el único color vivo: botones, cursor de la línea de tiempo, **material de entreno** (discos, mancuernas, kettlebell, rodillos de máquina) y el mapa muscular (papeles y grados en tres opacidades del mismo naranja). Metal y acolchado, neutros. Los acentos de grupo **se quedan en `grupos.json`** (los valida `reglas.json` y no se toca contenido) pero dejan de pintarse fuera de un punto pequeño junto al nombre del grupo. | tokens, `visor.ts`, `musculos.ts` vía CSS, `src/main.ts` (`acentoDe` y la variable `--acento-chip`/acento de ficha que fija la vista de ficha, ~l. 130, 331, 406, 449) |
+| **Tipografía póster en títulos** | Títulos de ficha y de portada en mayúsculas, peso 800-900, interlineado 0,9-0,95, con Inter variable (ya servida; **no** se añade fuente nueva: peso y LCP). Ojo: hoy Newsreader es `fuentes.titulo` en `tokens.json` (Inter es `texto`), así que esto cambia la fuente de los títulos. Newsreader se mantiene solo donde siga habiendo un titular no póster; si no queda ninguno, se retira en F2 (no en la demo) y se corre `npm run metricas`. | `design/tokens.json` (`tipo.poster`), CSS de ficha y catálogo |
+| **Ficha fija** | Móvil (< 720 px de contenedor): maniquí a pantalla casi completa y **panel inferior** fijo (hoja con asa, dos alturas: plegada = nombre + «N de M» + reps; desplegada = pasos, músculos, registro). Web: panel **lateral** derecho fijo de 360-400 px con lo mismo. «N de M» es la posición del ejercicio en la rutina/plan de hoy si se llega desde ahí, o dentro del grupo si se llega del catálogo; reps = `min–max` de la rutina o la `medida` de la ficha. | `src/estilos/figura.css` (`@container`; es el que importa `ficha.ts`. `src/figura/figura.css` no lo importa nadie: no se edita), `src/figura/ficha.ts` (solo maqueta), vista de ficha en `src/main.ts`/`src/app/` |
+| **Tokens y AA** | Todo valor nuevo va primero a `design/tokens.json`/`tokens.css`; `check-contraste.mjs` en los dos temas, AA 4,5 también para el naranja sobre el panel. El tema oscuro manda (es el de marca); el claro no es una inversión. | `design/` |
+
+Todo texto nuevo («N de M», «Serie», etiquetas del panel) va a `content/{es,en}/ui.json` con `t()`.
+
+## 2. Musculatura: veredicto **PARCIAL**
+
+**Qué hay.** El maniquí es `public/modelos/maniqui.glb` (Quaternius, CC0, 151 kB con meshopt), una
+malla con piel sin anatomía. La musculatura vive en el mapa SVG de `musculos.ts` (`body-muscles`,
+22 músculos nuestros → zonas). Y lo decisivo: **el validador usa la piel de esa misma malla**
+(`scripts/lib/maniqui-node.mjs`, `validar-movimiento.mjs`: piel bajo el suelo, barra dentro de un
+miembro, autocolisiones, apoyos). Agarres (`npm run agarre`) y carteles también dependen de ella.
+
+**No (descartado): cambiar la malla por una anatómica o esculpida.** Otra geometría mueve la piel
+varios centímetros: los 124 movimientos tendrían que revalidarse y muchos corregirse, recalibrar
+todos los agarres y regenerar los 124 carteles; además otro rig rompe `prepararEsqueleto`. Un
+modelo muscular decente pesa 1-5 MB (presupuesto actual 151 kB) y una textura normal de músculos
+necesita UV que hay que comprobar y suma 300-700 kB. Es reescribir el proyecto.
+
+**Sí (se hace), sin tocar geometría ni esqueleto:**
+1. **Músculos trabajados sobre el maniquí 3D**, como tinte del material: al cargar, se calcula un
+   atributo por vértice (región = hueso dominante de `skinIndex/skinWeight` + cara dominante de la
+   normal en el espacio del hueso, en reposo: delante/detrás/dentro/fuera; «dentro» del muslo =
+   aductores, que en la sentadilla son sinergistas) y el shader tiñe con el naranja de marca las regiones de los
+   músculos `principal` (opacidad alta) y `sinergista` (baja). Cero kB de descarga, cero pasadas
+   extra, la piel del validador idéntica. Es aproximado (muslo delante = cuádriceps, detrás =
+   isquios; pecho/espalda/hombro/brazo igual); músculos sin región clara (serrato, oblicuos,
+   flexores de cadera, sóleo frente a gemelo) se quedan solo en el mapa SVG. Interruptor en la ficha.
+2. **Mapa SVG más correcto**: revisar `ZONAS` contra los trazados (p. ej. tibial anterior, aductores
+   y romboides no existen o están fusionados) y documentar cada fusión, como ya se hace con
+   romboides → trapecio medio. Sin cambiar el vocabulario de las fichas.
+
+Coste WebGL: un `onBeforeCompile` sobre el material existente; mismo número de draw calls. Se mide
+con `auditar` (`fotogramas_lentos_3d_pct` 35) antes y después.
+
+## 3. Demo (fase 1)
+
+**Ejercicio: `sentadilla-barra`.** Es el más reconocible, el único de `rutas_3d` en
+`presupuestos.json` (la auditoría 3D ya lo mide), lleva el material de entreno más visible (barra y
+discos, que pasan a naranja) y sale en las rutinas, así que tiene «N de M» real.
+
+### Fichas de ejecución (en orden; cada una, un commit en `comercial`)
+
+**D0 · Rama.** `git switch -c comercial muestra-movilidad` (decidido arriba; comprobar antes que
+`muestra-movilidad` sigue en 5680ee6 y que el árbol está limpio salvo este documento, que entra como
+primer commit de `comercial`) y `npm run validar` en verde como línea base. Anotar también el JS
+crítico de la línea base (`auditar`): el QA de movilidad lo dejó en 196,6 de 200 kB. Guardar capturas «antes» (`npm run capturar`) en
+`capturas/antes/`.
+
+**D1 · Tokens.** Ficheros: `design/tokens.json`, `design/tokens.css`. Añadir `maniqui.cuerpo`,
+`maniqui.articulacion`, `escena.fondo_centro`, `escena.fondo_borde`, `escena.suelo`,
+`entreno.implemento` (= acento de marca), `tipo.poster` (peso, interlineado, tamaños clamp) y
+`panel.*` (ancho lateral, alturas de la hoja), en los dos temas. *No tocar:* colores de marca
+existentes, acentos de grupo. *Acepta si:* `npm run validar` (contraste AA) pasa.
+
+**D2 · Escenario y material.** Fichero: `src/figura/visor.ts` (y nada de `cinematica.js`). Luces
+clave + contraluz, suelo con reflejo suave, fondo en degradado (CSS detrás del canvas con
+`alpha: true`, no geometría), material yeso, implementos con `entreno.implemento`. Respetar: `?cartel`
+sin suelo, `?sombras=0`, `despejar()` y `destruir()`. *No tocar:* geometría de implementos,
+encuadre. *Acepta si:* hoja de `sentadilla-barra` igual de legible; `auditar` sin regresión
+(contextos vivos = 1, fotogramas lentos 3D ≤ 35 %).
+
+**D3 · Tinte muscular.** Ficheros: `src/figura/visor.ts`, `src/figura/ficha.ts` (pasa
+`ficha.musculos` al visor), nuevo `src/figura/regiones.js` (puro: hueso+normal → región; con test en
+`tests/regiones.test.mjs`). Todo en el trozo perezoso del visor (el que ya carga Three.js), nunca en
+el JS crítico. *Acepta si:* en la sentadilla se tiñen cuádriceps y glúteo (alto) y aductores (bajo);
+sóleo no se tiñe (solo mapa, ver §2) y no cuenta como fallo; en la lateral no se tiñe nada que no
+trabaje; el test pasa; JS crítico igual que en D0.
+
+**D4 · Ficha fija.** Ficheros: `src/estilos/figura.css` (y `src/estilos/app.css` si toca: su tope
+del hueco reservado tiene que coincidir con el del lienzo, lo dice su comentario ~l. 596),
+`src/figura/ficha.ts` (solo marcado), vista de ficha (`src/main.ts`, `src/app/`), `content/{es,en}/ui.json`.
+Calcular «N de M» desde la ruta (de dónde se llegó) va en una función pura con test en `src/app/`,
+no dentro de la vista. Con margen de 3 kB en el JS crítico, lo nuevo de la vista se mide: si no cabe,
+se para y se avisa al jefe, no se sube el presupuesto. Panel inferior en móvil, lateral en web,
+«N de M» + reps, título póster. Mantener la línea de tiempo con rótulos (`npm run etapas`) y el
+registro de series. *Acepta si:* nada se pisa ni desborda (`alineacion`), objetivos táctiles ≥ 44 px,
+el panel no tapa el maniquí plegado.
+
+**D5 · Comprobar y preparar la vista previa.** `npm run build`, `npx vite preview --port 4173`,
+`npm run carteles` **solo** si D2 cambió el aspecto de los carteles (en la demo, no: se deja para
+F4) y `npm run alineacion`, `simular`, `etapas`, `auditar`, `capturar`; skill `auditar-sitio` para
+interpretarlos. Capturas de móvil (390×844) y web (1440×900), claro y oscuro, de
+`#/f/sentadilla-barra`, a `capturas/demo/` en una hoja de contacto.
+
+**Vista previa para Migue:** en la rama `comercial`, `npm run build && npx vite preview --port 4173`
+y abrir `http://localhost:4173/#/f/sentadilla-barra` (base `/` en local). En el móvil, misma red:
+`npx vite preview --port 4173 --host` y la IP del PC. Un solo proceso de preview: la RAM va justa.
+
+## 4. Lista de comprobación del QA (demo y final)
+
+- [ ] Rama `comercial` salida de `muestra-movilidad` (5680ee6); `main` y `muestra-movilidad` sin cambios; sin push.
+- [ ] JS crítico no crece respecto a la línea base de D0 (margen ~3 kB sobre 200).
+- [ ] Marca intacta: nombre, logo, icono, `theme_color`, naranja.
+- [ ] `npm run validar` verde (tests, contenido, contraste AA en dos temas, idiomas, movimiento).
+- [ ] `npm run build` sin errores de `tsc`.
+- [ ] 124 fichas (+ las nuevas en F5) y 6 rutinas (+ nuevas) en es y en; mismo número por idioma.
+- [ ] Ningún texto visible fuera de `ui.json` (`check-idiomas`).
+- [ ] Ningún color/tamaño suelto en CSS: todo de tokens.
+- [ ] Un solo acento vivo en pantalla; material de entreno en naranja; acentos de grupo solo como punto.
+- [ ] Escena: suelo con reflejo, focos, maniquí yeso; legible en claro y oscuro.
+- [ ] Tinte muscular coincide con `principal`/`sinergista` de la ficha y con el mapa SVG.
+- [ ] Ficha: panel inferior en móvil y lateral en web; «N de M» y reps correctos desde rutina y desde catálogo.
+- [ ] `alineacion`, `simular`, `etapas` pasan (bloquean).
+- [ ] `auditar`: JS crítico ≤ 200 kB, LCP ≤ 2,5 s, CLS ≤ 0,1, 1 contexto WebGL vivo y 0 al volver, fotogramas lentos 3D ≤ 35 %.
+- [ ] `capturar`: 0 errores mudos, sin desbordes, sin rótulos recortados, táctiles ≥ 44 px, 2 temas × 2 anchos.
+- [ ] PWA: instalada, abre sin conexión; si cambió `sw.js`, `VERSION` subida.
+- [ ] Carteles regenerados **y luego recompilado** antes de capturar (F4/F6).
+- [ ] Datos del visitante: favoritos, series y rutinas propias siguen ahí tras actualizar (no se toca la clave de `localStorage`).
+- [ ] Lector de pantalla: canvas con `aria-label`, mapa con nombres en el idioma, pasos de `ejecucion` suficientes solos.
+- [ ] Capturas antes/después adjuntas para Migue.
+
+## 5. Fases 2 y 3 (esbozo; se detallan tras aprobar la demo)
+
+**Fase 2 · Aspecto comercial en todo el sitio + modo entreno (t-5a535e)**
+1. Catálogo: tarjetas con cartel grande, título póster, punto de grupo; filtros como chips.
+2. Carteles: regenerar los 124 con el escenario nuevo (`npm run carteles`, luego recompilar).
+3. Portada / «Hoy»: cabecera póster y el plan del día como lista de tarjetas.
+4. Modo entreno móvil: desde «Hoy» o una rutina, la ficha fija encadena ejercicios («N de M»,
+   siguiente/anterior), registro de la serie en el panel y temporizador de descanso (`descanso.ts`)
+   integrado; pantalla encendida (`pantalla.ts`).
+5. Rutinas, Progreso y Tus datos con los mismos tokens y panel.
+6. Tinte muscular en todas las fichas; revisar a ojo las 16 familias en una hoja de contacto.
+7. Actualizar `CLAUDE.md` (el acento del grupo deja de ser el del mapa).
+
+**Fase 3 · Más contenido (t-4561dd): 14 ejercicios y 3 rutinas.**
+
+> **Corregido en la revisión t-58889c:** la lista anterior repetía ejercicios que ya están en
+> `muestra-movilidad`: `estiramiento-pectoral-esquina`, `estiramiento-dorsal-nino`,
+> `estiramiento-gemelo-pared`, `estiramiento-cuadriceps-de-pie`, `estiramiento-flexor-cadera`,
+> `estiramiento-trapecio-superior` y `estiramiento-elevador-escapula` (cuello lateral), `gato-camello`;
+> y en core `bicho-muerto` (dead bug), `perro-pajaro` (bird dog), `plancha-lateral`, `hollow-hold`
+> y `press-pallof`. Hacerlos otra vez era trabajo doble. Los candidatos de abajo son solo los que no
+> existen; el ejecutor vuelve a comprobarlo con `ls content/es/fichas` antes de escribir ninguno, y
+> una variante (hollow rock, pallof con giro) entra solo si el gesto es distinto, no como copia.
+
+- **8 estiramientos** (movilidad tiene 20, casi todos de suelo o de pie para tren inferior): tríceps
+  por encima de la cabeza, dorsal colgado o en espaldera, pectoral en marco de puerta a 90/90 solo si
+  se distingue de la esquina (si no, otro), bíceps/antebrazo en pared, rotadores de hombro con toalla,
+  sóleo (gemelo con rodilla flexionada), lateral de tronco de pie, cuello en flexión/rotación (el lateral
+  ya está). La lista definitiva la cierra el `investigador-de-tema` con fuentes.
+- **6 de core** (core tiene 15): rueda abdominal, hollow rock, pallof con giro (o press pallof
+  arrodillado), plancha lateral con elevación de pierna, copenhagen, mountain climber lento; mismas
+  condiciones.
+- **3 rutinas de 15 min**: movilidad diaria, core exprés, estiramiento post-entreno; con fuentes y
+  `matices`, gemelas es/en.
+- **Flujo del maniquí por ejercicio** (CLAUDE.md §Al añadir una ficha): fichas es+en en un commit
+  previo → un agente `animador-de-movimiento` por ejercicio en su worktree y puerto → `validar`
+  (48 fotogramas, sin listas de pendientes nuevas) → `npm run hoja <id>` y **mirarla** (subagente
+  con hoja de contacto) → `agarre <id>` solo si hay barra/asas → al juntar, `orden`, carteles,
+  recompilar, `etapas`, `capturar`. Al recoger: quitar el enlace `node_modules` antes de
+  `git worktree remove`. `revisor-de-contenido` sobre las 14 fichas y 3 rutinas.
+
+## 6. Skills a adaptar (copias en `befit/.claude/skills/`, hoy no existe la carpeta)
+
+Se copian las cuatro de la instalación global a `befit/.claude/skills/<nombre>/` y solo se edita la
+copia; la plantilla y las globales no se tocan.
+- **sistema-visual**: un único acento de marca (los de grupo como punto), tokens de escena/maniquí/panel y `tipo.poster`, AA también del naranja sobre el panel.
+- **escenografia**: añadir la «escena de estudio» (focos, suelo con reflejo, fondo en degradado detrás del canvas) y la ficha fija con panel inferior/lateral como patrones de befit.
+- **figura-animada**: material yeso por tokens, tinte muscular por regiones (qué músculos se ven en 3D y cuáles solo en el mapa) y aviso de que la malla no se cambia porque la usa el validador.
+- **auditar-sitio**: añadir a la pasada las capturas de ficha en móvil/web con panel plegado y desplegado, el chequeo de «un solo acento» y el de 0 contextos al volver de la ficha.
+
+Ojo: una skill de proyecto con el mismo nombre que una global la sustituye en befit. Es lo que se
+quiere, pero las copias se hacen **una vez**, en F2, y después de cerrar la demo (si se copian antes,
+cada ajuste de la demo se escribe en dos sitios).
+
+## 7. Revisión t-58889c (2026-12-04) · qué se cambió
+
+- Rama de salida decidida: `muestra-movilidad`, con el porqué (bloque bajo «Intocable»); D0 y QA al día.
+- `aplicarAcento` no existe: el acento de grupo lo pone `acentoDe` en `src/main.ts`.
+- El CSS de la ficha es `src/estilos/figura.css`; `src/figura/figura.css` es un fichero muerto.
+- Material yeso: una instancia por pieza, porque `despejar()` cambia opacidades por pieza.
+- Tipografía: Newsreader es hoy la fuente de títulos; el cambio a Inter póster se dice explícito.
+- Tinte: «dentro» del muslo como región, para que los aductores del criterio de aceptación existan;
+  sóleo fuera del criterio.
+- JS crítico a 196,6/200 kB: línea base en D0, tinte en el trozo perezoso, «N de M» puro y medido.
+- Fase 3: 12 de los 14 candidatos ya existían o eran variantes de uno existente (solo tríceps y rueda
+  abdominal eran nuevos); lista sustituida por ejercicios que no están.
+- Skills: se copian en F2, no antes.
+- Sin riesgos nuevos para las 124 fichas, la PWA ni los movimientos: ninguna ficha toca
+  `content/movimientos/`, `cinematica.js`, la malla ni `sw.js`. `main` y `plantilla-sitio` no se tocan.
