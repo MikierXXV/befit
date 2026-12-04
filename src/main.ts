@@ -24,11 +24,7 @@ import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
 import { montarPanel } from './app/panel';
 import { t } from './app/textos';
-import { montarCalendario } from './app/vistas/calendario';
-import { montarDatos } from './app/vistas/datos';
-import { fechaDeHoy, montarHoy } from './app/vistas/hoy';
-import { montarProgreso } from './app/vistas/progreso';
-import { montarCompartida, montarEditor, montarListaRutinas, montarRutina, textoObjetivo } from './app/vistas/rutinas';
+import { montarListaRutinas, montarRutina, textoObjetivo } from './app/vistas/rutinas';
 import { montarRegistro } from './app/vistas/registro';
 
 const cargarFigura = Object.values(
@@ -38,6 +34,26 @@ const cargarFigura = Object.values(
 const cargarHoja = Object.values(
   import.meta.glob<{ montarHoja: (c: HTMLElement, m: unknown, titulo: string) => Promise<void> }>('./figura/hoja.ts'),
 )[0];
+
+/*
+ * LAS VISTAS QUE NO PINTA LA PRIMERA PANTALLA van en trozos aparte y se piden al entrar. Solo la
+ * PRIMERA entrada espera: una vez traído el módulo, la vista se pinta en el acto como las demás, y
+ * así repintar (tema, datos) no la vacía ni mueve la página.
+ */
+function perezosa<M>(importar: () => Promise<M>): { traida: M | null; traer(): Promise<M> } {
+  const v = {
+    traida: null as M | null,
+    traer: async (): Promise<M> => (v.traida ??= await importar()),
+  };
+  return v;
+}
+const VISTAS = {
+  calendario: perezosa(() => import('./app/vistas/calendario')),
+  datos: perezosa(() => import('./app/vistas/datos')),
+  progreso: perezosa(() => import('./app/vistas/progreso')),
+  editor: perezosa(() => import('./app/vistas/rutinas-editor')),
+  hoy: perezosa(() => import('./app/vistas/hoy')),
+};
 
 /*
  * Tres contenedores, y la diferencia importa para el LCP: la cabecera y el contenido los repinta la
@@ -661,54 +677,94 @@ function colocar(ruta: Ruta): void {
   }
 }
 
+/* «Último gana»: cada repintado tiene su turno, y lo que llega tarde no pinta. */
+let turno = 0;
+// Mientras una vista está llegando, la pantalla no es de ninguna ruta: su desplazamiento no se guarda.
+let pintada = false;
+
 function pintar(): void {
   const ruta = rutaActual();
   // Se guarda dónde estaba la página que se deja, antes de repintar encima.
-  if (claveAnterior && claveDe(ruta) !== claveAnterior) posiciones.set(claveAnterior, scrollY);
+  if (pintada && claveAnterior && claveDe(ruta) !== claveAnterior) posiciones.set(claveAnterior, scrollY);
   cabeceraEl.innerHTML = cabecera(ruta);
   vivo?.destruir();
   vivo = null;
-  pintarVista(ruta);
-  colocar(ruta);
+  const mio = ++turno;
+  const terminar = (): void => {
+    pintada = true;
+    colocar(ruta);
+  };
+  const espera = pintarVista(ruta, mio);
+  if (!espera) { terminar(); return; }
+  pintada = false;
+  void espera.then(() => { if (mio === turno) terminar(); });
 }
 
-function pintarVista(ruta: Ruta): void {
+/** Pinta con el módulo de una vista perezosa: en el acto si ya está, y si no, cuando llegue. */
+function conVista<M>(vista: { traida: M | null; traer(): Promise<M> }, mio: number, pintarla: (m: M) => void): void | Promise<void> {
+  if (vista.traida) return pintarla(vista.traida);
+  return vista.traer().then(
+    (m) => { if (mio === turno) pintarla(m); },
+    () => {
+      if (mio !== turno) return;
+      // Sin red y sin copia guardada, o una versión nueva publicada: se dice, no se deja la anterior.
+      portadaEl.hidden = true;
+      sitio.innerHTML = `<div class="vacio" role="alert"><p>${t('ui.sin_cargar')}</p>
+        <button type="button" class="boton principal" data-accion="recargar">${t('ui.reintentar')}</button></div>${aviso()}`;
+    },
+  );
+}
+
+function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
 
   if (ruta.vista === 'ficha') {
     void pintarFicha(ruta);
   } else if (ruta.vista === 'hoy') {
-    ponerPortada(t('hoy.titulo'), fechaDeHoy());
-    sitio.innerHTML = `<div class="hoy"></div>${aviso()}`;
-    vivo = montarHoy(sitio.querySelector<HTMLElement>('.hoy')!, { activo: ruta.id, montarManiqui });
+    return conVista(VISTAS.hoy, mio, ({ fechaDeHoy, montarHoy }) => {
+      ponerPortada(t('hoy.titulo'), fechaDeHoy());
+      sitio.innerHTML = `<div class="hoy"></div>${aviso()}`;
+      vivo = montarHoy(sitio.querySelector<HTMLElement>('.hoy')!, { activo: ruta.id, montarManiqui });
+    });
   } else if (ruta.vista === 'progreso') {
-    ponerPortada(t('progreso.titulo'), t('progreso.entradilla'));
-    sitio.innerHTML = `<div class="progreso"></div>${aviso()}`;
-    montarProgreso(sitio.querySelector<HTMLElement>('.progreso')!);
+    return conVista(VISTAS.progreso, mio, ({ montarProgreso }) => {
+      ponerPortada(t('progreso.titulo'), t('progreso.entradilla'));
+      sitio.innerHTML = `<div class="progreso"></div>${aviso()}`;
+      montarProgreso(sitio.querySelector<HTMLElement>('.progreso')!);
+    });
   } else if (ruta.vista === 'calendario') {
-    ponerPortada(t('calendario.titulo'), t('calendario.entradilla'));
-    sitio.innerHTML = `<div class="agenda"></div>${aviso()}`;
-    montarCalendario(sitio.querySelector<HTMLElement>('.agenda')!, ruta);
+    return conVista(VISTAS.calendario, mio, ({ montarCalendario }) => {
+      ponerPortada(t('calendario.titulo'), t('calendario.entradilla'));
+      sitio.innerHTML = `<div class="agenda"></div>${aviso()}`;
+      montarCalendario(sitio.querySelector<HTMLElement>('.agenda')!, ruta);
+    });
   } else if (ruta.vista === 'rutinas') {
     ponerPortada(t('rutinas.titulo'), t('rutinas.entradilla'));
     sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
     montarListaRutinas(sitio.querySelector<HTMLElement>('.rutinas')!);
   } else if (ruta.vista === 'rutina') {
-    sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
-    const el = sitio.querySelector<HTMLElement>('.rutinas')!;
-    const montada = ruta.compartida !== undefined ? montarCompartida(el, ruta.compartida)
-      : ruta.editar ? montarEditor(el, ruta.id ?? '')
-      : montarRutina(el, ruta.id ?? '');
-    // Una rutina que no existe —borrada, o un enlace roto— lleva a la lista, no a una página vacía.
-    if (!montada) { irA({ vista: 'rutinas', filtros: {} }); return; }
-    ponerPortada(
-      ruta.editar ? t('rutinas.editando').replace('{nombre}', montada.titulo) : montada.titulo,
-      'entradilla' in montada && typeof montada.entradilla === 'string' ? montada.entradilla
-        : ruta.compartida !== undefined ? t('rutinas.compartida_entradilla') : '',
-    );
+    const pintarRutina = (montar: (el: HTMLElement) => { titulo: string; entradilla?: string } | null): void => {
+      sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
+      const montada = montar(sitio.querySelector<HTMLElement>('.rutinas')!);
+      // Una rutina que no existe —borrada, o un enlace roto— lleva a la lista, no a una página vacía.
+      if (!montada) { irA({ vista: 'rutinas', filtros: {} }); return; }
+      ponerPortada(
+        ruta.editar ? t('rutinas.editando').replace('{nombre}', montada.titulo) : montada.titulo,
+        montada.entradilla ?? (ruta.compartida !== undefined ? t('rutinas.compartida_entradilla') : ''),
+      );
+    };
+    if (ruta.compartida === undefined && !ruta.editar) {
+      pintarRutina((el) => montarRutina(el, ruta.id ?? ''));
+    } else {
+      return conVista(VISTAS.editor, mio, ({ montarCompartida, montarEditor }) => pintarRutina((el) => (
+        ruta.compartida !== undefined ? montarCompartida(el, ruta.compartida) : montarEditor(el, ruta.id ?? '')
+      )));
+    }
   } else if (ruta.vista === 'datos') {
-    ponerPortada(t('datos.titulo'), t('datos.entradilla'));
-    sitio.innerHTML = `<div class="tus-datos"></div>${aviso()}`;
-    montarDatos(sitio.querySelector<HTMLElement>('.tus-datos')!);
+    return conVista(VISTAS.datos, mio, ({ montarDatos }) => {
+      ponerPortada(t('datos.titulo'), t('datos.entradilla'));
+      sitio.innerHTML = `<div class="tus-datos"></div>${aviso()}`;
+      montarDatos(sitio.querySelector<HTMLElement>('.tus-datos')!);
+    });
   } else if (ruta.vista === 'favoritos') {
     if (ruta.ids?.length) recibirDeEnlace(ruta.ids, ids);
     const lista = FICHAS.filter((f) => esFavorito(f.id));
@@ -741,6 +797,7 @@ async function alPulsar(e: MouseEvent): Promise<void> {
   }
   if (boton.dataset.accion === 'menu') menu(boton.getAttribute('aria-expanded') !== 'true');
   if (boton.dataset.accion === 'tema') cambiarTema();
+  if (boton.dataset.accion === 'recargar') location.reload();
   if (boton.dataset.accion === 'idioma') {
     // Recarga a propósito: las cadenas se resuelven una vez al arrancar, y repintar con el idioma
     // viejo a medias es peor que un parpadeo.
@@ -814,6 +871,28 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && !revisar) {
     });
 
     /*
+     * LAS VISTAS PEREZOSAS, a la caché. El service worker guarda lo que se pide, así que una pantalla
+     * que no se había abierto con red no abriría sin ella. Con la página ya usable y el service
+     * worker al mando, se piden en un rato libre; y se vuelve a pedir lo que se cargó antes de que
+     * tomara el control, que no pasó por él.
+     */
+    const guardarVistas = (): void => {
+      void Promise.allSettled(Object.values(VISTAS).map((v) => v.traer())).then(() => {
+        for (const r of performance.getEntriesByType('resource')) {
+          if (r.name.startsWith(location.origin) && r.name.includes('/assets/') && r.name.endsWith('.js')) {
+            void fetch(r.name).catch(() => undefined);
+          }
+        }
+      });
+    };
+    const enReposo = (tarea: () => void): void => {
+      if ('requestIdleCallback' in window) requestIdleCallback(tarea);
+      else setTimeout(tarea, 2000);
+    };
+    if (navigator.serviceWorker.controller) enReposo(guardarVistas);
+    else navigator.serviceWorker.addEventListener('controllerchange', () => enReposo(guardarVistas), { once: true });
+
+    /*
      * Instalada, se trae YA lo que hace falta para abrir cualquier ficha: el visor, Three.js y el
      * modelo. Si no, una ficha nunca abierta con red no abriría sin ella, y eso es justo lo que se
      * descubre en el sótano. En una pestaña normal NO se hace: serían 150 kB de Three.js para
@@ -825,8 +904,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && !revisar) {
         precargarMovimientos();
         void fetch(`${import.meta.env.BASE_URL}modelos/maniqui.glb`).catch(() => undefined);
       };
-      if ('requestIdleCallback' in window) requestIdleCallback(precargar);
-      else setTimeout(precargar, 2000);
+      enReposo(precargar);
     }
   });
 }

@@ -16,7 +16,9 @@
     "otro_idioma": "English",
     "navegacion": "Principal",
     "menu": "Más opciones",
-    "cambiar_idioma": "Ver la página en inglés"
+    "cambiar_idioma": "Ver la página en inglés",
+    "sin_cargar": "No se ha podido cargar esta pantalla. Comprueba la conexión.",
+    "reintentar": "Reintentar"
   },
   "catalogo": {
     "buscar": "Buscar",

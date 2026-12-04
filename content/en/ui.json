@@ -16,7 +16,9 @@
     "otro_idioma": "Español",
     "navegacion": "Main",
     "menu": "More options",
-    "cambiar_idioma": "View the page in Spanish"
+    "cambiar_idioma": "View the page in Spanish",
+    "sin_cargar": "This screen could not be loaded. Check your connection.",
+    "reintentar": "Try again"
   },
   "catalogo": {
     "buscar": "Search",
