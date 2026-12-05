@@ -138,6 +138,7 @@
       "detalle": "grip"
     },
     "musculos": "What it works",
+    "trabaja": "Works: {v}",
     "roles": {
       "principal": "Drives the movement",
       "sinergista": "Assists",

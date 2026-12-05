@@ -75,7 +75,26 @@ export function pintarMapaGrados(contenedor: HTMLElement, grados: Record<string,
   dibujar(contenedor, claseDe);
 }
 
-function dibujar(contenedor: HTMLElement, rolDe: Map<string, string>) {
+/**
+ * El minimapa de la cabecera de la ficha: las mismas dos siluetas con solo los `principal` pintados.
+ * Es el mismo `dibujar` con `compacto`, así que no puede discrepar del mapa grande. Devuelve los
+ * nombres (en el idioma del sitio) para el `aria-label` del botón que lo envuelve; las siluetas van
+ * ocultas al lector, que si no leería la lista dos veces. Sin `principal`, no pinta nada.
+ */
+export function pintarMinimapa(contenedor: HTMLElement, musculos: Partial<Record<Rol, string[]>>): string[] {
+  const principales = musculos.principal ?? [];
+  const rolDe = new Map<string, Rol>();
+  for (const m of principales) {
+    const zonas = ZONAS[m];
+    if (!zonas) throw new Error(`Músculo sin zona en el mapa: ${m}`);
+    zonas.forEach((z) => rolDe.set(z, 'principal'));
+  }
+  if (!rolDe.size) { contenedor.replaceChildren(); return []; }
+  dibujar(contenedor, rolDe, true);
+  return [...new Set(principales.map((m) => t(`catalogo.musculos.${m}`)))];
+}
+
+function dibujar(contenedor: HTMLElement, rolDe: Map<string, string>, compacto = false) {
   contenedor.replaceChildren();
   for (const [lado, trazados, viewBox] of [
     ['frente', FRONT_MUSCLES, '0 0 35 93'],
@@ -83,13 +102,16 @@ function dibujar(contenedor: HTMLElement, rolDe: Map<string, string>) {
   ] as const) {
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', viewBox);
-    svg.setAttribute('class', 'mapa');
-    svg.setAttribute('role', 'img');
+    svg.setAttribute('class', compacto ? 'mapa mini' : 'mapa');
+    if (compacto) svg.setAttribute('aria-hidden', 'true');
+    else svg.setAttribute('role', 'img');
     const activos = trazados.filter((t) => rolDe.has(zona(t.id)));
     // La alternativa textual nombra los músculos EN EL IDIOMA DEL SITIO, no con los nombres ingleses
     // del paquete de trazados: quien usa lector de pantalla oiría "lats-upper-left" si no.
-    const nombres = [...new Set(activos.map((m) => t(`catalogo.musculos.${nuestro(zona(m.id)) ?? ''}`)))];
-    svg.setAttribute('aria-label', `${t(`figura.lado.${lado}`)}: ${nombres.join(', ') || t('figura.sin_destacados')}`);
+    if (!compacto) {
+      const nombres = [...new Set(activos.map((m) => t(`catalogo.musculos.${nuestro(zona(m.id)) ?? ''}`)))];
+      svg.setAttribute('aria-label', `${t(`figura.lado.${lado}`)}: ${nombres.join(', ') || t('figura.sin_destacados')}`);
+    }
     for (const t of trazados) {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', t.path);

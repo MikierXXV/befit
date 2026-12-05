@@ -286,6 +286,7 @@ naranja; tocarlas despliega la hoja hasta el mapa completo. Reutiliza `dibujar` 
 Vive en el trozo de la ficha, que ya es perezoso. *Ficheros:* `musculos.ts`, `ficha.ts`/`panel.ts`,
 `figura.css`, `ui.json`. *No tocar:* `ZONAS` ni el vocabulario de músculos. *Acepta si:* coincide
 con el mapa grande y con el tinte en 5 fichas de familias distintas; táctil ≥ 44 px; `alineacion`.
+*Hecho (05-12):* `pintarMinimapa` en `musculos.ts` (mismo `dibujar`, `compacto`); botón `.minimapa` en la cabecera de la hoja, montado desde `ficha.ts` (46×56 px). Al tocarlo despliega la hoja y baja al mapa. Con el panel web recogido la cabecera está oculta, así que se ve al abrirlo.
 
 **E3 · Estilo en catálogo (índice) y portada.** Tarjetas con cartel grande, nombre en `tipo.poster`,
 punto de grupo (el acento de grupo solo ahí), filtros como chips desplazables en una fila; cabecera

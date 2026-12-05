@@ -353,3 +353,12 @@
   font-weight: 600;
   pointer-events: none;
 }
+
+/* El minimapa de la cabecera de la hoja: dos siluetas de 56 px con solo los principales. Es un
+   botón de 44 px como mínimo; la hoja le da el sitio a la derecha del título. */
+.ficha-fija header { position: relative; }
+.ficha-fija header:has(.minimapa) :is(.grupo, h1, .posicion) { padding-right: calc(2 * 1.4rem + var(--e2) + var(--e4)); }
+.minimapa { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: var(--e1); min-width: 44px; min-height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
+.minimapa .mapa { width: auto; height: 56px; }
+.minimapa .zona { fill: color-mix(in oklab, var(--texto) 24%, var(--fondo)); stroke: var(--fondo); stroke-width: 0.15; }
+.minimapa .zona.principal { fill: var(--acento); }

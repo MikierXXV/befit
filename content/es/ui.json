@@ -141,6 +141,7 @@
       "detalle": "agarre"
     },
     "musculos": "Qué trabaja",
+    "trabaja": "Trabaja: {v}",
     "roles": {
       "principal": "Trabaja el movimiento",
       "sinergista": "Ayuda",

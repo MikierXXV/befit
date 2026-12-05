@@ -11,7 +11,7 @@
 
 import '../estilos/figura.css';
 import { t } from '../app/textos';
-import { pintarMapa, type Rol } from './musculos';
+import { pintarMapa, pintarMinimapa, type Rol } from './musculos';
 import { crearVisor, vistasDe, type Movimiento, type Vista } from './visor';
 
 interface Ficha {
@@ -150,6 +150,30 @@ export async function montarFigura(
    */
   const mapaMuscular = contenedor.querySelector<HTMLElement>('.musculos')!;
   contenedor.closest('.ficha')?.querySelector('.musculos-ranura')?.replaceChildren(mapaMuscular);
+
+  /*
+   * El minimapa: las dos siluetas con solo los principales, en la cabecera de la hoja, que es lo que
+   * se ve plegada. Tocarlo trae el mapa completo: despliega la hoja si estaba plegada y baja hasta él.
+   * Vive aquí, en el trozo perezoso de la ficha, y no en el JS crítico.
+   */
+  let minimapa: HTMLButtonElement | undefined;
+  const cabecera = contenedor.closest('.ficha')?.querySelector<HTMLElement>('.hoja header');
+  if (cabecera && !cartel) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'minimapa';
+    const nombres = pintarMinimapa(boton, ficha.musculos ?? {});
+    if (nombres.length) {
+      boton.setAttribute('aria-label', t('figura.trabaja').replace('{v}', nombres.join(', ')));
+      boton.addEventListener('click', () => {
+        const asa = cabecera.closest('.hoja')!.querySelector<HTMLButtonElement>('.asa')!;
+        if (asa.getAttribute('aria-expanded') !== 'true') asa.click();
+        mapaMuscular.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+      cabecera.append(boton);
+      minimapa = boton;
+    }
+  }
 
   /*
    * El lado. El movimiento declara el que hace el maniquí (`lado`) y la ficha lo rotula; «ver el
@@ -293,6 +317,7 @@ export async function montarFigura(
       visor.destruir();
       contenedor.replaceChildren();
       mapaMuscular.remove();
+      minimapa?.remove();
     },
   };
 }
