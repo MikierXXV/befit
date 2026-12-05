@@ -26,14 +26,9 @@ import { chromium } from 'playwright';
 
 const BASE = process.env.URL_BASE ?? 'http://localhost:4173/';
 
-/** Las dos familias del sistema de diseño, cada una con la del sistema a la que debe parecerse. */
+/** Las familias del sistema de diseño, cada una con la del sistema a la que debe parecerse. */
 const FAMILIAS = [
   { propia: 'Inter', respaldo: 'Arial', locales: ['Arial', 'Helvetica', 'Liberation Sans'] },
-  {
-    propia: 'Newsreader',
-    respaldo: 'Times New Roman',
-    locales: ['Times New Roman', 'Times', 'Liberation Serif'],
-  },
 ];
 
 /* Mezcla de mayúsculas, minúsculas con astas y descendentes, y acentos: un ancho medio sacado solo

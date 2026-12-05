@@ -11,16 +11,7 @@
  * de querer decir «esto se toca» y la pantalla vuelve a ser una mancha de colores.
  */
 
-/*
- * Sin serifa también en los titulares. El token sigue existiendo —la plantilla base lo usa con
- * Newsreader para los sitios divulgativos—; aquí se redefine para toda la variante en vez de
- * repetir `font-family` en cada regla, que es como se acaba con un h2 que no cambió.
- */
 :root {
-  --fuente-titulo: var(--fuente-texto);
-  /* La serif no desaparece: se reserva para lo que no es interfaz —la frase de la portada—, que es
-     lo que hace que destaque. Usada también en los h2 volvía a ser el sitio divulgativo de antes. */
-  --fuente-serif: "Newsreader", "Newsreader respaldo", ui-serif, Georgia, serif;
   /* El ancho del panel y el alto de la barra, en tokens: los usan la rejilla, el panel pegajoso y
      el cajón del móvil, y tres números sueltos se desincronizan a la primera corrección. */
   --ancho-filtros: 16rem;
@@ -207,32 +198,24 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 }
 
 /*
- * El titular de la página: una frase, centrada y en una línea.
- *
- * Es lo único de todo el sitio compuesto con la serif, y por eso destaca: el resto —barra, filtros,
- * tarjetas, botones— es interfaz y va en la de palo. Una frase en el mismo tipo que los botones no
- * es una frase, es otro rótulo más.
+ * El titular de la página, en póster y al carril izquierdo, donde empiezan buscador y tarjetas. Es
+ * la misma cabecera en todas las vistas.
  *
  * Sigue siendo el h1 y lo primero que pinta el navegador, y por eso vive escrito en index.html.
  */
-.portada { padding-block: var(--e12) var(--e8); }
+.portada { padding-block: var(--e8) 0; }
 .portada h1 {
   margin: 0;
-  max-width: none;
-  text-align: center;
-  font-family: var(--fuente-serif);
-  font-weight: var(--peso-regular);
-  font-style: italic;
-  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
-  line-height: var(--il-titulo);
-  letter-spacing: -0.01em;
+  max-width: 20ch;
+  font-weight: var(--poster-peso);
+  font-size: var(--poster-portada);
+  line-height: var(--poster-interlineado);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
-/* En una línea SOLO cuando cabe. A 360 px, forzarla dejaba la frase a doce píxeles de alto para
-   que entrara entera, que es peor que partirla en dos. */
-@media (min-width: 34rem) {
-  .portada h1 { white-space: nowrap; }
-}
-.portada p { max-width: var(--medida-corta); margin: var(--e3) auto 0; text-align: center; color: var(--texto-secundario); }
+.portada p { max-width: var(--medida-corta); margin: var(--e3) 0 0; color: var(--texto-secundario); }
+/* El aire entre la cabecera y las columnas del catálogo; las demás vistas traen el suyo. */
+.reparto { margin-top: var(--e6); }
 
 /* ------------------------------------------------------------------ buscador -- */
 
@@ -276,14 +259,13 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
  * pantallas de píldoras antes de ver un solo ejercicio. Un panel lateral deja ver los resultados
  * mientras se filtra, que es de lo que va filtrar.
  */
-.reparto { display: grid; gap: var(--e8); align-items: start; }
+.reparto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e8); align-items: start; }
 @media (min-width: 60rem) {
   .reparto { grid-template-columns: var(--ancho-filtros) minmax(0, 1fr); }
 }
 
-.resultados { display: grid; gap: var(--e4); }
+.resultados { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e4); }
 
-.barra-resultados { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; }
 .cuenta {
   margin: 0;
   color: var(--texto-secundario);
@@ -291,11 +273,32 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   font-variant-numeric: tabular-nums;
 }
 
-/* Los filtros puestos, a la vista y quitables de un toque. Un filtro activo que no se ve es la
-   causa número uno de «no aparece nada y no sé por qué». */
-.activos { display: flex; flex-wrap: wrap; gap: var(--e2); }
-.activos:empty { display: none; }
-.quitar { min-height: 32px; border-radius: var(--radio-pildora); color: var(--texto-secundario); }
+/*
+ * Los filtros, en UNA fila que se desplaza: «Filtrar», los puestos desde el panel (quitables de un
+ * toque: un filtro activo que no se ve es la causa número uno de «no aparece nada») y los grupos.
+ * El relleno es el sitio del anillo de foco, que el desplazamiento recortaría.
+ */
+.chips {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: var(--e1);
+  margin: calc(var(--e1) * -1);
+}
+.chips > * { flex: none; min-height: 40px; border-radius: var(--radio-pildora); }
+.chips .punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radio-pildora);
+  background: var(--acento-chip);
+}
+.chips .chip[aria-pressed='true'] { border-color: var(--texto); background: var(--texto); color: var(--fondo); }
+/* Un grupo que no daría ningún resultado se apaga, pero no se esconde. */
+.chips .chip[data-vacia='si'] { color: var(--texto-secundario); border-style: dashed; }
+.quitar { color: var(--texto-secundario); }
 .quitar .icono { font-size: 0.9em; }
 .quitar:hover { color: var(--texto); }
 
@@ -458,7 +461,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   /* Todas las filas iguales: una fila de nombres de una línea salía 22 px más baja que la de arriba
      y la rejilla se veía descuadrada por abajo. */
   grid-auto-rows: 1fr;
-  gap: var(--e4);
+  gap: var(--e3);
   margin: 0;
   padding: 0;
 }
@@ -466,7 +469,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 /* Y en cuanto hay sitio, tarjetas anchas: con el mínimo del móvil, el escritorio sacaba cinco
    columnas estrechas y "empuje horizontal" se partía en dos líneas en unas tarjetas sí y otras no. */
 @media (min-width: 40rem) {
-  .rejilla { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--e4); }
 }
 
 .tarjeta { position: relative; }
@@ -479,7 +482,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   height: 100%;
   padding-bottom: var(--e3);
   border: 1px solid var(--separador);
-  border-radius: var(--radio-medio);
+  border-radius: var(--radio-grande);
   background: var(--fondo-elevado);
   color: var(--texto);
   text-decoration: none;
@@ -497,8 +500,9 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   display: grid;
   place-items: center;
   /* El hueco se reserva ANTES de que cargue el cartel: sin aspect-ratio la rejilla salta al
-     aparecer cada imagen y el presupuesto de CLS se incumple sin que nadie toque nada. */
-  aspect-ratio: 4 / 5;
+     aparecer cada imagen y el presupuesto de CLS se incumple sin que nadie toque nada. Es la
+     proporción del propio cartel (340×476): así llena la tarjeta, sin bandas. */
+  aspect-ratio: 5 / 7;
   background: var(--fondo-hundido);
   overflow: hidden;
 }
@@ -519,11 +523,14 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 
 .tarjeta .nombre {
   padding: var(--e3) var(--e3) 0;
-  font-weight: var(--peso-semibold);
-  font-size: var(--t-pequeno);
-  line-height: var(--il-titulo);
-  letter-spacing: -0.01em;
+  font-weight: var(--poster-peso);
+  font-size: var(--poster-tarjeta);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
   text-wrap: balance;
+  /* «Hiperextensiones» en mayúsculas no cabe en media pantalla de móvil. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 /* El rótulo del grupo arranca en la misma vertical que el nombre: llevaba un filete de 3 px más su
    relleno y su texto empezaba 11 px a la derecha. Nueve tarjetas, nueve escalones. */
@@ -1239,7 +1246,7 @@ body.con-descanso { padding-bottom: 7.5rem; }
   .elegir .rejilla { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
 }
 .elegir .tarjeta .etiqueta-grupo { display: none; }
-.elegir .tarjeta .nombre { font-size: var(--t-micro); padding: var(--e2) var(--e2) 0; }
+.elegir .tarjeta .nombre { font-size: var(--t-micro); font-weight: var(--peso-semibold); text-transform: none; padding: var(--e2) var(--e2) 0; }
 .elegir .tarjeta a { padding-bottom: var(--e2); }
 /* En escritorio caben todos los grupos: en una fila que se desplaza, la mitad quedaban fuera de la
    vista sin que nada dijera que había más. */
@@ -1506,7 +1513,7 @@ body.con-descanso { padding-bottom: 7.5rem; }
   .campo select,
   .estado { min-height: 44px; }
   .favorito { width: 48px; min-height: 48px; }
-  .quitar { min-height: 36px; }
+  .chips > * { min-height: 44px; }
 }
 
 /* ---------------------------------------------------------------- calendario -- */
@@ -1629,22 +1636,6 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .precauciones li + li { margin-top: var(--e1); }
 
 /* ------------------------------------------- póster: rutinas, Hoy, Progreso y Tus datos -- */
-
-/* Titular póster al carril izquierdo, donde empieza la columna de estas vistas. El catálogo y
-   favoritos conservan el suyo. */
-.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) { padding-block: var(--e8) 0; }
-.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) h1 {
-  font-family: var(--fuente-texto);
-  font-style: normal;
-  font-weight: var(--poster-peso);
-  font-size: var(--poster-portada);
-  line-height: var(--poster-interlineado);
-  text-transform: uppercase;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) p { margin-inline: 0; text-align: left; }
 
 :is(.rutinas, .progreso, .tus-datos) h2 {
   font-weight: var(--poster-peso);

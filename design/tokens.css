@@ -27,20 +27,12 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2212;
 }
 
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fuentes/newsreader-latin.woff2') format('woff2-variations');
-  font-weight: 400 600;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2212;
-}
-
 /*
  * LAS DE RESPALDO, AJUSTADAS PARA QUE EL CAMBIO NO MUEVA NADA.
  *
  * Con `swap` el texto se pinta antes con la del sistema. Si ocupa otra cosa, al llegar la buena
  * salta todo lo que hay debajo: el CLS del móvil se fue de 0,000 a 0,071 el día que se cargaron las
- * fuentes. Estas dos caras son la del sistema con el tamaño y la caja de la nuestra, así que las
+ * fuentes. Esta cara es la del sistema con el tamaño y la caja de la nuestra, así que las
  * líneas caen donde van a caer desde el primer pintado.
  *
  * Los números NO se copian de ningún sitio: los mide `scripts/metricas-respaldo.mjs` preguntándole
@@ -55,18 +47,9 @@
   line-gap-override: 0%;
 }
 
-@font-face {
-  font-family: 'Newsreader respaldo';
-  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
-  size-adjust: 110.23%;
-  ascent-override: 66.68%;
-  descent-override: 24.04%;
-  line-gap-override: 0%;
-}
-
 :root {
   /* ---- tipografía ---- */
-  --fuente-titulo: "Newsreader", "Newsreader respaldo", ui-serif, Georgia, serif;
+  --fuente-titulo: "Inter", "Inter respaldo", ui-sans-serif, system-ui, sans-serif;
   --fuente-texto: "Inter", "Inter respaldo", ui-sans-serif, system-ui, sans-serif;
 
   --peso-regular: 400;
@@ -98,6 +81,7 @@
   --poster-interlineado: 0.92;
   --poster-ficha: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
   --poster-portada: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  --poster-tarjeta: clamp(0.875rem, 0.8rem + 0.35vw, 1.0625rem);
   --panel-ancho: clamp(22.5rem, 30vw, 25rem);
   --panel-plegado: 8rem;
   --panel-recogido: 3.5rem;

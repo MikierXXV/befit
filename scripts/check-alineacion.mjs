@@ -94,7 +94,16 @@ function medir({ TOLERANCIA, TACTIL }) {
   if (document.documentElement.scrollWidth > innerWidth + 0.5) {
     anota(`la página mide ${document.documentElement.scrollWidth} px de ancho en una ventana de ${innerWidth}`);
   }
+  // Lo que vive en una fila que se desplaza por sí misma (los chips del catálogo) puede quedar fuera:
+  // lo que no puede salirse es la fila, y esa se mide como cualquier otro.
+  const desplazable = (el) => {
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      if (['auto', 'scroll'].includes(getComputedStyle(p).overflowX)) return true;
+    }
+    return false;
+  };
   for (const el of qa('body *')) {
+    if (desplazable(el)) continue;
     const b = el.getBoundingClientRect();
     if (b.width > 0 && (b.right > innerWidth + 0.5 || b.left < -0.5)) {
       anota(`se sale de la ventana: ${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)} (de ${Math.round(b.left)} a ${Math.round(b.right)})`);

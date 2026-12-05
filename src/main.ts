@@ -24,7 +24,6 @@ import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
 import { t } from './app/textos';
 import { textoObjetivo } from './app/vistas/rutinas';
-import { montarRegistro } from './app/vistas/registro';
 
 const cargarFigura = Object.values(
   import.meta.glob<{ montarFigura: (c: HTMLElement, m: unknown, f: Ficha) => Promise<{ destruir(): void }> }>('./figura/ficha.ts'),
@@ -174,6 +173,20 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
    * vacía no lleva a ninguna parte, y toda esa maquinaria delante hace que la pantalla parezca rota
    * en vez de recién empezada.
    */
+  // Marcar un chip repinta el catálogo entero: sin esto la fila volvía al principio y el foco se perdía.
+  const desplazado = sitio.querySelector('.chips')?.scrollLeft ?? 0;
+  const enfocado = (document.activeElement as HTMLElement | null)?.dataset.chip;
+
+  // Los grupos van como chips en la fila, así que de los demás filtros puestos se pinta un «quitar».
+  const grupos = ruta.filtros.grupo ?? [];
+  const chipGrupo = (g: (typeof GRUPOS)[number]): string => {
+    const puesto = grupos.includes(g.id);
+    const acento = acentoDe(g.id);
+    return `<button type="button" class="boton chip" data-chip="${g.id}" aria-pressed="${puesto}"
+              data-vacia="${puesto || cuantasCon('grupo', g.id) ? 'no' : 'si'}">
+      ${acento ? `<span class="punto" style="--acento-chip: ${acento}"></span>` : ''}${escapar(g.nombre)}</button>`;
+  };
+
   sitio.innerHTML = `
     <a class="saltar boton" href="#catalogo">${t('catalogo.saltar')}</a>
     ${sinGuardados ? '' : `
@@ -197,15 +210,12 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
           <label class="oculto" for="q">${t('catalogo.buscar')}</label>
           <input id="q" type="search" name="q" value="${escapar(ruta.busqueda ?? '')}" placeholder="${t('catalogo.buscar')}" />
         </form>
-        <div class="barra-resultados">
+        <div class="chips" role="group" aria-label="${t('catalogo.filtros')}">
           <button type="button" class="boton abrir-filtros" data-accion="abrir-filtros">
             <span class="icono" aria-hidden="true">≡</span>${t('catalogo.filtrar')}
             ${puestos.length ? `<span class="insignia">${puestos.length}</span>` : ''}
           </button>
-          <p class="cuenta" role="status">${t('catalogo.resultados').replace('{n}', String(lista.length))}</p>
-        </div>
-        <div class="activos">
-          ${puestos.map(([campo, valor]) => {
+          ${puestos.filter(([campo]) => campo !== 'grupo').map(([campo, valor]) => {
             const cual = FACETAS.find((x) => x.campo === campo);
             const nombre = cual ? cual.nombre(valor) : valor;
             return `<button type="button" class="quitar" data-campo="${campo}" data-valor="${escapar(valor)}"
@@ -214,7 +224,9 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
             </button>`;
           }).join('')}
           ${puestos.length || ruta.busqueda ? `<button type="button" class="boton plano" data-accion="limpiar">${t('catalogo.limpiar')}</button>` : ''}
+          ${GRUPOS.map(chipGrupo).join('')}
         </div>
+        <p class="cuenta" role="status">${t('catalogo.resultados').replace('{n}', String(lista.length))}</p>
         ${lista.length
           ? `<ul class="rejilla" id="catalogo" tabindex="-1">${lista.map((f, n) => tarjeta(f, n)).join('')}</ul>`
           : `<div class="vacio" id="catalogo" tabindex="-1"><p>${t('catalogo.sin_resultados')}</p>
@@ -224,6 +236,10 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
     ${sinGuardados ? `<div class="vacio" id="catalogo" tabindex="-1"><p>${t('favoritos.vacio')}</p>
          <a class="boton principal" href="${enlace({ vista: 'catalogo', filtros: {} })}">${t('catalogo.ver_todos')}</a></div>` : ''}
     ${aviso()}`;
+
+  const fila = sitio.querySelector('.chips');
+  if (fila) fila.scrollLeft = desplazado;
+  if (enfocado) sitio.querySelector<HTMLElement>(`[data-chip="${enfocado}"]`)?.focus({ preventScroll: true });
 
   // Puede no haber buscador: en favoritos vacío no se pinta. Lo que sigue solo tiene sentido si lo hay.
   const buscador = sitio.querySelector<HTMLInputElement>('#q');
@@ -490,7 +506,9 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
 
   montarPanel(sitio.querySelector<HTMLElement>('.ficha-fija')!);
 
-  montarRegistro(sitio.querySelector<HTMLElement>('.registro')!, f);
+  const { montarRegistro } = await import('./app/vistas/registro');
+  const hueco = sitio.querySelector<HTMLElement>('.registro');
+  if (hueco) montarRegistro(hueco, f);
 
   vivo = await montarManiqui(sitio.querySelector<HTMLElement>('.figura')!, f);
 }
@@ -794,6 +812,13 @@ async function alPulsar(e: MouseEvent): Promise<void> {
   if (boton.dataset.accion === 'limpiar') irA({ vista: rutaActual().vista, filtros: {} });
   if (boton.dataset.accion === 'abrir-filtros') abrirPanel();
   if (boton.dataset.accion === 'cerrar-filtros') cerrarPanel();
+  if (boton.dataset.chip) {
+    const ruta = rutaActual();
+    const id = boton.dataset.chip;
+    const puestos = ruta.filtros.grupo ?? [];
+    const grupo = puestos.includes(id) ? puestos.filter((x) => x !== id) : [...puestos, id];
+    irA({ ...ruta, filtros: { ...ruta.filtros, grupo } });
+  }
   if (boton.classList.contains('quitar')) {
     const { campo, valor } = boton.dataset as { campo: string; valor: string };
     const ruta = rutaActual();
