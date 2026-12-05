@@ -46,6 +46,10 @@ export interface Movimiento {
  * la marca salía a la sombra y en tema claro se leía como óxido, otro color que el de los botones.
  */
 const PROPIO = { difuso: 0.35, emisivo: 0.72 };
+/** Ancho del aro de un disco hueco, en partes de su radio. */
+const ARO = 0.15;
+/** A partir de este coseno la cámara mira de lado, y el disco de canto a ella: tapa lo de detrás. */
+const DE_LADO = 0.85;
 /** Opacidad de la sombra: la de una barra con discos, entera, pesaba más que el maniquí. */
 const SOMBRA = 0.45;
 
@@ -246,17 +250,30 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
 
   /**
    * Lo que se interpone se quita de en medio. De perfil, un disco de 45 cm tapa justo el tronco y las
-   * caderas. El metal y el acolchado se velan; el material de entreno NO se toca: va siempre opaco,
-   * en todas las vistas. Translúcido parecía un halo, y sin pintarlo la barra se quedaba sin disco.
+   * caderas. El metal y el acolchado se velan; el material de entreno va siempre opaco: translúcido
+   * parecía un halo, y sin pintarlo la barra se quedaba sin disco. Un disco que se interpone, con la
+   * cámara de lado, se queda en su borde (aro) y por el centro se ven las manos y el apoyo.
    */
   const torax = esq.huesos.columna[2];
   function despejar() {
     const referencia = camara.position.distanceTo(torax.getWorldPosition(new THREE.Vector3())) - 0.1;
+    const mirada = camara.getWorldDirection(new THREE.Vector3());
+    const deLado = Math.abs(mirada.x) > DE_LADO;
+    const delanteDe = (o: THREE.Object3D) => camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
     implementos.traverse((o) => {
-      if (!(o instanceof THREE.Mesh) || !o.userData.despejable) return;
+      if (!(o instanceof THREE.Mesh)) return;
+      if (o.userData.disco) {
+        const eje = new THREE.Vector3(1, 0, 0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));
+        const hueco = deLado && Math.abs(eje.dot(mirada)) > DE_LADO && delanteDe(o);
+        o.visible = !hueco;
+        const aro = o.userData.aro as THREE.Object3D | undefined;
+        if (aro) aro.visible = hueco;
+        return;
+      }
+      if (!o.userData.despejable) return;
       const m = o.material as THREE.MeshStandardMaterial;
       if (m.userData.entreno) return;
-      const delante = camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
+      const delante = delanteDe(o);
       // Cambiar `transparent` cambia el programa de sombreado, y three.js no se entera solo: sin
       // needsUpdate, la primera versión dejaba las piezas opacas en todas las viñetas laterales.
       if (m.transparent !== delante) m.needsUpdate = true;
@@ -376,12 +393,34 @@ function material(color: number, rugosidad = 0.5, metal = 0.2) {
   return new THREE.MeshStandardMaterial({ color, roughness: rugosidad, metalness: metal });
 }
 
-function cilindroX(radio: number, largo: number, mat: THREE.Material, x = 0, despejable = false) {
+function cilindroX(radio: number, largo: number, mat: THREE.Material, x = 0) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(radio, radio, largo, 24).rotateZ(Math.PI / 2), mat);
   m.position.x = x;
   m.castShadow = true;
-  m.userData.despejable = despejable;
   return m;
+}
+
+/**
+ * Un disco de peso y, si se le pide, su aro: el mismo borde sin el centro. `despejar` enseña uno u
+ * otro. Sin aro (el disco pequeño de la barra, que cae dentro del grande), al hacer hueco desaparece.
+ */
+function disco(g: THREE.Group, radio: number, largo: number, mat: THREE.Material, x: number, conAro = true) {
+  const m = cilindroX(radio, largo, mat, x);
+  m.userData.disco = true;
+  g.add(m);
+  if (!conAro) return;
+  // El perfil del aro, un rectángulo, girado alrededor del eje; sin índices, para que los cantos
+  // queden vivos y no redondeados por el sombreado.
+  const [dentro, medio] = [radio * (1 - ARO), largo / 2];
+  const perfil = [[dentro, -medio], [radio, -medio], [radio, medio], [dentro, medio], [dentro, -medio]];
+  const geo = new THREE.LatheGeometry(perfil.map(([r, y]) => new THREE.Vector2(r, y)), 48).toNonIndexed();
+  geo.computeVertexNormals();
+  const aro = new THREE.Mesh(geo.rotateZ(-Math.PI / 2), mat);
+  aro.position.x = x;
+  aro.castShadow = true;
+  aro.visible = false;
+  m.userData.aro = aro;
+  g.add(aro);
 }
 
 /** Degradado radial para que el suelo no acabe en un canto: blanco en el centro, nada en el borde. */
@@ -436,8 +475,8 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }, entreno: T
     g.add(cilindroX(0.014, 2.2, metal));
     for (const s of [-1, 1]) {
       g.add(cilindroX(0.025, 0.42, metal, s * 0.88));
-      g.add(cilindroX(0.225, 0.045, peso(), s * 0.72, true));
-      g.add(cilindroX(0.19, 0.035, peso(), s * 0.765, true));
+      disco(g, 0.225, 0.045, peso(), s * 0.72);
+      disco(g, 0.19, 0.035, peso(), s * 0.765, false);
     }
   } else if (def.tipo === 'barra_fija') {
     /*
@@ -483,7 +522,7 @@ function crearImplemento(def: { tipo: string; [k: string]: unknown }, entreno: T
     g.add(cable);
   } else if (def.tipo === 'mancuerna') {
     g.add(cilindroX(0.016, 0.14, metal));
-    for (const s of [-1, 1]) g.add(cilindroX(0.06, 0.08, peso(), s * 0.11));
+    for (const s of [-1, 1]) disco(g, 0.06, 0.08, peso(), s * 0.11);
   } else if (def.tipo === 'banco') {
     // La forma sale de `geometriaBanco`, la misma que usa el validador: ver allí qué es cada medida.
     const { ancho, alto, asiento, respaldo } = geometriaBanco(def);

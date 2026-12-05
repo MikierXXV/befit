@@ -161,6 +161,12 @@ y abrir `http://localhost:4173/#/f/sentadilla-barra` (base `/` en local). En el 
   contenido con su scroll). Tirando hacia abajo con el texto ya arriba del todo se repliega. Con eso
   desaparecen el acercamiento de cámara y los controles en una fila de la hoja a media altura.
 
+## 3d. Disco como aro (05-12, Migue) · E1c, sustituye «sin aro» de §3b
+
+- **Con la cámara de lado, el disco que queda delante del cuerpo es un aro:** solo el borde (15 % del
+  radio), opaco y naranja. El del otro lado, y las vistas de frente y tres cuartos, macizos. Vale
+  para barra y mancuernas.
+
 ## 5. Fases 2 y 3 (esbozo original; el detalle que manda está en §8)
 
 **Fase 2 · Aspecto comercial en todo el sitio + modo entreno (t-5a535e)**
