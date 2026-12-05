@@ -304,6 +304,16 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     cable.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), haciaAncla);
   };
 
+  /*
+   * Acercarse sin cambiar el encuadre: solo multiplica la distancia calculada. Va de donde está a
+   * donde se pide en lo que dure el movimiento; `pintar` corre cada fotograma, también en pausa.
+   */
+  let zoom = { desde: 1, hasta: 1, inicio: 0, dura: 0 };
+  function cercania(): number {
+    const p = zoom.dura ? Math.min(1, (performance.now() - zoom.inicio) / zoom.dura) : 1;
+    return zoom.desde + (zoom.hasta - zoom.desde) * p * (2 - p);
+  }
+
   function encuadrar(vista: Vista, ancho: number, alto: number) {
     if (!movimiento) return;
     // esq.huesos se rellena en bucle desde JS, así que TypeScript solo ve las claves fijas.
@@ -338,7 +348,13 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       ? 0.17 / tanY
       : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * (movimiento.camara.margen?.[vista] ?? 1.08) +proyectar(haciaCamara);
 
-    camara.position.copy(objetivo).addScaledVector(haciaCamara, distancia);
+    /*
+     * Al acercarse, lo ancho sigue cabiendo: en un lienzo bajo, una plancha ya llena el ancho y
+     * con la distancia × 0,85 perdía los pies y las manos por los lados.
+     */
+    const f = cercania();
+    const tope = f < 1 && !detalle ? Math.min(distancia, proyectar(derecha) / tanX * 1.03 + proyectar(haciaCamara)) : 0;
+    camara.position.copy(objetivo).addScaledVector(haciaCamara, Math.max(distancia * f, tope));
     camara.lookAt(objetivo);
     camara.updateProjectionMatrix();
   }
@@ -348,6 +364,10 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     /** Si el ejercicio tiene algún músculo que se pueda señalar en el maniquí. */
     hayTinte: hayTinte && !paraCartel,
     tintar(si: boolean) { tinte.value = si ? 1 : 0; },
+    /** Distancia de cámara × `factor` (1 = la del encuadre), en `dura` milisegundos. */
+    acercar(factor: number, dura = 0) {
+      if (factor !== zoom.hasta) zoom = { desde: cercania(), hasta: factor, inicio: performance.now(), dura };
+    },
     cargar(mov: Movimiento) {
       movimiento = mov;
       montarImplementos(mov);

@@ -112,6 +112,14 @@
   background: color-mix(in oklab, var(--accion) 88%, white);
   border-color: color-mix(in oklab, var(--accion) 88%, white);
 }
+/* En pausa, neutro: el naranja es de lo que está en marcha. El `:hover` también, que en el móvil se
+   queda pegado después del toque y el botón seguía naranja. */
+.figura .controles .reproducir[aria-pressed='true'],
+.figura .controles .reproducir[aria-pressed='true']:hover {
+  background: var(--fondo-elevado);
+  border-color: var(--borde-interactivo);
+  color: var(--texto);
+}
 /*
  * EL ICONO SE DIBUJA, NO SE ESCRIBE.
  *
@@ -197,6 +205,8 @@
    controles es alto que se le quita al maniquí. Desplegada la hoja, los controles caben en una fila:
    la velocidad sin su pastilla y las vistas en una lista. */
 @container (max-width: 44.99rem) {
+  /* Cuánto se acerca la cámara con la hoja desplegada; lo lee `figura/ficha.ts`. */
+  .ficha-fija.abierta .figura:not(.cartel) { --camara: var(--camara-hoja); }
   .ficha-fija .figura .controles .rotulo { display: none; }
   .ficha-fija.abierta .figura .controles .segmentado { flex-wrap: nowrap; padding: 0; }
   .ficha-fija.abierta .figura .controles .vistas .segmentado { display: none; }
@@ -211,9 +221,6 @@
     font: inherit;
     font-size: var(--t-pequeno);
   }
-  /* El interruptor del tinte y el rótulo del lado suben: arriba ya no están volver ni favorito. */
-  .ficha-fija.abierta .figura:not(.cartel) .controles .tinte { top: var(--e2); }
-  .ficha-fija.abierta .figura:not(.cartel) .lado-rotulo { top: var(--e3); }
 }
 
 /*
@@ -320,6 +327,7 @@
 /* La etapa en la que está el movimiento ahora. Es la única que se enciende: si se marcaran todas,
    no marcaría ninguna. */
 .figura .etapas span.activa { color: var(--texto); font-weight: var(--peso-semibold); }
+.figura .etapas.midiendo span { font-weight: var(--peso-semibold); }
 
 /* Las de los extremos no se centran sobre su marca: centradas, «ARRIBA» en t=0 se salía media
    palabra por la izquierda del lienzo. Se alinean por dentro y la marca se va a su extremo. Van por

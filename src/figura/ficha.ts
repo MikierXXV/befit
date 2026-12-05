@@ -208,12 +208,16 @@ export async function montarFigura(
   const HUECO = 8;
   function colocarEtapas(): void {
     for (const m of marcas) m.classList.remove('segunda');
+    // Todas medidas como la encendida, que va en seminegrita y es más ancha: si no, dos que cabían
+    // justas se pisaban al encenderse una.
+    filaEtapas.classList.add('midiendo');
     let finPrimera = -Infinity;
     for (const m of [...marcas].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)) {
       const r = m.getBoundingClientRect();
       if (r.left >= finPrimera + HUECO) finPrimera = r.right;
       else m.classList.add('segunda');
     }
+    filaEtapas.classList.remove('midiendo');
     filaEtapas.classList.toggle('dos-filas', marcas.some((m) => m.classList.contains('segunda')));
   }
   const observador = new ResizeObserver(colocarEtapas);
@@ -266,6 +270,26 @@ export async function montarFigura(
     }
   });
 
+  /*
+   * Con la hoja desplegada en el móvil queda poco alto: la cámara se acerca. Cuánto —y en qué
+   * disposición— lo dice el CSS (`--camara`), y la duración, los tokens.
+   */
+  const hoja = contenedor.closest<HTMLElement>('.ficha-fija');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  function ajustarCamara(): void {
+    const estilo = getComputedStyle(contenedor);
+    // El compresor de CSS puede escribir «.4s» donde el token dice «400ms».
+    const medio = estilo.getPropertyValue('--m-medio').trim();
+    const dura = quieto.matches ? 0 : parseFloat(medio) * (medio.endsWith('ms') ? 1 : 1000) || 0;
+    visor.acercar(parseFloat(estilo.getPropertyValue('--camara')) || 1, dura);
+  }
+  const alCambiar = new MutationObserver(ajustarCamara);
+  const alMedir = new ResizeObserver(ajustarCamara);
+  if (hoja && !cartel) {
+    alCambiar.observe(hoja, { attributes: true, attributeFilter: ['class'] });
+    alMedir.observe(hoja);
+  }
+
   function bucle(ahora: number): void {
     const dt = Math.min((ahora - anterior) / 1000, 0.1);
     anterior = ahora;
@@ -290,6 +314,8 @@ export async function montarFigura(
     destruir() {
       cancelAnimationFrame(animacion);
       observador.disconnect();
+      alCambiar.disconnect();
+      alMedir.disconnect();
       visor.destruir();
       contenedor.replaceChildren();
       mapaMuscular.remove();

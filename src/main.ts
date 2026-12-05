@@ -22,7 +22,6 @@ import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
 import { ICONOS } from './app/iconos';
 import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
-import { montarPanel } from './app/panel';
 import { t } from './app/textos';
 import { montarListaRutinas, montarRutina, textoObjetivo } from './app/vistas/rutinas';
 import { montarRegistro } from './app/vistas/registro';
@@ -48,6 +47,7 @@ function perezosa<M>(importar: () => Promise<M>): { traida: M | null; traer(): P
   return v;
 }
 const VISTAS = {
+  panel: perezosa(() => import('./app/panel')),
   calendario: perezosa(() => import('./app/vistas/calendario')),
   datos: perezosa(() => import('./app/vistas/datos')),
   progreso: perezosa(() => import('./app/vistas/progreso')),
@@ -400,7 +400,7 @@ function situacion(f: Ficha, ruta: Ruta): string {
   return `<p class="posicion"><span>${t('ficha.posicion').replace('{n}', String(n)).replace('{m}', String(m))}</span><span>${escapar(toca)}</span></p>`;
 }
 
-async function pintarFicha(ruta: Ruta): Promise<void> {
+async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/panel')): Promise<void> {
   const f = fichaPorId(ruta.id!);
   if (!f) { irA({ vista: 'catalogo', filtros: {} }); return; }
   const grupo = grupoPorId(f.grupo_id);
@@ -718,7 +718,8 @@ function conVista<M>(vista: { traida: M | null; traer(): Promise<M> }, mio: numb
 function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
 
   if (ruta.vista === 'ficha') {
-    void pintarFicha(ruta);
+    // La hoja llega antes de pintar: con la ficha puesta y sin ella, el primer toque se perdía.
+    return conVista(VISTAS.panel, mio, (m) => void pintarFicha(ruta, m));
   } else if (ruta.vista === 'hoy') {
     return conVista(VISTAS.hoy, mio, ({ fechaDeHoy, montarHoy }) => {
       ponerPortada(t('hoy.titulo'), fechaDeHoy());

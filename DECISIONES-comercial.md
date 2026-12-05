@@ -248,8 +248,9 @@ primera y sola**: todas las demás tocan `main.ts` o necesitan el margen.
 **E1 · Ficha: ajustes de la demo.** (a) Web: panel lateral recogido al entrar, se abre con la flecha
 o con scroll hacia abajo sobre la ficha (un `wheel`/`scroll` con umbral, sin secuestrar el scroll de
 la página cuando ya está abierto) y se recoge con la flecha; estado en `sessionStorage` con
-try/catch, no en los datos del visitante. (b) Móvil: con la hoja desplegada se ocultan «Volver» y la
-estrella (siguen en el DOM, `hidden`/`inert`, y vuelven al plegar), y la cámara se acerca: el visor
+try/catch, no en los datos del visitante. (b) Móvil: «Volver» y la estrella quedan SIEMPRE visibles y
+pulsables (≥ 44 px), también con la hoja desplegada, sin taparse con la hoja (ocultarlas dejaba al
+móvil sin salida); y con la hoja desplegada la cámara se acerca: el visor
 expone `acercar(factor)` (distancia de cámara × factor, 1 = la de hoy; ~0,85 desplegada) que la
 ficha llama al cambiar de altura; animado con la duración de movimiento de los tokens y sin animar
 con `prefers-reduced-motion`. (c) En pausa el botón de reproducir deja de ser naranja (neutro del

@@ -663,6 +663,12 @@ body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--
 .ficha-fija .escena { position: relative; display: flex; flex-direction: column; min-height: 0; }
 .ficha-fija .acciones { position: absolute; z-index: 1; inset: var(--e2) var(--e2) auto; margin: 0; pointer-events: none; }
 .ficha-fija .acciones > * { pointer-events: auto; }
+/* En estrecho, volver es solo la flecha: con la palabra tapaba la barra y las manos. La palabra se
+   queda, a tamaño cero, como nombre del enlace. */
+@container (max-width: 44.99rem) {
+  .ficha-fija .acciones .boton { justify-content: center; gap: 0; width: 44px; min-height: 44px; padding: 0; border-radius: var(--radio-pildora); font-size: 0; }
+  .ficha-fija .acciones .boton .icono { font-size: var(--t-medio); }
+}
 .ficha-fija .figura { flex: 1; margin: 0; }
 .ficha-fija .figura:empty { border-radius: var(--radio-grande); background: var(--escena-fondo-borde); }
 /* `?cartel`: la pieza vuelve a medirse por su proporción y no lleva nada encima, o el cartel del
@@ -713,10 +719,6 @@ body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--
   padding-block: var(--e3) calc(var(--e4) + env(safe-area-inset-bottom, 0px));
 }
 .ficha-fija:not(.abierta) .cuerpo { display: none; }
-/* Con la hoja desplegada en estrecho, la escena es tan baja que volver y favorito tapaban la barra. */
-@container (max-width: 44.99rem) {
-  .ficha-fija.abierta .acciones { display: none; }
-}
 .ficha-fija .cuerpo .pie { margin-block: var(--e8) 0; }
 .ficha-fija .musculos-ranura { margin-bottom: var(--e8); }
 
