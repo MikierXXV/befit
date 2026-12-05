@@ -166,6 +166,9 @@ y abrir `http://localhost:4173/#/f/sentadilla-barra` (base `/` en local). En el 
 - **Con la cámara de lado, el disco que queda delante del cuerpo es un aro:** solo el borde (15 % del
   radio), opaco y naranja. El del otro lado, y las vistas de frente y tres cuartos, macizos. Vale
   para barra y mancuernas.
+- **E1d (05-12):** con algún aro delante, el disco del otro lado no se pinta (sin ninguno, se queda);
+  el aro mide como mínimo 22 mm (la mancuerna se leía como un hilo); y de lado el encuadre cuenta la
+  altura de los discos, así que se aleja lo justo cuando van por encima del cuerpo (press de banca).
 
 ## 5. Fases 2 y 3 (esbozo original; el detalle que manda está en §8)
 

@@ -48,6 +48,8 @@ export interface Movimiento {
 const PROPIO = { difuso: 0.35, emisivo: 0.72 };
 /** Ancho del aro de un disco hueco, en partes de su radio. */
 const ARO = 0.15;
+/** Y lo mínimo, en metros: el 15 % del disco de una mancuerna son 9 mm y no se leía como disco. */
+const ARO_MINIMO = 0.022;
 /** A partir de este coseno la cámara mira de lado, y el disco de canto a ella: tapa lo de detrás. */
 const DE_LADO = 0.85;
 /** Opacidad de la sombra: la de una barra con discos, entera, pesaba más que el maniquí. */
@@ -206,8 +208,11 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
    */
   let centro = new THREE.Vector3(0, 0.9, 0);
   let medio = new THREE.Vector3(0.5, 0.9, 0.5);
+  /* Lo más alto y lo más cercano a la cámara lateral (−X) que llega un disco en el ciclo. */
+  let discos = new THREE.Box3();
   function medirCiclo(mov: Movimiento) {
     const caja = new THREE.Box3();
+    discos = new THREE.Box3();
     /*
      * El cartel de un movimiento que cruza mucho espacio se encuadra solo por su fase. El turkish
      * get-up va de tumbado a de pie con la kettlebell arriba: encuadrado por el ciclo entero, el
@@ -222,6 +227,10 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     for (const f of fases) {
       posar(f);
       modelo.updateMatrixWorld(true);
+      implementos.updateMatrixWorld(true);
+      implementos.traverse((o) => {
+        if (o.userData.disco) discos.expandByObject(o);
+      });
       modelo.traverse((o) => {
         if (!(o instanceof THREE.SkinnedMesh)) return;
         o.computeBoundingBox();
@@ -252,7 +261,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
    * Lo que se interpone se quita de en medio. De perfil, un disco de 45 cm tapa justo el tronco y las
    * caderas. El metal y el acolchado se velan; el material de entreno va siempre opaco: translúcido
    * parecía un halo, y sin pintarlo la barra se quedaba sin disco. Un disco que se interpone, con la
-   * cámara de lado, se queda en su borde (aro) y por el centro se ven las manos y el apoyo.
+   * cámara de lado, se queda en su borde (aro) y por el centro se ven las manos y el apoyo; y entonces
+   * el del otro lado no se pinta, que asomando por el hueco parecía un disco doble. Sin ningún aro
+   * delante (un remo a una mano con el otro brazo) el de atrás se queda.
    */
   const torax = esq.huesos.columna[2];
   function despejar() {
@@ -260,14 +271,22 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     const mirada = camara.getWorldDirection(new THREE.Vector3());
     const deLado = Math.abs(mirada.x) > DE_LADO;
     const delanteDe = (o: THREE.Object3D) => camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
+    const deCanto = (o: THREE.Object3D) => {
+      const eje = new THREE.Vector3(1, 0, 0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));
+      return deLado && Math.abs(eje.dot(mirada)) > DE_LADO;
+    };
+    let hayAro = false;
+    implementos.traverse((o) => {
+      if (o.userData.disco && deCanto(o) && delanteDe(o)) hayAro = true;
+    });
     implementos.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       if (o.userData.disco) {
-        const eje = new THREE.Vector3(1, 0, 0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));
-        const hueco = deLado && Math.abs(eje.dot(mirada)) > DE_LADO && delanteDe(o);
-        o.visible = !hueco;
+        const canto = deCanto(o);
+        const delante = delanteDe(o);
+        o.visible = !(canto && (delante || hayAro));
         const aro = o.userData.aro as THREE.Object3D | undefined;
-        if (aro) aro.visible = hueco;
+        if (aro) aro.visible = canto && delante;
         return;
       }
       if (!o.userData.despejable) return;
@@ -350,7 +369,15 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       ? 0.17 / tanY
       : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * (movimiento.camara.margen?.[vista] ?? 1.08) +proyectar(haciaCamara);
 
-    camara.position.copy(objetivo).addScaledVector(haciaCamara, distancia);
+    /*
+     * De lado, los discos de una barra quedan fuera de la caja (no cuenta, por sus 2,2 m) y por
+     * delante del cuerpo: en el press de banca el aro rozaba el borde de arriba, bajo los botones.
+     */
+    const paraDiscos = vista === 'lateral' && !discos.isEmpty()
+      ? ((discos.max.y - objetivo.y) * 1.2) / tanY + objetivo.x - discos.min.x
+      : 0;
+
+    camara.position.copy(objetivo).addScaledVector(haciaCamara, Math.max(distancia, paraDiscos));
     camara.lookAt(objetivo);
     camara.updateProjectionMatrix();
   }
@@ -411,7 +438,7 @@ function disco(g: THREE.Group, radio: number, largo: number, mat: THREE.Material
   if (!conAro) return;
   // El perfil del aro, un rectángulo, girado alrededor del eje; sin índices, para que los cantos
   // queden vivos y no redondeados por el sombreado.
-  const [dentro, medio] = [radio * (1 - ARO), largo / 2];
+  const [dentro, medio] = [radio - Math.max(radio * ARO, ARO_MINIMO), largo / 2];
   const perfil = [[dentro, -medio], [radio, -medio], [radio, medio], [dentro, medio], [dentro, -medio]];
   const geo = new THREE.LatheGeometry(perfil.map(([r, y]) => new THREE.Vector2(r, y)), 48).toNonIndexed();
   geo.computeVertexNormals();
