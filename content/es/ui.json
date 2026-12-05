@@ -329,6 +329,7 @@
       "una": "{n} ejercicio",
       "varias": "{n} ejercicios"
     },
+    "minutos": { "una": "{n} min", "varias": "{n} min" },
     "por_semana": {
       "una": "{n} día por semana",
       "varias": "{n} días por semana"

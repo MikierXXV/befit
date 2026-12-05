@@ -8,7 +8,8 @@ import { buscarRutina, guardarCompartida, guardarRutina } from '../mis-rutinas';
 import { deEnlace, LIMITES, type Rutina } from '../rutinas.js';
 import { enlace, irA } from '../rutas';
 import { t } from '../textos';
-import { dias, escapar } from './rutinas';
+import { escapar } from './rutinas';
+import { dias } from './rutinas-lista';
 
 /* --------------------------------------------------------------- compartida -- */
 

@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { aEnlace, claveRango, copiarRutina, deEnlace, normalizarObjetivo, normalizarPlan, normalizarRutina, progreso } from '../src/app/rutinas.js';
+import { aEnlace, claveRango, copiarRutina, deEnlace, normalizarObjetivo, normalizarPlan, normalizarRutina, progreso, resumenDia } from '../src/app/rutinas.js';
 
 const o = (ejercicio, series = 3, min = 8, max = 12) => ({ ejercicio, series, min, max });
 const rutina = { id: 'r1', nombre: 'Torso y pierna', dias: [{ nombre: 'Torso A', ejercicios: [o('press-banca', 3, 6, 10), o('remo-barra')] }, { nombre: 'Pierna A', ejercicios: [o('plancha-lateral', 3, 20, 40)] }] };
@@ -94,4 +94,27 @@ test('un ejercicio por lado dice «por lado» en su rango, y la clave existe en 
     const ui = JSON.parse(readFileSync(new URL(`../content/${idioma}/ui.json`, import.meta.url), 'utf8'));
     for (const clave of ['rango_reps', 'rango_tiempo', 'rango_reps_lado', 'rango_tiempo_lado']) assert.ok(ui.rutinas[clave], `${idioma}: rutinas.${clave}`);
   }
+});
+
+const fichas = {
+  press: { medida: 'repeticiones', material: ['barra', 'banco'], descanso: 120 },
+  remo: { material: ['barra'], descanso: 90 },
+  plancha: { medida: 'tiempo', material: ['ninguno'], descanso: 60 },
+};
+const de = (id) => fichas[id];
+
+test('resumen de un día de repeticiones: series al máximo, descansos entre ellas y el cambio', () => {
+  // press: 3×30 + 2×120 + 30 = 360 s; remo: 3×36 + 2×90 + 30 = 318 s; 678 s → 11 min
+  const r = resumenDia({ ejercicios: [o('press', 3, 6, 10), o('remo')] }, de);
+  assert.deepEqual(r, { minutos: 11, ejercicios: 2, material: ['barra', 'banco'] });
+});
+
+test('resumen de un día por tiempo: los segundos son el trabajo y «ninguno» no es material', () => {
+  // 4×45 + 3×60 + 30 = 390 s → 7 min (6,5 redondea arriba)
+  assert.deepEqual(resumenDia({ ejercicios: [o('plancha', 4, 30, 45)] }, de), { minutos: 7, ejercicios: 1, material: [] });
+});
+
+test('una ficha que ya no existe cuenta sin material y con 90 s de descanso', () => {
+  // 2×36 + 90 + 30 = 192 s → 3 min
+  assert.deepEqual(resumenDia({ ejercicios: [o('borrada', 2, 8, 12)] }, de), { minutos: 3, ejercicios: 1, material: [] });
 });

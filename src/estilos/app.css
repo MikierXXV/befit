@@ -1614,3 +1614,52 @@ body.con-descanso { padding-bottom: 7.5rem; }
 
 .precauciones ul { margin: 0; padding-left: var(--e6); }
 .precauciones li + li { margin-top: var(--e1); }
+
+/* ------------------------------------------- póster: rutinas, Hoy, Progreso y Tus datos -- */
+
+/* Titular póster al carril izquierdo, donde empieza la columna de estas vistas. El catálogo y
+   favoritos conservan el suyo. */
+.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) { padding-block: var(--e8) 0; }
+.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) h1 {
+  font-family: var(--fuente-texto);
+  font-style: normal;
+  font-weight: var(--poster-peso);
+  font-size: var(--poster-portada);
+  line-height: var(--poster-interlineado);
+  text-transform: uppercase;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.portada:has(+ #app > :is(.rutinas, .hoy, .progreso, .tus-datos)) p { margin-inline: 0; text-align: left; }
+
+:is(.rutinas, .progreso, .tus-datos) h2 {
+  font-weight: var(--poster-peso);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
+}
+.tarjetas-rutina .nombre {
+  font-size: var(--t-medio);
+  font-weight: var(--poster-peso);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.portada-rutina { margin: 0; font-size: var(--t-pequeno); font-weight: var(--peso-semibold); font-variant-numeric: tabular-nums; }
+.rutinas > .portada-rutina { margin-bottom: var(--e4); font-size: var(--t-base); }
+.dia-cabeza .portada-rutina { order: 1; flex-basis: 100%; }
+.plan .portada-rutina { flex-basis: 100%; }
+
+/* Una tarjeta por bloque, la misma que la de las rutinas. */
+:is(section.dia, .progreso > section, .tus-datos section, .plan) {
+  padding: var(--e4);
+  border: 1px solid var(--separador);
+  border-radius: var(--radio-grande);
+  background: var(--fondo-elevado);
+}
+/* El calendario de actividad mide 380 px: dentro de la tarjeta va hasta sus bordes, o se salía de un
+   móvil de 400. Más estrecho aún, se desplaza dentro de su caja, como antes. */
+.progreso > section { padding-inline: var(--e3); }
+.progreso > section > .tabla-desplazable:has(.calendario) { margin-inline: calc(var(--e3) * -1); }
+/* En la tarjeta del plan, «dejar el plan» empieza donde el texto, también cuando baja de línea. */
+.plan .boton.plano { padding-inline: 0; }

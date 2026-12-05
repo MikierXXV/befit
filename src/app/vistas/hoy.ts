@@ -20,6 +20,7 @@ import { progreso } from '../rutinas.js';
 import { enlace, irA } from '../rutas';
 import { t } from '../textos';
 import { conectarElegir, elegirEjercicio } from './elegir-ejercicio';
+import { portada } from './portada-rutina';
 import { montarRegistro } from './registro';
 import { textoObjetivo, textoRango } from './rutinas';
 
@@ -98,6 +99,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
         <div class="plan">
           <p><span class="rutina">${escapar(plan.rutina.nombre)}</span> · <strong>${escapar(plan.nombreDia)}</strong></p>
           <button type="button" class="boton plano" data-dejar-plan>${t('hoy.dejar_plan')}</button>
+          ${portada([plan], 'p')}
         </div>` : ''}
       ${series.length ? `
         <dl class="datos">

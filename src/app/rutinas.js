@@ -172,3 +172,30 @@ export function deEnlace(texto, id) {
     }),
   });
 }
+
+/** Segundos que se cuentan por repetición, y por el cambio de un ejercicio al siguiente. */
+const SEGUNDOS_REP = 3;
+const SEGUNDOS_CAMBIO = 30;
+
+/**
+ * Lo que pide un día antes de empezarlo: minutos, ejercicios y material.
+ *
+ * Los minutos son una estimación por arriba: cada serie al máximo del rango, el descanso entre series
+ * y el cambio. El material es la unión del de las fichas, en el orden en que va a hacer falta.
+ *
+ * @param {{ ejercicios: Objetivo[] }} dia
+ * @param {(id: string) => ({ medida?: string, material?: string[], descanso?: number } | undefined)} fichaPorId
+ *   La ficha con el descanso ya resuelto. Una que ya no existe cuenta como de repeticiones y sin material.
+ * @returns {{ minutos: number, ejercicios: number, material: string[] }}
+ */
+export function resumenDia(dia, fichaPorId) {
+  let segundos = 0;
+  const material = new Set();
+  for (const o of dia.ejercicios) {
+    const f = fichaPorId(o.ejercicio);
+    const trabajo = f?.medida === 'tiempo' ? o.max : o.max * SEGUNDOS_REP;
+    segundos += o.series * trabajo + (o.series - 1) * (f?.descanso ?? 90) + SEGUNDOS_CAMBIO;
+    for (const m of f?.material ?? []) if (m !== 'ninguno') material.add(m);
+  }
+  return { minutos: Math.round(segundos / 60), ejercicios: dia.ejercicios.length, material: [...material] };
+}

@@ -23,7 +23,7 @@ import { ICONOS } from './app/iconos';
 import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
 import { t } from './app/textos';
-import { montarListaRutinas, montarRutina, textoObjetivo } from './app/vistas/rutinas';
+import { textoObjetivo } from './app/vistas/rutinas';
 import { montarRegistro } from './app/vistas/registro';
 
 const cargarFigura = Object.values(
@@ -52,6 +52,7 @@ const VISTAS = {
   datos: perezosa(() => import('./app/vistas/datos')),
   progreso: perezosa(() => import('./app/vistas/progreso')),
   editor: perezosa(() => import('./app/vistas/rutinas-editor')),
+  rutinas: perezosa(() => import('./app/vistas/rutinas-lista')),
   hoy: perezosa(() => import('./app/vistas/hoy')),
 };
 
@@ -739,9 +740,11 @@ function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
       montarCalendario(sitio.querySelector<HTMLElement>('.agenda')!, ruta);
     });
   } else if (ruta.vista === 'rutinas') {
-    ponerPortada(t('rutinas.titulo'), t('rutinas.entradilla'));
-    sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
-    montarListaRutinas(sitio.querySelector<HTMLElement>('.rutinas')!);
+    return conVista(VISTAS.rutinas, mio, ({ montarListaRutinas }) => {
+      ponerPortada(t('rutinas.titulo'), t('rutinas.entradilla'));
+      sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
+      montarListaRutinas(sitio.querySelector<HTMLElement>('.rutinas')!);
+    });
   } else if (ruta.vista === 'rutina') {
     const pintarRutina = (montar: (el: HTMLElement) => { titulo: string; entradilla?: string } | null): void => {
       sitio.innerHTML = `<div class="rutinas"></div>${aviso()}`;
@@ -754,7 +757,7 @@ function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
       );
     };
     if (ruta.compartida === undefined && !ruta.editar) {
-      pintarRutina((el) => montarRutina(el, ruta.id ?? ''));
+      return conVista(VISTAS.rutinas, mio, ({ montarRutina }) => pintarRutina((el) => montarRutina(el, ruta.id ?? '')));
     } else {
       return conVista(VISTAS.editor, mio, ({ montarCompartida, montarEditor }) => pintarRutina((el) => (
         ruta.compartida !== undefined ? montarCompartida(el, ruta.compartida) : montarEditor(el, ruta.id ?? '')
