@@ -60,6 +60,7 @@ const VISTAS = {
  * app en cada navegación; la portada NO se toca, solo se le cambia el texto. Ver index.html.
  */
 const cabeceraEl = document.querySelector<HTMLElement>('#cabecera')!;
+const inferiorEl = document.querySelector<HTMLElement>('#inferior')!;
 const portadaEl = document.querySelector<HTMLElement>('.portada')!;
 const sitio = document.querySelector<HTMLElement>('#app')!;
 let vivo: { destruir(): void } | null = null;
@@ -578,8 +579,8 @@ function cabecera(ruta: Ruta): string {
       <div>
       <a class="marca" href="${enlace({ vista: 'catalogo', filtros: {} })}" aria-label="befit"><span class="marca-texto">befit</span></a>
       <nav aria-label="${t('ui.navegacion')}">
-        <a href="${enlace({ vista: 'hoy', filtros: {} })}" ${actual(ruta.vista === 'hoy')}>${t('hoy.titulo')}</a>
-        <a href="${enlace({ vista: 'rutinas', filtros: {} })}" ${actual(ruta.vista === 'rutinas' || ruta.vista === 'rutina')}>${t('rutinas.titulo')}</a>
+        <a class="solo-ancho" href="${enlace({ vista: 'hoy', filtros: {} })}" ${actual(ruta.vista === 'hoy')}>${t('hoy.titulo')}</a>
+        <a class="solo-ancho" href="${enlace({ vista: 'rutinas', filtros: {} })}" ${actual(ruta.vista === 'rutinas' || ruta.vista === 'rutina')}>${t('rutinas.titulo')}</a>
         <a class="solo-amplio" href="${enlace({ vista: 'calendario', filtros: {} })}" ${actual(ruta.vista === 'calendario')}>${t('calendario.titulo')}</a>
         <a class="solo-amplio" href="${enlace({ vista: 'progreso', filtros: {} })}" ${actual(ruta.vista === 'progreso')}>${t('progreso.titulo')}</a>
         <!--
@@ -587,7 +588,7 @@ function cabecera(ruta: Ruta): string {
           la palabra se quita del todo en vez de esconderla recortada: recortada seguía ocupando su
           sitio y dejaba la estrella 27 px descentrada en su botón.
         -->
-        <a href="${enlace({ vista: 'favoritos', filtros: {} })}" ${actual(ruta.vista === 'favoritos')}
+        <a class="solo-ancho" href="${enlace({ vista: 'favoritos', filtros: {} })}" ${actual(ruta.vista === 'favoritos')}
            aria-label="${t('favoritos.titulo')}${favoritos().length ? ` (${favoritos().length})` : ''}">
           <span class="icono" aria-hidden="true">★</span><span class="texto-nav">${t('favoritos.titulo')}</span>
           ${favoritos().length ? `<span class="insignia">${favoritos().length}</span>` : ''}
@@ -614,6 +615,25 @@ function cabecera(ruta: Ruta): string {
         </ul>
       </div>
     </header>`;
+}
+
+/*
+ * LA BARRA INFERIOR, solo bajo 720 px (el CSS la esconde por encima): los destinos que se usan de pie
+ * en el gimnasio, al alcance del pulgar. Es un elemento propio y no un hijo de `.barra`: ese lleva
+ * `backdrop-filter`, y un hijo `fixed` de un elemento con filtro se fija a él, no a la ventana.
+ */
+function inferior(ruta: Ruta): string {
+  const destinos: { vista: Ruta['vista']; activa: boolean; icono: keyof typeof ICONOS; texto: string }[] = [
+    { vista: 'hoy', activa: ruta.vista === 'hoy', icono: 'hoy', texto: t('hoy.titulo') },
+    { vista: 'rutinas', activa: ruta.vista === 'rutinas' || ruta.vista === 'rutina', icono: 'rutinas', texto: t('rutinas.titulo') },
+    { vista: 'catalogo', activa: ruta.vista === 'catalogo' || ruta.vista === 'ficha', icono: 'catalogo', texto: t('ui.ejercicios') },
+    { vista: 'progreso', activa: ruta.vista === 'progreso', icono: 'progreso', texto: t('progreso.titulo') },
+    { vista: 'favoritos', activa: ruta.vista === 'favoritos', icono: 'favorito', texto: t('favoritos.titulo') },
+  ];
+  return `<nav class="barra-inferior" aria-label="${t('ui.navegacion_inferior')}">
+    ${destinos.map((d) => `<a href="${enlace({ vista: d.vista, filtros: {} })}" ${d.activa ? 'aria-current="page"' : ''}>
+      ${ICONOS[d.icono]}<span>${d.texto}</span></a>`).join('')}
+  </nav>`;
 }
 
 /**
@@ -706,6 +726,7 @@ function pintar(): void {
   // Se guarda dónde estaba la página que se deja, antes de repintar encima.
   if (pintada && claveAnterior && claveDe(ruta) !== claveAnterior) posiciones.set(claveAnterior, scrollY);
   cabeceraEl.innerHTML = cabecera(ruta);
+  inferiorEl.innerHTML = inferior(ruta);
   vivo?.destruir();
   vivo = null;
   const mio = ++turno;
@@ -880,7 +901,7 @@ if (revisar && cargarHoja) {
    * favoritos seguía diciendo 3 después de borrarlo todo en «Tus datos», porque esa pantalla no
    * repinta la cabecera y hasta cambiar de ruta nadie lo hacía.
    */
-  suscribir(() => { cabeceraEl.innerHTML = cabecera(rutaActual()); });
+  suscribir(() => { cabeceraEl.innerHTML = cabecera(rutaActual()); inferiorEl.innerHTML = inferior(rutaActual()); });
   pintar();
 }
 

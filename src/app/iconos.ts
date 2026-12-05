@@ -13,6 +13,14 @@ const svg = (trazos: string): string =>
   `<svg class="icono-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${trazos}</svg>`;
 
 export const ICONOS = {
+  /** Un círculo con una marca dentro: el plan de hoy, lo que toca hacer. */
+  hoy: svg('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
+  /** Una lista con viñetas: las rutinas. */
+  rutinas: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'),
+  /** Una rejilla de cuatro cuadros: el catálogo de ejercicios. */
+  catalogo: svg('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+  /** Una estrella: favoritos. */
+  favorito: svg('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>'),
   /** Una hoja con la esquina doblada y dos renglones: los datos, como un documento que se guarda. */
   documento: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>'),
   /** Un globo con meridiano y ecuador: el idioma. */

@@ -16,6 +16,9 @@
      el cajón del móvil, y tres números sueltos se desincronizan a la primera corrección. */
   --ancho-filtros: 16rem;
   --alto-barra: 3.75rem;
+  /* La barra inferior del móvil (sin la zona segura): la usan su alto, el hueco del contenido y la
+     barra del descanso, que se apila encima. */
+  --alto-barra-inferior: 4rem;
   --ancho-pagina: 72rem;
 }
 
@@ -1667,3 +1670,57 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .progreso > section > .tabla-desplazable:has(.calendario) { margin-inline: calc(var(--e3) * -1); }
 /* En la tarjeta del plan, «dejar el plan» empieza donde el texto, también cuando baja de línea. */
 .plan .boton.plano { padding-inline: 0; }
+
+/* ------------------------------------------------------------ barra inferior -- */
+
+/*
+ * Bajo 720 px la navegación de entrenar baja al pulgar. Por encima no existe: en la web nada cambia.
+ * Arriba solo quedan la marca y el menú (`solo-ancho` se esconde).
+ */
+.barra-inferior { display: none; }
+@media (max-width: 44.99rem) {
+  .barra .solo-ancho { display: none; }
+
+  .barra-inferior {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 15;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--separador);
+    background: var(--fondo-elevado);
+  }
+  .barra-inferior a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--e1);
+    color: var(--texto-secundario);
+    font-size: var(--t-micro);
+    text-decoration: none;
+  }
+  .barra-inferior a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barra-inferior a[aria-current='page'] { color: var(--texto); font-weight: var(--peso-semibold); }
+  .barra-inferior a[aria-current='page'] .icono-svg { color: var(--accion); }
+
+  /* El hueco que ocupa la barra, para que no tape el pie ni lo último de cada lista. */
+  #sitio { padding-bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px) + var(--e3)); }
+
+  /* La barra del descanso se apila encima de la barra inferior, nunca debajo. */
+  .descanso { bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--e2); }
+
+  /* Las acciones, a un pulgar: todas a 48 px, porque dos botones de la misma fila no pueden medir distinto. */
+  .boton.boton, .chips > *, .ejercicios-hoy a { min-height: 48px; }
+  .ficha-fija .acciones .boton { width: 48px; min-height: 48px; }
+
+  /* En la ficha manda la hoja: la barra se oculta y el descanso vuelve al borde. */
+  body:has(.ficha-fija) .barra-inferior { display: none; }
+  body:has(.ficha-fija) #sitio { padding-bottom: 0; }
+  body:has(.ficha-fija) .descanso { bottom: 0; padding-bottom: calc(var(--e3) + env(safe-area-inset-bottom, 0px)); }
+}
