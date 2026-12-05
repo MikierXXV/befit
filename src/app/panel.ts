@@ -6,6 +6,8 @@
 
 /** Píxeles de arrastre a partir de los cuales es un gesto y no un dedo que tiembla. */
 const GESTO = 40;
+/** El mismo, tirando desde el texto para replegar la hoja. */
+const GESTO_TEXTO = 70;
 /** Recorrido de rueda, en píxeles, para traer el panel: un roce del panel táctil no basta. */
 const RUEDA = 60;
 /** Si la columna lateral se dejó abierta. De la sesión, no de los datos del visitante. */
@@ -19,7 +21,11 @@ export function montarPanel(ficha: HTMLElement): void {
   const cuerpo = hoja.querySelector<HTMLElement>('.cuerpo')!;
   const lateral = () => getComputedStyle(asa).getPropertyValue('--lateral').trim() === '1';
   const abierta = () => (lateral() ? !ficha.classList.contains('recogida') : ficha.classList.contains('abierta'));
-  const anunciar = () => asa.setAttribute('aria-expanded', String(abierta()));
+  // `llena`: desplegada en estrecho, la hoja es toda la pantalla (`estilos/app.css`).
+  const anunciar = () => {
+    asa.setAttribute('aria-expanded', String(abierta()));
+    ficha.classList.toggle('llena', abierta() && !lateral());
+  };
   const poner = (si: boolean) => {
     if (lateral()) { ficha.classList.toggle('recogida', !si); recordar(si); }
     else ficha.classList.toggle('abierta', si);
@@ -46,16 +52,27 @@ export function montarPanel(ficha: HTMLElement): void {
     if (bajado >= RUEDA) { bajado = 0; poner(true); }
   }, { passive: true });
 
-  let desde: { y: number; arriba: boolean } | null = null;
+  /*
+   * El gesto, como en las hojas de los mapas: subiendo se despliega; bajando se repliega, pero desde
+   * el texto solo si YA estaba arriba del todo al poner el dedo. Con el texto a medio leer (o aún con
+   * la inercia), bajar el dedo es volver al principio y ahí se queda: sin rebotes.
+   */
+  let desde: { x: number; y: number; texto: boolean; arriba: boolean } | null = null;
   hoja.addEventListener('touchstart', (e) => {
-    // Con el texto a medio leer, bajar el dedo es volver arriba, no cerrar la hoja.
-    desde = e.touches.length === 1 ? { y: e.touches[0]!.clientY, arriba: !cuerpo.contains(e.target as Node) || cuerpo.scrollTop <= 0 } : null;
+    const texto = cuerpo.contains(e.target as Node);
+    desde = e.touches.length === 1
+      ? { x: e.touches[0]!.clientX, y: e.touches[0]!.clientY, texto, arriba: !texto || cuerpo.scrollTop <= 0 }
+      : null;
   }, { passive: true });
+  hoja.addEventListener('touchcancel', () => { desde = null; }, { passive: true });
   hoja.addEventListener('touchend', (e) => {
     if (!desde || lateral()) return;
+    const dx = e.changedTouches[0]!.clientX - desde.x;
     const dy = e.changedTouches[0]!.clientY - desde.y;
-    if (dy < -GESTO && !abierta()) poner(true);
-    else if (dy > GESTO && abierta() && desde.arriba) poner(false);
+    const vertical = Math.abs(dy) > Math.abs(dx);
+    if (vertical && dy < -GESTO && !abierta()) poner(true);
+    // Desde el texto pide más recorrido: un dedo que solo recoloca la lectura no cierra nada.
+    else if (vertical && dy > (desde.texto ? GESTO_TEXTO : GESTO) && abierta() && desde.arriba && cuerpo.scrollTop <= 0) poner(false);
     desde = null;
   }, { passive: true });
 }

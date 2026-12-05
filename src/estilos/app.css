@@ -659,7 +659,20 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 }
 /* Con la barra del descanso puesta, la hoja acaba encima de ella y no debajo. */
 body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 7.5rem); }
-.ficha-fija.abierta { grid-template-rows: minmax(0, 1fr) var(--panel-desplegado); }
+/*
+ * EN ESTRECHO, LA HOJA DESPLEGADA ES TODA LA PANTALLA (`llena` lo pone `app/panel.ts`): a media
+ * altura se leía por una rendija. La cabecera del sitio se aparta, y la hoja se monta encima de la
+ * escena sin cambiarle el tamaño, para que al replegar el maniquí ya esté ahí. Volver y la estrella
+ * quedan arriba, a los lados de la flecha. Sin `position: fixed`: `.ficha` es un contenedor de
+ * consultas y hay navegadores donde lo fijo se queda encerrado dentro.
+ */
+body:has(.ficha-fija.llena) #cabecera { display: none; }
+.ficha:has(.ficha-fija.llena) { padding-block: 0; }
+.ficha-fija.llena { position: relative; height: 100vh; height: 100dvh; min-height: 0; }
+body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
+.ficha-fija.llena .hoja { position: absolute; z-index: 2; inset: 0; border: 0; border-radius: 0; padding-top: calc(var(--e2) + env(safe-area-inset-top, 0px)); }
+.ficha-fija.llena .acciones { z-index: 3; top: calc(var(--e2) + env(safe-area-inset-top, 0px)); }
+.ficha-fija.llena .figura { visibility: hidden; }
 .ficha-fija .escena { position: relative; display: flex; flex-direction: column; min-height: 0; }
 .ficha-fija .acciones { position: absolute; z-index: 1; inset: var(--e2) var(--e2) auto; margin: 0; pointer-events: none; }
 .ficha-fija .acciones > * { pointer-events: auto; }

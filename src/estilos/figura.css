@@ -200,27 +200,10 @@
   color: var(--texto);
   border-color: var(--accion);
 }
-.figura .controles .vista-lista { display: none; }
 /* En estrecho, los rótulos de los grupos se van (el nombre sigue en su aria-label): cada fila de
-   controles es alto que se le quita al maniquí. Desplegada la hoja, los controles caben en una fila:
-   la velocidad sin su pastilla y las vistas en una lista. */
+   controles es alto que se le quita al maniquí. */
 @container (max-width: 44.99rem) {
-  /* Cuánto se acerca la cámara con la hoja desplegada; lo lee `figura/ficha.ts`. */
-  .ficha-fija.abierta .figura:not(.cartel) { --camara: var(--camara-hoja); }
   .ficha-fija .figura .controles .rotulo { display: none; }
-  .ficha-fija.abierta .figura .controles .segmentado { flex-wrap: nowrap; padding: 0; }
-  .ficha-fija.abierta .figura .controles .vistas .segmentado { display: none; }
-  .ficha-fija.abierta .figura .controles .vista-lista {
-    display: block;
-    min-height: 44px;
-    padding: 0 var(--e3);
-    border: 1px solid var(--separador);
-    border-radius: var(--radio-pildora);
-    background: var(--fondo-elevado);
-    color: var(--texto);
-    font: inherit;
-    font-size: var(--t-pequeno);
-  }
 }
 
 /*

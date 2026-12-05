@@ -246,22 +246,17 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
 
   /**
    * Lo que se interpone se quita de en medio. De perfil, un disco de 45 cm tapa justo el tronco y las
-   * caderas: en la hoja lateral de la sentadilla no se veía nada del movimiento. El material de
-   * entreno no se deja a medias —translúcido, el disco naranja parecía un halo o un fallo—: no se
-   * pinta (sigue dando sombra) y queda el del otro lado. El resto, metal y acolchado, se vela.
+   * caderas. El metal y el acolchado se velan; el material de entreno NO se toca: va siempre opaco,
+   * en todas las vistas. Translúcido parecía un halo, y sin pintarlo la barra se quedaba sin disco.
    */
   const torax = esq.huesos.columna[2];
   function despejar() {
     const referencia = camara.position.distanceTo(torax.getWorldPosition(new THREE.Vector3())) - 0.1;
     implementos.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || !o.userData.despejable) return;
-      const delante = camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
       const m = o.material as THREE.MeshStandardMaterial;
-      if (m.userData.entreno) {
-        m.colorWrite = !delante;
-        m.depthWrite = !delante;
-        return;
-      }
+      if (m.userData.entreno) return;
+      const delante = camara.position.distanceTo(o.getWorldPosition(new THREE.Vector3())) < referencia;
       // Cambiar `transparent` cambia el programa de sombreado, y three.js no se entera solo: sin
       // needsUpdate, la primera versión dejaba las piezas opacas en todas las viñetas laterales.
       if (m.transparent !== delante) m.needsUpdate = true;
@@ -304,16 +299,6 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     cable.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), haciaAncla);
   };
 
-  /*
-   * Acercarse sin cambiar el encuadre: solo multiplica la distancia calculada. Va de donde está a
-   * donde se pide en lo que dure el movimiento; `pintar` corre cada fotograma, también en pausa.
-   */
-  let zoom = { desde: 1, hasta: 1, inicio: 0, dura: 0 };
-  function cercania(): number {
-    const p = zoom.dura ? Math.min(1, (performance.now() - zoom.inicio) / zoom.dura) : 1;
-    return zoom.desde + (zoom.hasta - zoom.desde) * p * (2 - p);
-  }
-
   function encuadrar(vista: Vista, ancho: number, alto: number) {
     if (!movimiento) return;
     // esq.huesos se rellena en bucle desde JS, así que TypeScript solo ve las claves fijas.
@@ -348,13 +333,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       ? 0.17 / tanY
       : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * (movimiento.camara.margen?.[vista] ?? 1.08) +proyectar(haciaCamara);
 
-    /*
-     * Al acercarse, lo ancho sigue cabiendo: en un lienzo bajo, una plancha ya llena el ancho y
-     * con la distancia × 0,85 perdía los pies y las manos por los lados.
-     */
-    const f = cercania();
-    const tope = f < 1 && !detalle ? Math.min(distancia, proyectar(derecha) / tanX * 1.03 + proyectar(haciaCamara)) : 0;
-    camara.position.copy(objetivo).addScaledVector(haciaCamara, Math.max(distancia * f, tope));
+    camara.position.copy(objetivo).addScaledVector(haciaCamara, distancia);
     camara.lookAt(objetivo);
     camara.updateProjectionMatrix();
   }
@@ -364,10 +343,6 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     /** Si el ejercicio tiene algún músculo que se pueda señalar en el maniquí. */
     hayTinte: hayTinte && !paraCartel,
     tintar(si: boolean) { tinte.value = si ? 1 : 0; },
-    /** Distancia de cámara × `factor` (1 = la del encuadre), en `dura` milisegundos. */
-    acercar(factor: number, dura = 0) {
-      if (factor !== zoom.hasta) zoom = { desde: cercania(), hasta: factor, inicio: performance.now(), dura };
-    },
     cargar(mov: Movimiento) {
       movimiento = mov;
       montarImplementos(mov);

@@ -153,6 +153,14 @@ y abrir `http://localhost:4173/#/f/sentadilla-barra` (base `/` en local). En el 
 - **Móvil: con la hoja desplegada, la cámara se acerca un poco** para que el maniquí se vea mayor
   en el hueco que queda (solo distancia de cámara; el encuadre del ciclo no cambia).
 
+## 3c. Demo vista en el móvil (05-12, Migue) · E1b, sustituye lo que choque de §3b y §8 E1
+
+- **El disco cercano se ve en todas las vistas**, opaco y en el naranja de marca; el material de
+  entreno ya no se despeja nunca (el metal y el acolchado siguen velándose).
+- **Móvil: la hoja desplegada ocupa toda la pantalla** (Volver, flecha, estrella y título arriba; el
+  contenido con su scroll). Tirando hacia abajo con el texto ya arriba del todo se repliega. Con eso
+  desaparecen el acercamiento de cámara y los controles en una fila de la hoja a media altura.
+
 ## 5. Fases 2 y 3 (esbozo original; el detalle que manda está en §8)
 
 **Fase 2 · Aspecto comercial en todo el sitio + modo entreno (t-5a535e)**
