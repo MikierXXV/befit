@@ -9,7 +9,8 @@
   },
   "camara": {
     "vista": "lateral",
-    "detalle": "mano_d"
+    "detalle": "mano_d",
+    "desplazar": [0, 0, 0.15]
   },
   "cartel": {
     "fase": 0.4

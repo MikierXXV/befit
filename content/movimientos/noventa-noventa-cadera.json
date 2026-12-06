@@ -11,7 +11,10 @@
     "ciclos": 2
   },
   "camara": {
-    "vista": "tres_cuartos"
+    "vista": "tres_cuartos",
+    "margen": {
+      "tres_cuartos": 0.7
+    }
   },
   "poses": [
     {

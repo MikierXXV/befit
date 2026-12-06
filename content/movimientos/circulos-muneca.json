@@ -13,7 +13,10 @@
   },
   "camara": {
     "vista": "detalle",
-    "detalle": "mano_d"
+    "detalle": "mano_d",
+    "margen": {
+      "detalle": 1.8
+    }
   },
   "poses": [
     {

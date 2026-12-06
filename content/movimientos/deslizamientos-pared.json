@@ -8,7 +8,10 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "lateral"
+    "vista": "lateral",
+    "margen": {
+      "lateral": 0.86
+    }
   },
   "cartel": {
     "fase": 0.5,

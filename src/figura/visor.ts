@@ -32,7 +32,7 @@ export interface Movimiento {
   /* Qué lado hace el maniquí: 'd' o 'i'. `lado_rotulo: 'brazo'` lo nombra como brazo. Sin él, no se rotula. */
   lado?: 'd' | 'i';
   lado_rotulo?: 'brazo';
-  camara: { vista: Vista; detalle?: string; proporcion?: string; margen?: Partial<Record<Vista, number>> };
+  camara: { vista: Vista; detalle?: string; proporcion?: string; margen?: Partial<Record<Vista, number>>; desplazar?: [number, number, number] };
   implementos?: Record<string, { tipo: string; [k: string]: unknown }>;
   poses: Array<{ t: number; etiqueta?: string; [k: string]: unknown }>;
 }
@@ -136,8 +136,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       new THREE.CircleGeometry(1.8, 48).rotateX(-Math.PI / 2),
       new THREE.MeshStandardMaterial({
         color: colorDelTema('--escena-suelo', 0x2c2c38),
-        // 0,35 dejaba un foco blanco (el brillo de la luz rasante) descentrado en el suelo de varias fichas.
-        roughness: 0.62,
+        // 0,35 dejaba un foco blanco (el brillo de la luz rasante) descentrado en el suelo de varias fichas,
+        // y 0,62 lo seguía dejando en el tema oscuro bajo los ejercicios tumbados (E7c).
+        roughness: 0.9,
         // El borde se desvanece en el fondo en degradado, que lo pone el CSS detrás del lienzo.
         alphaMap: desvanecido(),
         transparent: true,
@@ -350,7 +351,10 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
     // esq.huesos se rellena en bucle desde JS, así que TypeScript solo ve las claves fijas.
     const huesos = esq.huesos as unknown as Record<string, THREE.Object3D>;
     const detalle = vista === 'detalle' ? huesos[movimiento.camara.detalle!] : null;
-    const objetivo = detalle ? detalle.getWorldPosition(new THREE.Vector3()) : centro;
+    // `desplazar` corre el punto al que mira, en metros: la caja de una máquina puede no estar
+    // centrada en lo que se mira (el curl femoral quedaba un 9 % a la derecha).
+    const objetivo = (detalle ? detalle.getWorldPosition(new THREE.Vector3()) : centro.clone())
+      .add(new THREE.Vector3(...(movimiento.camara.desplazar ?? [0, 0, 0])));
     // El maniquí mira a +Z. "Lateral" es desde su derecha (−X): así la cara queda a la derecha de la
     // pantalla, que es como se lee de izquierda a derecha el avance de un movimiento.
     const desde = {
@@ -375,8 +379,9 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       Math.abs(eje.x) * medio.x + Math.abs(eje.y) * medio.y + Math.abs(eje.z) * medio.z;
     const tanY = Math.tan((camara.fov / 2) * (Math.PI / 180));
     const tanX = tanY * camara.aspect;
+    // En detalle, `margen.detalle` también aleja: la mano que hace círculos se salía del cuadro.
     const distancia = detalle
-      ? 0.17 / tanY
+      ? (0.17 * (movimiento.camara.margen?.detalle ?? 1)) / tanY
       : Math.max(proyectar(arriba) / tanY, proyectar(derecha) / tanX) * (movimiento.camara.margen?.[vista] ?? 1.08) +proyectar(haciaCamara);
 
     /*

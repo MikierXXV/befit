@@ -8,7 +8,7 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "lateral",
+    "vista": "tres_cuartos",
     "detalle": "mano_i"
   },
   "$comment_postura": "La cadera y el tronco no se mueven en todo el ciclo: el Pendlay es remo estricto, y si el tronco sube ya es otro ejercicio. Tronco a 85° (casi paralelo) con la columna recta (2°). Antes la cadera iba a 0,83 m y z -0,39: con 55° de rodilla los muslos quedaban casi horizontales, la barra subía tapada por ellos y parecía quedarse a la altura de las rodillas, y el conjunto se leía como una joroba. Con la cadera a 0,87 m y más atrás (z -0,44) la rodilla se queda en 33° y el muslo baja empinado: la barra sube por delante de las rodillas. Es lo más alta que deja llegar a la barra en el suelo; la cadera ya va a 127° de flexión (tope 130), así que más tronco o más cadera atrás no caben.",

@@ -30,6 +30,9 @@ export function musculoDe(hueso, p, n) {
     case 'thigh':
       // La cara que mira al otro muslo son los aductores.
       if (-nx * lado > Math.abs(nz) && y > 0.62) return 'aductores';
+      // Por fuera y arriba, sobre el trocánter, el glúteo medio. Solo con la cadera era una franja
+      // por encima de 0,95 m que no se veía en ningún ejercicio tumbado de lado ni en el 90/90.
+      if (nx * lado > Math.abs(nz) && y > 0.84) return 'gluteo_medio';
       // El cuádriceps rodea el muslo por fuera: con la mitad justa, de perfil salía una franja.
       if (nz > -0.4) return 'cuadriceps';
       return y > 0.8 ? 'gluteo_mayor' : 'isquiotibiales';
