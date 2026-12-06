@@ -12,12 +12,13 @@
 
 import { datos } from '../almacen';
 import { ejerciciosDelDia, hoy, volumen } from '../calculos.js';
-import { fichaPorId, proporcionDe, type Ficha } from '../contenido';
+import { fichaPorId, grupoPorId, proporcionDe, type Ficha } from '../contenido';
 import { favoritos } from '../favoritos';
 import { dejarPlan, planDeHoy } from '../mis-rutinas';
 import { mantenerEncendida } from '../pantalla';
 import { progreso } from '../rutinas.js';
 import { enlace, irA } from '../rutas';
+import { temaActual } from '../tema';
 import { t } from '../textos';
 import { conectarElegir, elegirEjercicio } from './elegir-ejercicio';
 import { portada } from './portada-rutina';
@@ -112,8 +113,10 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
         <nav aria-label="${t('hoy.lista')}">
           <ol class="ejercicios-hoy">${lista.map(({ ejercicio, texto, completo }) => {
             const f = fichaPorId(ejercicio);
+            const acento = f ? grupoPorId(f.grupo_id)?.color_acento?.[temaActual()] : undefined;
             return `<li><a href="${enlace({ vista: 'hoy', id: ejercicio, filtros: {} })}" ${ejercicio === activo?.id ? 'aria-current="true"' : ''} ${completo ? 'data-completo' : ''}>
-              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">✓</span>` : ''}${escapar(f?.nombre ?? ejercicio)}</span>
+              <span class="miniatura"><img src="${import.meta.env.BASE_URL}carteles/${ejercicio}.png" alt="" decoding="async" loading="lazy" width="340" height="476" onerror="this.hidden = true" /></span>
+              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">✓</span>` : ''}<span class="punto" aria-hidden="true" ${acento ? `style="--acento-chip: ${acento}"` : ''}></span>${escapar(f?.nombre ?? ejercicio)}</span>
               <span class="cuantas">${texto}</span></a></li>`;
           }).join('')}
           </ol>

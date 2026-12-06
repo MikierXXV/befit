@@ -215,6 +215,8 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   line-height: var(--poster-interlineado);
   text-transform: uppercase;
   overflow-wrap: anywhere;
+  /* Reparte las líneas: sin esto, un artículo («EL», «LA») quedaba colgando al final de línea. */
+  text-wrap: balance;
 }
 .portada p { max-width: var(--medida-corta); margin: var(--e3) 0 0; color: var(--texto-secundario); }
 /* El aire entre la cabecera y las columnas del catálogo; las demás vistas traen el suyo. */
@@ -531,9 +533,13 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   line-height: var(--il-apretado);
   text-transform: uppercase;
   text-wrap: balance;
-  /* «Hiperextensiones» en mayúsculas no cabe en media pantalla de móvil. */
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  /* Sin cortes con guion (hacían «PRESS DE BANC-A»): la palabra más larga cabe por tamaño, y solo
+     si aun así no cupiera se parte, sin guion. */
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+@media (max-width: 44.99rem) {
+  .tarjeta .nombre { font-size: clamp(0.75rem, 3.1vw, 0.9375rem); }
 }
 /* El rótulo del grupo arranca en la misma vertical que el nombre: llevaba un filete de 3 px más su
    relleno y su texto empezaba 11 px a la derecha. Nueve tarjetas, nueve escalones. */
@@ -1744,3 +1750,66 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .ficha-fija .entreno-serie .tiempo { font-size: var(--t-medio); font-variant-numeric: tabular-nums; font-weight: var(--peso-semibold); }
 .ficha-fija .entreno-serie .fase { flex: 1; color: var(--texto-secundario); }
 .ficha-fija .entreno-serie .boton { min-height: 44px; margin-left: auto; }
+
+/* ---------------------------------------------------- E5c · coherencia del póster -- */
+
+/* Rutina: el aviso reserva su línea solo cuando va a servir (compartir, copiar). Vacío, dejaba un hueco
+   de 60-70 px entre los botones y la primera tarjeta. */
+.rutinas .estado:empty { min-height: 0; margin: 0; }
+
+/* Rutina: los nombres de ejercicio son filas, no enlaces de texto naranja subrayado. */
+.objetivos a {
+  color: var(--texto);
+  font-weight: var(--poster-peso);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+.objetivos a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Hoy: cada fila lleva su cartel y el punto de su grupo, y el nombre en póster. */
+.ejercicios-hoy a { gap: var(--e3); }
+.ejercicios-hoy .miniatura {
+  flex: none;
+  width: 2.75rem;
+  aspect-ratio: 5 / 7;
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-hundido);
+  overflow: hidden;
+}
+.ejercicios-hoy .miniatura img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ejercicios-hoy .nombre {
+  flex: 1 1 8rem;
+  min-width: 0;
+  font-weight: var(--poster-peso);
+  font-size: var(--t-base);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ejercicios-hoy .nombre .punto {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--e2);
+  border-radius: var(--radio-pildora);
+  background: var(--acento-chip, var(--separador));
+  vertical-align: 0.1em;
+}
+.activo h2 {
+  font-weight: var(--poster-peso);
+  line-height: var(--il-apretado);
+  text-transform: uppercase;
+}
+.activo h2 a { text-decoration: none; }
+
+/* Móvil: lo que se toca con el dedo, a 44 px por los dos lados. */
+@media (max-width: 44.99rem) {
+  .objetivos a { display: flex; align-items: center; min-height: 44px; }
+  .plan .boton.plano { min-width: 44px; }
+  .barra nav .solo-icono { min-width: 44px; }
+  .enlace-progreso a, .pie a { display: inline-flex; align-items: center; min-height: 44px; }
+  .marca { min-height: 44px; }
+  .figura .controles .segmentado button { min-width: 44px; }
+}
