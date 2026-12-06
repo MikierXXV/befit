@@ -448,6 +448,10 @@
     "ejercicio_n": "Exercise {n}: {estado}",
     "pendiente": "pending",
     "actual": "now",
-    "hecho_estado": "done"
+    "hecho_estado": "done",
+    "serie_lista": "Set done",
+    "anotar_serie": "Log {s} s",
+    "empezar_serie": "Start set",
+    "parar_serie": "Stop"
   }
 }

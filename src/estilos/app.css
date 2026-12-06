@@ -1739,3 +1739,8 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .ficha-fija .entreno-mandos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
 .ficha-fija .entreno-mandos .boton { justify-content: center; min-height: 3.25rem; font-size: var(--t-medio); }
 .ficha-fija .entreno-mandos .boton[disabled] { opacity: 0.4; }
+.ficha-fija .entreno-info { display: grid; gap: var(--e2); }
+.ficha-fija .entreno-serie { display: flex; align-items: center; gap: var(--e3); }
+.ficha-fija .entreno-serie .tiempo { font-size: var(--t-medio); font-variant-numeric: tabular-nums; font-weight: var(--peso-semibold); }
+.ficha-fija .entreno-serie .fase { flex: 1; color: var(--texto-secundario); }
+.ficha-fija .entreno-serie .boton { min-height: 44px; margin-left: auto; }

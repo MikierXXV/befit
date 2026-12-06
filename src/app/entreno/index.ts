@@ -13,6 +13,7 @@ import { recorrido, serieQueToca, vecinoDe } from '../entreno.js';
 import { diaPlaneado, planDeHoy } from '../mis-rutinas';
 import { mantenerEncendida } from '../pantalla';
 import { leerOrigen } from '../posicion.js';
+import { montarTemporizador, type Temporizador } from './serie';
 import { irA, type Ruta } from '../rutas';
 import { t } from '../textos';
 
@@ -63,6 +64,31 @@ export function montarEntreno(ficha: HTMLElement, f: Ficha, ruta: Ruta): Entreno
   el.setAttribute('role', 'group');
   el.setAttribute('aria-label', t('entreno.progreso'));
   ficha.querySelector('.hoja')!.insertBefore(el, ficha.querySelector('.hoja header'));
+  const info = document.createElement('div');
+  info.className = 'entreno-info';
+  el.append(info);
+
+  /*
+   * En una ficha por tiempo, la serie se cronometra: cuenta atrás desde el máximo del objetivo
+   * (o, sin objetivo, de la pauta de la ficha) y, al llegar a cero, propone anotarla. Anotar es
+   * rellenar el campo de segundos del registro y enviarlo: pasa por la misma puerta que a mano y
+   * arranca el descanso igual. En repeticiones no hay reloj: la cuenta «Serie 2 de 3» basta.
+   */
+  const objetivo = ejercicios.find((o) => o.ejercicio === f.id);
+  const segundosSerie = objetivo?.max ?? f.pauta?.max;
+  let temporizador: Temporizador | null = null;
+  if (f.medida === 'tiempo' && segundosSerie) {
+    const hueco = document.createElement('div');
+    hueco.className = 'entreno-serie';
+    el.append(hueco);
+    temporizador = montarTemporizador(hueco, segundosSerie, (segundos) => {
+      const form = ficha.querySelector<HTMLFormElement>('.registro form');
+      const campo = form?.elements.namedItem('segundos') as HTMLInputElement | null;
+      if (!form || !campo) return;
+      campo.value = String(segundos);
+      form.requestSubmit();
+    });
+  }
 
   const ir = (id: string | null): void => {
     if (id) irA({ vista: 'ficha', id, de, entreno: true, filtros: {} });
@@ -77,7 +103,7 @@ export function montarEntreno(ficha: HTMLElement, f: Ficha, ruta: Ruta): Entreno
     const antes = vecinoDe(i, -1, r.total);
     const despues = vecinoDe(i, 1, r.total);
     el.dataset.indice = String(i);
-    el.innerHTML = `
+    info.innerHTML = `
       <p class="entreno-cuenta">
         <strong>${t('ficha.posicion').replace('{n}', String(i + 1)).replace('{m}', String(r.total))}</strong>
         <span>${item.completo ? t('entreno.hecho') : t('entreno.serie').replace('{n}', String(serie.n)).replace('{m}', String(serie.de))}</span>
@@ -104,6 +130,7 @@ export function montarEntreno(ficha: HTMLElement, f: Ficha, ruta: Ruta): Entreno
   return {
     actualizar: pintar,
     destruir() {
+      temporizador?.destruir();
       mantenerEncendida('entreno', false);
     },
   };

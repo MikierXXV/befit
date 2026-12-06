@@ -452,6 +452,10 @@
     "ejercicio_n": "Ejercicio {n}: {estado}",
     "pendiente": "pendiente",
     "actual": "ahora",
-    "hecho_estado": "hecho"
+    "hecho_estado": "hecho",
+    "serie_lista": "Serie lista",
+    "anotar_serie": "Anotar {s} s",
+    "empezar_serie": "Empezar serie",
+    "parar_serie": "Parar"
   }
 }
