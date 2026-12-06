@@ -19,7 +19,9 @@ const BASE = process.env.URL_BASE ?? 'http://localhost:4173/';
 const reglas = JSON.parse(readFileSync(join(RAIZ, 'content/reglas.json'), 'utf8'));
 const fichas = readdirSync(join(RAIZ, `content/${reglas.idiomas[0]}/fichas`))
   .map((f) => f.replace(/\.json$/, ''))
-  .filter((id) => JSON.parse(readFileSync(join(RAIZ, `content/${reglas.idiomas[0]}/fichas/${id}.json`), 'utf8')).movimiento_id);
+  .filter((id) => JSON.parse(readFileSync(join(RAIZ, `content/${reglas.idiomas[0]}/fichas/${id}.json`), 'utf8')).movimiento_id)
+  // `FICHA=<id> node scripts/check-etapas.mjs` mira solo esa ficha (para repetirla muchas veces).
+  .filter((id) => !process.env.FICHA || id === process.env.FICHA);
 
 // El móvil más estrecho que se revisa en el resto de comprobaciones, y el escritorio.
 const ANCHOS = [360, 1280];
@@ -37,6 +39,15 @@ for (const idioma of reglas.idiomas) {
     for (const id of fichas) {
       await pagina.goto(`${BASE}#/f/${id}`, { waitUntil: 'load' });
       await pagina.waitForSelector('.figura .etapas span', { timeout: 20000 }).catch(() => {});
+      /*
+       * Sin esperar, a veces se medía con la tipografía de respaldo (otras anchuras) o con la maqueta
+       * sin asentar: `plancha-toque-hombro` fallaba una de cada pocas, sin que el rótulo fuera real.
+       * Se espera a las fuentes y a dos fotogramas, y no se sube la tolerancia.
+       */
+      await pagina.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      });
       const medida = await pagina.evaluate(() => {
         const caja = document.querySelector('.figura .etapas')?.getBoundingClientRect();
         const rotulos = [...document.querySelectorAll('.figura .etapas span')].map((s) => {
