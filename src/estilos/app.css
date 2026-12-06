@@ -1724,3 +1724,18 @@ body.con-descanso { padding-bottom: 7.5rem; }
   body:has(.ficha-fija) #sitio { padding-bottom: 0; }
   body:has(.ficha-fija) .descanso { bottom: 0; padding-bottom: calc(var(--e3) + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ------------------------------------------------------------- modo entreno -- */
+/* La hoja plegada crece lo justo para llevar el recorrido y los dos botones grandes. */
+.ficha-fija.en-entreno { --panel-plegado: calc(8rem + var(--e16) + var(--e8)); }
+.ficha-fija .entreno { flex: none; display: grid; gap: var(--e2); padding-bottom: var(--e2); }
+.ficha-fija .entreno-cuenta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e1) var(--e3); margin: 0; }
+.ficha-fija .entreno-cuenta span { color: var(--texto-secundario); }
+/* Segmentada: un tramo por ejercicio. El estado va en el color Y en el grosor, no solo en el color. */
+.ficha-fija .entreno-barra { display: flex; gap: var(--e1); margin: 0; padding: 0; list-style: none; }
+.ficha-fija .entreno-barra li { flex: 1; height: var(--e1); border-radius: var(--radio-pildora); background: var(--fondo-hundido); }
+.ficha-fija .entreno-barra li[data-estado='hecho'] { background: var(--acento); }
+.ficha-fija .entreno-barra li[data-estado='actual'] { height: var(--e2); margin-block: calc(var(--e1) / -2); background: var(--texto-secundario); }
+.ficha-fija .entreno-mandos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
+.ficha-fija .entreno-mandos .boton { justify-content: center; min-height: 3.25rem; font-size: var(--t-medio); }
+.ficha-fija .entreno-mandos .boton[disabled] { opacity: 0.4; }

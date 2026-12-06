@@ -328,7 +328,10 @@
       "una": "{n} exercise",
       "varias": "{n} exercises"
     },
-    "minutos": { "una": "{n} min", "varias": "{n} min" },
+    "minutos": {
+      "una": "{n} min",
+      "varias": "{n} min"
+    },
     "por_semana": {
       "una": "{n} day a week",
       "varias": "{n} days a week"
@@ -433,5 +436,18 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "3D figure by Quaternius (CC0) · Muscle map from body-muscles (Apache 2.0) · Inter typeface (SIL OFL)"
+  },
+  "entreno": {
+    "progreso": "Workout progress",
+    "anterior": "Previous",
+    "siguiente": "Next",
+    "terminar": "Finish",
+    "serie": "Set {n} of {m}",
+    "hecho": "Done",
+    "entrenar": "Train",
+    "ejercicio_n": "Exercise {n}: {estado}",
+    "pendiente": "pending",
+    "actual": "now",
+    "hecho_estado": "done"
   }
 }

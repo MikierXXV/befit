@@ -53,6 +53,7 @@ const VISTAS = {
   editor: perezosa(() => import('./app/vistas/rutinas-editor')),
   rutinas: perezosa(() => import('./app/vistas/rutinas-lista')),
   hoy: perezosa(() => import('./app/vistas/hoy')),
+  entreno: perezosa(() => import('./app/entreno/index')),
 };
 
 /*
@@ -507,11 +508,23 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
 
   montarPanel(sitio.querySelector<HTMLElement>('.ficha-fija')!);
 
+  // El modo entreno es un trozo aparte: solo se trae con `modo=entreno`.
+  const fija = sitio.querySelector<HTMLElement>('.ficha-fija')!;
+  const modulo = ruta.entreno ? await VISTAS.entreno.traer() : null;
+  // Si se cambió de ruta mientras llegaba el trozo, esta ficha ya no está: no se monta sobre la vieja.
+  const entreno = modulo && fija.isConnected ? modulo.montarEntreno(fija, f, ruta) : null;
   const { montarRegistro } = await import('./app/vistas/registro');
   const hueco = sitio.querySelector<HTMLElement>('.registro');
-  if (hueco) montarRegistro(hueco, f);
+  if (hueco) montarRegistro(hueco, f, { alCambiar: () => entreno?.actualizar() });
 
-  vivo = await montarManiqui(sitio.querySelector<HTMLElement>('.figura')!, f);
+  // El entreno se registra YA como lo vivo: si se cambia de ruta mientras llega el maniquí, el
+  // bloqueo de pantalla se suelta igualmente.
+  const mio = entreno ? { destruir: () => entreno.destruir() } : null;
+  vivo = mio;
+  const maniqui = await montarManiqui(sitio.querySelector<HTMLElement>('.figura')!, f);
+  if (!mio) vivo = maniqui;
+  else if (vivo === mio) vivo = { destruir: () => { maniqui?.destruir(); mio.destruir(); } };
+  else maniqui?.destruir();
 }
 
 /**

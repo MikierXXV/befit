@@ -117,8 +117,10 @@ export function montarRutina(el: HTMLElement, id: string): { titulo: string; ent
     const d = boton.dataset;
     if (d.empezar !== undefined) {
       empezarDia(rutina.id, Number(d.empezar));
-      // Directo al primer ejercicio del día, con su maniquí: empezar el día ES abrir ese ejercicio.
-      irA({ vista: 'hoy', id: rutina.dias[Number(d.empezar)]?.ejercicios[0]?.ejercicio, filtros: {} });
+      // Directo al primer ejercicio del día, con su maniquí y en modo entreno: empezar el día ES
+      // abrir ese ejercicio, con el recorrido del día en la hoja.
+      const primero = rutina.dias[Number(d.empezar)]?.ejercicios[0]?.ejercicio;
+      if (primero) irA({ vista: 'ficha', id: primero, de: `${rutina.id}.${d.empezar}`, entreno: true, filtros: {} });
     }
     if ('copiar' in d) {
       const copia = copiar(rutina, t('rutinas.nombre_copia').replace('{nombre}', rutina.nombre));

@@ -98,6 +98,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
       ${plan ? `
         <div class="plan">
           <p><span class="rutina">${escapar(plan.rutina.nombre)}</span> · <strong>${escapar(plan.nombreDia)}</strong></p>
+          ${planeado.length ? `<a class="boton principal" href="${enlace({ vista: 'ficha', id: (planeado.find((o) => !o.completo) ?? planeado[0])!.ejercicio, de: 'hoy', entreno: true, filtros: {} })}">${t('entreno.entrenar')}</a>` : ''}
           <button type="button" class="boton plano" data-dejar-plan>${t('hoy.dejar_plan')}</button>
           ${portada([plan], 'p')}
         </div>` : ''}

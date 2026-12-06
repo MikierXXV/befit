@@ -332,7 +332,10 @@
       "una": "{n} ejercicio",
       "varias": "{n} ejercicios"
     },
-    "minutos": { "una": "{n} min", "varias": "{n} min" },
+    "minutos": {
+      "una": "{n} min",
+      "varias": "{n} min"
+    },
     "por_semana": {
       "una": "{n} día por semana",
       "varias": "{n} días por semana"
@@ -437,5 +440,18 @@
   "pie": {
     "derechos": "© {anio} befit",
     "creditos": "Maniquí 3D de Quaternius (CC0) · Mapa muscular de body-muscles (Apache 2.0) · Tipografía Inter (SIL OFL)"
+  },
+  "entreno": {
+    "progreso": "Progreso del entreno",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "terminar": "Terminar",
+    "serie": "Serie {n} de {m}",
+    "hecho": "Hecho",
+    "entrenar": "Entrenar",
+    "ejercicio_n": "Ejercicio {n}: {estado}",
+    "pendiente": "pendiente",
+    "actual": "ahora",
+    "hecho_estado": "hecho"
   }
 }

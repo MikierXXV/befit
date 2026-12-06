@@ -11,7 +11,7 @@
  */
 
 export interface Ruta {
-  vista: 'catalogo' | 'ficha' | 'favoritos' | 'datos' | 'hoy' | 'rutinas' | 'rutina' | 'progreso' | 'calendario';
+  vista: 'catalogo' | 'ficha' | 'favoritos' | 'datos' | 'hoy' | 'rutinas' | 'rutina' | 'progreso' | 'calendario' | 'fin';
   id?: string;
   /** En una rutina del visitante: su pantalla de edición. */
   editar?: boolean;
@@ -21,6 +21,8 @@ export interface Ruta {
   compartida?: string;
   /** En una ficha: de dónde se llegó («hoy» o «<rutina>.<día>»), para el «N de M». */
   de?: string;
+  /** En una ficha: el modo entreno (`modo=entreno`), con el recorrido del día en la hoja. */
+  entreno?: boolean;
   busqueda?: string;
   filtros: Record<string, string[]>;
   ids?: string[];
@@ -39,7 +41,8 @@ export function rutaActual(): Ruta {
   }
 
   const partes = (camino ?? '').split('/').filter(Boolean);
-  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], de: parametros.get('de') ?? undefined, filtros };
+  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], de: parametros.get('de') ?? undefined, entreno: parametros.get('modo') === 'entreno', filtros };
+  if (partes[0] === 'fin') return { vista: 'fin', de: parametros.get('de') ?? undefined, filtros };
   if (partes[0] === 'datos') return { vista: 'datos', filtros };
   if (partes[0] === 'hoy') return { vista: 'hoy', id: partes[1], filtros };
   if (partes[0] === 'rutinas') return { vista: 'rutinas', filtros };
@@ -59,6 +62,7 @@ export function enlace(ruta: Partial<Ruta> & { vista: Ruta['vista'] }): string {
   const parametros = new URLSearchParams();
   if (ruta.busqueda) parametros.set('q', ruta.busqueda);
   if (ruta.de) parametros.set('de', ruta.de);
+  if (ruta.entreno && ruta.vista === 'ficha') parametros.set('modo', 'entreno');
   for (const [campo, valores] of Object.entries(ruta.filtros ?? {})) {
     if (valores.length) parametros.set(campo, valores.join(','));
   }

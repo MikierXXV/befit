@@ -82,7 +82,9 @@ await maniqui('ficha vecina tras anotar');
 // 3. Rutina: empezar un día y recorrer sus ejercicios en «Hoy».
 await p.goto(`${BASE}#/rutina/cuerpo-completo`); await p.waitForSelector('[data-empezar="0"]');
 await p.locator('[data-empezar="0"]').tap();
-await p.waitForSelector('.plan');
+await p.waitForSelector('.entreno');
+await maniqui('entreno al empezar el día de la rutina');
+await p.goto(`${BASE}#/hoy`); await p.waitForSelector('.plan');
 await maniqui('hoy al empezar el plan');
 for (let i = 1; i < 4; i++) {
   await p.locator('.ejercicios-hoy a').nth(i).tap();
@@ -106,6 +108,20 @@ for (const id of ['remo-barra', 'curl-martillo', 'sentadilla-bulgara', 'peso-mue
   await maniqui(`seguidas ${id}`);
 }
 
+// 7. Modo entreno: un día de rutina de principio a fin, con una serie en cada uno de los tres
+// primeros ejercicios. Cada salto al siguiente destruye el maniqui anterior: nunca más de un lienzo.
+await p.goto(`${BASE}#/rutina/cuerpo-completo`); await p.waitForSelector('[data-empezar="0"]');
+await p.locator('[data-empezar="0"]').tap();
+await p.waitForSelector('.entreno');
+for (let i = 0; i < 3; i++) {
+  await maniqui(`entreno ejercicio ${i + 1}`);
+  await p.locator('.ficha-fija .asa').tap(); await p.waitForSelector('.anotar');
+  const campo = (await p.locator('.registro input[name=reps]').count()) ? 'reps' : 'segundos';
+  await p.fill(`.registro input[name=${campo}]`, '10');
+  await p.locator('.anotar button[type=submit]').tap();
+  await p.locator('.ficha-fija .asa').tap();
+  await p.locator('.entreno [data-paso="1"]').tap();
+}
 await nav.close();
 console.table(informe);
 
