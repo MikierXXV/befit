@@ -457,5 +457,14 @@
     "anotar_serie": "Anotar {s} s",
     "empezar_serie": "Empezar serie",
     "parar_serie": "Parar"
+  },
+  "fin": {
+    "titulo": "Entreno terminado",
+    "entradilla": "Lo que has hecho hoy.",
+    "series": "Series",
+    "tiempo": "Tiempo",
+    "mejor": "Mejor serie del día",
+    "volver": "Volver a Hoy",
+    "vacio": "Hoy no has anotado ninguna serie en este entreno."
   }
 }

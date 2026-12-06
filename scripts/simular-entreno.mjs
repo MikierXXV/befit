@@ -122,6 +122,16 @@ for (let i = 0; i < 3; i++) {
   await p.locator('.ficha-fija .asa').tap();
   await p.locator('.entreno [data-paso="1"]').tap();
 }
+// Tras tres ejercicios con una serie cada uno, «Terminar» (en el último del día) lleva a la
+// pantalla final, y ahí no queda ningún lienzo vivo.
+while (!p.url().includes('#/fin')) {
+  if (!(await p.locator('.entreno [data-paso="1"]').count())) break;
+  await p.locator('.entreno [data-paso="1"]').tap();
+  await p.waitForTimeout(400);
+}
+await p.waitForSelector('.fin .datos', { timeout: 10000 }).catch(() => errores.push('entreno: no se llegó a la pantalla final con datos'));
+if (await p.locator('canvas').count()) errores.push('entreno: queda un lienzo vivo en la pantalla final');
+await p.screenshot({ path: `${S}/entreno/fin.png` });
 await nav.close();
 console.table(informe);
 

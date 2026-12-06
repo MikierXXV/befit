@@ -54,6 +54,7 @@ const VISTAS = {
   rutinas: perezosa(() => import('./app/vistas/rutinas-lista')),
   hoy: perezosa(() => import('./app/vistas/hoy')),
   entreno: perezosa(() => import('./app/entreno/index')),
+  fin: perezosa(() => import('./app/entreno/fin')),
 };
 
 /*
@@ -778,6 +779,12 @@ function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
       ponerPortada(t('hoy.titulo'), fechaDeHoy());
       sitio.innerHTML = `<div class="hoy"></div>${aviso()}`;
       vivo = montarHoy(sitio.querySelector<HTMLElement>('.hoy')!, { activo: ruta.id, montarManiqui });
+    });
+  } else if (ruta.vista === 'fin') {
+    return conVista(VISTAS.fin, mio, ({ montarFin }) => {
+      ponerPortada(t('fin.titulo'), t('fin.entradilla'));
+      sitio.innerHTML = `<div class="fin"></div>${aviso()}`;
+      montarFin(sitio.querySelector<HTMLElement>('.fin')!, ruta);
     });
   } else if (ruta.vista === 'progreso') {
     return conVista(VISTAS.progreso, mio, ({ montarProgreso }) => {

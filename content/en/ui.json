@@ -453,5 +453,14 @@
     "anotar_serie": "Log {s} s",
     "empezar_serie": "Start set",
     "parar_serie": "Stop"
+  },
+  "fin": {
+    "titulo": "Workout finished",
+    "entradilla": "What you did today.",
+    "series": "Sets",
+    "tiempo": "Time",
+    "mejor": "Best set of the day",
+    "volver": "Back to Today",
+    "vacio": "You haven't logged any sets in this workout today."
   }
 }
