@@ -55,10 +55,19 @@ const DE_LADO = 0.85;
 /** Opacidad de la sombra: la de una barra con discos, entera, pesaba más que el maniquí. */
 const SOMBRA = 0.45;
 
+/**
+ * Con el suelo oscuro (tema oscuro) el metal de 0x3b3f45 —y más con metalicidad 0,8— se perdía contra el
+ * fondo: la barra de dominadas, las máquinas y el remo invertido salían como un poste negro casi
+ * invisible. Se aclara según la luminosidad del suelo del tema, sin tocar el tema claro.
+ */
 const COLOR = {
-  metal: 0x3b3f45,
-  banco: 0x4a4f57,
+  get metal() { return sueloOscuro() ? 0xa3a9b1 : 0x3b3f45; },
+  get banco() { return sueloOscuro() ? 0x6f7680 : 0x4a4f57; },
 };
+function sueloOscuro(): boolean {
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--escena-suelo').trim();
+  return (c ? new THREE.Color(c) : new THREE.Color(0x2c2c38)).getHSL({ h: 0, s: 0, l: 0 }).l < 0.35;
+}
 
 type Musculos = Partial<Record<'principal' | 'sinergista' | 'estabilizador', string[]>>;
 
@@ -127,7 +136,8 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       new THREE.CircleGeometry(1.8, 48).rotateX(-Math.PI / 2),
       new THREE.MeshStandardMaterial({
         color: colorDelTema('--escena-suelo', 0x2c2c38),
-        roughness: 0.35,
+        // 0,35 dejaba un foco blanco (el brillo de la luz rasante) descentrado en el suelo de varias fichas.
+        roughness: 0.62,
         // El borde se desvanece en el fondo en degradado, que lo pone el CSS detrás del lienzo.
         alphaMap: desvanecido(),
         transparent: true,
