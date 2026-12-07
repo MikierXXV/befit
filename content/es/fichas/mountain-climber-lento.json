@@ -4,6 +4,7 @@
   "orden": 17,
   "nombre": "Mountain climber lento",
   "resumen": "En plancha alta, con los brazos estirados, se lleva una rodilla hacia el pecho despacio y se vuelve, alternando las piernas, sin que la cadera suba ni se balancee. Es el escalador sin prisa: control del tronco en lugar de carrera.",
+  "movimiento_id": "mountain-climber-lento",
   "ejecucion": [
     "Colócate en plancha alta: manos apoyadas bajo los hombros, brazos estirados, piernas estiradas atrás y apoyadas en las puntas de los pies, algo separadas.",
     "Aprieta el abdomen y los glúteos para que el cuerpo quede recto de la cabeza a los talones, con la mirada al suelo.",

@@ -1,0 +1,240 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z.",
+  "$comment_gesto": "Colgado PASIVO: brazos estirados y escápulas elevadas (hombros hacia las orejas), al revés que en una dominada. El único movimiento es soltar los hombros al principio: la escápula pasa de neutra a elevada y el cuerpo baja unos centímetros con los brazos rectos. Piernas en ángulos: no tocan nada.",
+  "id": "estiramiento-dorsal-colgado",
+  "duracion": 6,
+  "asimetria": 0.2,
+  "respiracion": {
+    "amplitud": 0.002,
+    "ciclos": 2
+  },
+  "camara": {
+    "vista": "frontal",
+    "detalle": "mano_i"
+  },
+  "cartel": {
+    "fase": 0.5
+  },
+  "implementos": {
+    "barra": {
+      "$comment": "Barra fija de dominadas, alta: los pies quedan en el aire.",
+      "tipo": "barra_fija",
+      "posicion": [
+        0,
+        2.45,
+        0.12
+      ],
+      "ancho": 1.2,
+      "agarre": 0.3,
+      "agarre_marco": {
+        "i": [
+          -0.707101,
+          -0.002844,
+          0.707101,
+          0.002844
+        ],
+        "d": [
+          -0.707097,
+          0.0038,
+          -0.707097,
+          0.0038
+        ]
+      }
+    }
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "suave",
+      "etiqueta": "colgado",
+      "pelvis": {
+        "posicion": [
+          0,
+          1.2815,
+          0.1
+        ],
+        "orientacion": {
+          "inclinacion": -4
+        }
+      },
+      "columna": {
+        "flexion": 2
+      },
+      "cuello": {
+        "flexion": -2
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": "barra",
+          "codo_hacia": [
+            0.4,
+            -1,
+            0.2
+          ],
+          "cierre": 1,
+          "escapula": {
+            "elevacion": 0
+          }
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "cadera": {
+            "flexion": 3,
+            "abduccion": 1
+          },
+          "rodilla": {
+            "flexion": 2
+          },
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    },
+    {
+      "t": 0.25,
+      "curva": "suave",
+      "etiqueta": "sostener",
+      "pelvis": {
+        "posicion": [
+          0,
+          1.2015,
+          0.1
+        ],
+        "orientacion": {
+          "inclinacion": -4
+        }
+      },
+      "columna": {
+        "flexion": 2
+      },
+      "cuello": {
+        "flexion": -2
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": "barra",
+          "codo_hacia": [
+            0.4,
+            -1,
+            0.2
+          ],
+          "cierre": 1,
+          "escapula": {
+            "elevacion": 28
+          }
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "cadera": {
+            "flexion": 3,
+            "abduccion": 1
+          },
+          "rodilla": {
+            "flexion": 2
+          },
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    },
+    {
+      "t": 0.75,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          1.2015,
+          0.1
+        ],
+        "orientacion": {
+          "inclinacion": -4
+        }
+      },
+      "columna": {
+        "flexion": 2
+      },
+      "cuello": {
+        "flexion": -2
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": "barra",
+          "codo_hacia": [
+            0.4,
+            -1,
+            0.2
+          ],
+          "cierre": 1,
+          "escapula": {
+            "elevacion": 28
+          }
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "cadera": {
+            "flexion": 3,
+            "abduccion": 1
+          },
+          "rodilla": {
+            "flexion": 2
+          },
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    },
+    {
+      "t": 1,
+      "pelvis": {
+        "posicion": [
+          0,
+          1.2815,
+          0.1
+        ],
+        "orientacion": {
+          "inclinacion": -4
+        }
+      },
+      "columna": {
+        "flexion": 2
+      },
+      "cuello": {
+        "flexion": -2
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": "barra",
+          "codo_hacia": [
+            0.4,
+            -1,
+            0.2
+          ],
+          "cierre": 1,
+          "escapula": {
+            "elevacion": 0
+          }
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "cadera": {
+            "flexion": 3,
+            "abduccion": 1
+          },
+          "rodilla": {
+            "flexion": 2
+          },
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    }
+  ]
+}

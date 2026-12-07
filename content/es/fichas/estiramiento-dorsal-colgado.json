@@ -13,6 +13,7 @@
   },
   "nombre": "Colgado pasivo de la barra",
   "resumen": "Colgarse de una barra alta con los brazos estirados y los hombros sueltos, dejando que el peso del cuerpo estire los costados de la espalda y los brazos por encima de la cabeza.",
+  "movimiento_id": "estiramiento-dorsal-colgado",
   "ejecucion": [
     "Colócate bajo una barra de dominadas alta. Súbete a un banco o un cajón si no llegas, para no tener que saltar.",
     "Agárrala con las palmas hacia delante, las manos a la anchura de los hombros o un poco más abiertas y el pulgar rodeando la barra.",

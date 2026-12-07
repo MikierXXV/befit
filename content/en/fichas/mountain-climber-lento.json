@@ -4,6 +4,7 @@
   "orden": 17,
   "nombre": "Slow mountain climber",
   "resumen": "In a high plank with straight arms, you slowly bring one knee towards your chest and back, alternating legs, without the hips rising or rocking. It is the mountain climber without the rush: trunk control instead of running.",
+  "movimiento_id": "mountain-climber-lento",
   "ejecucion": [
     "Get into a high plank: hands under your shoulders, arms straight, legs stretched out behind you on the balls of your feet, slightly apart.",
     "Brace your abs and glutes so your body is straight from head to heels, looking at the floor.",

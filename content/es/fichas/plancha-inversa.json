@@ -4,6 +4,7 @@
   "orden": 18,
   "nombre": "Plancha inversa",
   "resumen": "Boca arriba, apoyado en las manos detrás de la cadera y en los talones, se sube la cadera hasta que hombros, cadera y talones quedan en línea, y se aguanta. Es la plancha del revés: trabaja sobre todo la parte de atrás del tronco.",
+  "movimiento_id": "plancha-inversa",
   "ejecucion": [
     "Siéntate en el suelo con las piernas estiradas al frente y juntas, o separadas el ancho de la cadera.",
     "Apoya las manos en el suelo detrás de la cadera, bajo los hombros o un poco por detrás, con los dedos apuntando hacia los pies y los brazos estirados.",

@@ -1,0 +1,834 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Lo valida scripts/validar-movimiento.mjs posando el maniquí fotograma a fotograma.",
+  "$comment_cuerpo": "La plancha alta de plancha-toque-hombro (manos bajo los hombros, brazos rectos, mano_plana) con los pies algo separados sobre las puntas. Un ciclo son las dos rodillas: la derecha va al pecho por debajo del cuerpo en unos 2 s y vuelve en otros 2, y luego la izquierda. La pelvis no sube ni gira; la columna se redondea unos grados al llegar la rodilla, que es lo que hace el abdomen al cerrar. La pierna que sube despega con una pose de paso que levanta el pie antes de llevarlo adelante, para que la punta no arrastre. La pelvis va 4 cm más alta que en plancha-toque-hombro (0,498, inclinación 81): con la de allí la rodilla que pasa por debajo, con el muslo vertical, se metía 2 cm en el suelo; así pasa a 0,9 cm. Brazos al alcance justo (codo 2-6°), por eso la respiración es mínima. superficie -0,009 en el pie de apoyo baja la almohadilla para que la punta quede a 0,4 cm del suelo en vez de 1,3.",
+  "id": "mountain-climber-lento",
+  "duracion": 8,
+  "asimetria": 0,
+  "respiracion": {
+    "amplitud": 0.0005,
+    "ciclos": 2
+  },
+  "camara": {
+    "vista": "lateral",
+    "proporcion": "16 / 9"
+  },
+  "cartel": {
+    "fase": 0.25
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "suave",
+      "etiqueta": "inicio",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.05,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.14,
+            0.25,
+            -0.6
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.5
+          ],
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    },
+    {
+      "t": 0.25,
+      "curva": "controlada",
+      "etiqueta": "un lado",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.11,
+            0.265,
+            -0.095
+          ],
+          "rodilla_hacia": [
+            0,
+            -0.5,
+            1
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        }
+      }
+    },
+    {
+      "t": 0.45,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.14,
+            0.25,
+            -0.6
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.5
+          ],
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "curva": "suave",
+      "etiqueta": "centro",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.55,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.14,
+            0.25,
+            -0.6
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.5
+          ],
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.75,
+      "curva": "controlada",
+      "etiqueta": "otro lado",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.11,
+            0.265,
+            -0.095
+          ],
+          "rodilla_hacia": [
+            0,
+            -0.5,
+            1
+          ],
+          "tobillo": {
+            "dorsiflexion": -20
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 0.95,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.14,
+            0.25,
+            -0.6
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.5
+          ],
+          "tobillo": {
+            "dorsiflexion": -25
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    },
+    {
+      "t": 1,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.498,
+          0
+        ],
+        "orientacion": {
+          "inclinacion": 81
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": -10
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.046,
+            0.52
+          ],
+          "codo_hacia": [
+            -0.5,
+            0.3,
+            -1
+          ],
+          "cierre": 0,
+          "mano_plana": true,
+          "pronacion": 63,
+          "muneca": {
+            "extension": 86
+          }
+        }
+      },
+      "piernas": {
+        "i": {
+          "objetivo": [
+            0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        },
+        "d": {
+          "objetivo": [
+            -0.15,
+            0.157,
+            -0.748
+          ],
+          "rodilla_hacia": [
+            0,
+            -1,
+            0.15
+          ],
+          "apoyo": "metatarso",
+          "superficie": -0.009,
+          "apertura": 8
+        }
+      }
+    }
+  ]
+}

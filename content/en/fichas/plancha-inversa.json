@@ -4,6 +4,7 @@
   "orden": 18,
   "nombre": "Reverse plank",
   "resumen": "Face up, supported on your hands behind your hips and on your heels, you lift your hips until shoulders, hips and heels are in line, and hold. It is the plank turned over: it mainly works the back of the trunk.",
+  "movimiento_id": "plancha-inversa",
   "ejecucion": [
     "Sit on the floor with your legs straight out in front, together or hip-width apart.",
     "Put your hands on the floor behind your hips, under your shoulders or slightly behind them, fingers pointing towards your feet and arms straight.",
