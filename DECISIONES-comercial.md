@@ -355,6 +355,12 @@ ficha de rótulos si es real, **nunca** subiendo la tolerancia. *Acepta si:* 10 
 **E8 · Carteles.** Después de E1-E7 (último cambio de `visor.ts`): `npm run carteles`, **recompilar**,
 `capturar`. Los 124 (y los de F3 que ya estén) con el naranja nuevo. *Acepta si:* el generador no da
 ninguno por vacío y la hoja de contacto del catálogo se ve uniforme.
+*Diagnóstico de E5d (carteles desvaídos en claro: Puente, Plancha):* viene de la **generación de
+carteles**, no de `visor.ts`. Son PNG transparentes de septiembre, de 308×174 o 206 (los de E7d son
+de 308×308), sin implementos oscuros. Con `?cartel` el maniquí yeso va sin suelo ni sombra y su
+luminancia media es ~0,70 sobre la tarjeta #FFF del claro: apenas contrasta (en oscuro sí). Al
+regenerar, todos al mismo formato, y mirar la hoja de contacto **en claro**. Si sigue pálido,
+valorar `--fondo-hundido` en la tarjeta del claro o un sombreado más oscuro solo en el cartel.
 
 **E9 · Skills de proyecto.** Copiar `sistema-visual`, `escenografia`, `figura-animada` y
 `auditar-sitio` de las globales a `befit/.claude/skills/<nombre>/` y editar solo la copia con lo de
@@ -425,6 +431,35 @@ entre 13 y 17). Ids y esqueleto; el contenido final lo cierra el `investigador-d
 Una rutina no puede referenciar fichas que aún no existen: cada una se escribe cuando sus fichas
 nuevas estén juntadas en `comercial` (la de movilidad y la de post-entreno pueden salir antes
 con existentes en el hueco y cambiarse después, pero mejor una sola vez).
+
+**Piloto hecho (t-32c61f, 07-12) · lo aprendido para las otras 9:**
+- Commits: 4ae7f3c (fichas + `orden`), 7e7e5d8 (revisor), 6aef66d (movimiento). Plancha-oso en
+  `orden` 5 de core (tras perro-pajaro); se corren +1 las de detrás en es **y** en (un script que
+  cambia solo la línea `"orden"`, diff de 1 línea por fichero).
+- Tiempos: fichas + fuente ~15 min; animador 2 pasadas de ~18 min (la primera hoja salió mal);
+  revisor ~1 min; validar + build aparte + `etapas` ~5 min. Total ~1 h 15 min.
+- **Etiquetas de etapa:** solo valen las que ya existen en `ui.json` (`figura.etapas`). Una
+  inventada («aguanta») rompe `check-idiomas` y con él el `npm run build` de TODOS, aunque el
+  movimiento esté sin commitear: se lee del árbol. Dile al animador que use las existentes
+  (`inicio`, `sostener`…) o añade antes la clave en es y en.
+- **El validador no ve manos flotando:** solo mira piel BAJO el suelo. Las cuadrupedias heredadas
+  (perro-pajaro, rotacion-toracica) llevan muñeca a 0,09 con `mano_plana` y la palma a ~4 cm del
+  suelo (sin medir en ellas: revisar). Pide al animador que mida la holgura palma-suelo con posado.
+- **Brazo recto = objetivo de muñeca al alcance exacto**: fuera de alcance falla («faltan 1-2 cm»),
+  dentro dobla el codo. Con respiración, el hombro se mueve ~1,4 cm y el codo se dobla: objetivo
+  por pose o respiración baja (0,002). Para subir el hombro se inclina el tronco, no se sube la
+  cadera (que arrastra la rodilla).
+- Con apoyo en los dedos del pie, el tobillo de perro-pajaro (0,17) da dorsiflexión > 40°: 0,20.
+- La hoja no enseña 3 cm (≈6 px): las alturas pequeñas se miden con posado, no se miran.
+- Mirar la hoja con un subagente, pidiéndole la vista FRONTAL: la primera pasó el validador con
+  codos en paréntesis y manos por fuera de los hombros, y solo se vio de frente.
+- Revisor de contenido: casi seguro objeta (a) un estudio de una postura parecida citado como si
+  midiera la del ejercicio, (b) «mucho más» sin tamaño de efecto, (c) recomendaciones que el
+  estudio no prueba y (d) el manual NSCA genérico si no trata el ejercicio. Escribir ya con esa
+  cautela. Para la plancha del oso no hay EMG revisado por pares: queda una sola fuente indirecta.
+- Sin worktree basta para una ficha sola; `etapas` con build en carpeta aparte
+  (`vite build --outDir <scratch>` + `vite preview --outDir … --port 4181`) para no pisar el
+  `dist/` ni el 4173 de otro agente. Cartel: E8.
 
 **Orden F3 respecto a F2:** el piloto puede empezar ya (no toca `src/`); los carteles de F3 se
 generan en E8 o después; las rutinas, tras E4 (para medir los minutos) y tras sus fichas.
