@@ -11,8 +11,8 @@
     "vista": "tres_cuartos",
     "detalle": "mano_i"
   },
-  "$comment_postura": "La cadera y el tronco no se mueven en todo el ciclo: el Pendlay es remo estricto, y si el tronco sube ya es otro ejercicio. Tronco a 85° (casi paralelo) con la columna recta (2°). Antes la cadera iba a 0,83 m y z -0,39: con 55° de rodilla los muslos quedaban casi horizontales, la barra subía tapada por ellos y parecía quedarse a la altura de las rodillas, y el conjunto se leía como una joroba. Con la cadera a 0,87 m y más atrás (z -0,44) la rodilla se queda en 33° y el muslo baja empinado: la barra sube por delante de las rodillas. Es lo más alta que deja llegar a la barra en el suelo; la cadera ya va a 127° de flexión (tope 130), así que más tronco o más cadera atrás no caben.",
-  "$comment_escapula": "Abajo la escápula va deprimida y adelantada (elevación -10, protracción 13): con menos, la mano se quedaba 1,4 cm corta de la barra. No más de eso: con 20 el hombro se adelantaba tanto que la espalda alta parecía redondeada. Arriba se retrae (protracción -15): los codos atrás es juntar las escápulas.",
+  "$comment_postura": "La cadera y el tronco no se mueven en todo el ciclo: el Pendlay es remo estricto, y si el tronco sube ya es otro ejercicio. Tronco a 83° (casi paralelo) con la columna recta (2°). Cadera a 0,88 m y z -0,47: con la rodilla a 22° el muslo baja empinado y la barra sube por delante de las rodillas, sin que los muslos la tapen. La cadera va a unos 121° de flexión (tope 130), así que más tronco o más cadera atrás no caben. Las versiones anteriores (cadera a 0,83-0,87 m, z -0,39 a -0,44, tronco 85°) dejaban la barra detrás de los muslos.",
+  "$comment_escapula": "Abajo la escápula va deprimida y adelantada (elevación -10, protracción 20): con menos, la mano se quedaba corta de la barra, y con más el hombro se adelantaba tanto que la espalda alta parecía redondeada. Arriba se retrae (elevación 0, protracción -15): los codos atrás es juntar las escápulas.",
   "$comment_trayectoria": "La barra sale del suelo (centro a 0,225 m, discos apoyados) sobre el medio pie, sube vertical (z 0,04) por delante de las rodillas y arriba toca la parte baja del pecho (0,71 m, z -0,02): a 0,72 el pecho ya atraviesa la barra. La subida es explosiva y la bajada controlada; de 0,8 a 1 la barra descansa en el suelo, que es lo que hace que cada tirón empiece desde parado.",
   "implementos": {
     "barra": {
@@ -55,11 +55,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -88,7 +88,7 @@
           "cierre": 0.9,
           "escapula": {
             "elevacion": -10,
-            "protraccion": 13
+            "protraccion": 20
           }
         }
       },
@@ -115,11 +115,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -133,7 +133,7 @@
           "posicion": [
             0,
             0.5,
-            0.04
+            0.010000000000000002
           ]
         }
       },
@@ -141,13 +141,73 @@
         "ambos": {
           "objetivo": "barra",
           "codo_hacia": [
-            0.4,
-            0.2,
+            0.3,
+            0,
             -1
           ],
           "cierre": 0.9,
           "escapula": {
             "elevacion": -6,
+            "protraccion": 10
+          }
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.11,
+            0.104,
+            -0.08
+          ],
+          "rodilla_hacia": [
+            0.3,
+            0,
+            1
+          ],
+          "pie_plano": true,
+          "apertura": 10
+        }
+      }
+    },
+    {
+      "t": 0.2,
+      "curva": "suave",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.88,
+          -0.47
+        ],
+        "orientacion": {
+          "inclinacion": 83
+        }
+      },
+      "columna": {
+        "flexion": 2
+      },
+      "cuello": {
+        "flexion": -30
+      },
+      "implementos": {
+        "barra": {
+          "posicion": [
+            0,
+            0.6,
+            0.0
+          ]
+        }
+      },
+      "brazos": {
+        "ambos": {
+          "objetivo": "barra",
+          "codo_hacia": [
+            0.45,
+            0.25,
+            -1
+          ],
+          "cierre": 0.9,
+          "escapula": {
+            "elevacion": -3,
             "protraccion": 0
           }
         }
@@ -176,11 +236,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -194,7 +254,7 @@
           "posicion": [
             0,
             0.71,
-            -0.02
+            -0.019999999999999997
           ]
         }
       },
@@ -202,8 +262,8 @@
         "ambos": {
           "objetivo": "barra",
           "codo_hacia": [
-            0.5,
-            0.4,
+            0.45,
+            0.25,
             -1
           ],
           "cierre": 0.9,
@@ -236,11 +296,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -254,7 +314,7 @@
           "posicion": [
             0,
             0.71,
-            -0.02
+            -0.019999999999999997
           ]
         }
       },
@@ -296,11 +356,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -314,7 +374,7 @@
           "posicion": [
             0,
             0.5,
-            0.04
+            0.010000000000000002
           ]
         }
       },
@@ -329,7 +389,7 @@
           "cierre": 0.9,
           "escapula": {
             "elevacion": -6,
-            "protraccion": 0
+            "protraccion": 5
           }
         }
       },
@@ -356,11 +416,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -389,7 +449,7 @@
           "cierre": 0.9,
           "escapula": {
             "elevacion": -10,
-            "protraccion": 13
+            "protraccion": 20
           }
         }
       },
@@ -415,11 +475,11 @@
       "pelvis": {
         "posicion": [
           0,
-          0.87,
-          -0.44
+          0.88,
+          -0.47
         ],
         "orientacion": {
-          "inclinacion": 85
+          "inclinacion": 83
         }
       },
       "columna": {
@@ -448,7 +508,7 @@
           "cierre": 0.9,
           "escapula": {
             "elevacion": -10,
-            "protraccion": 13
+            "protraccion": 20
           }
         }
       },
