@@ -1,0 +1,62 @@
+{
+  "id": "estiramiento-lateral-tronco",
+  "grupo_id": "movilidad",
+  "orden": 24,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento lateral del tronco de pie",
+  "resumen": "De pie y con los brazos arriba, inclinar el tronco hacia un lado sin girarlo ni adelantar la cadera, para estirar el costado contrario de la cintura a la axila.",
+  "ejecucion": [
+    "De pie, con los pies a la anchura de la cadera, las rodillas estiradas sin bloquearlas y el peso repartido entre los dos pies.",
+    "Sube los dos brazos por encima de la cabeza y agarra la muñeca izquierda con la mano derecha; si el hombro no lo permite, sube solo el brazo izquierdo y apoya la mano derecha en la cadera.",
+    "Crece hacia arriba y luego inclina el tronco hacia la derecha, como si te deslizaras entre dos paredes: sin girar el pecho hacia el suelo, sin echarte hacia delante ni hacia atrás y sin sacar la cadera hacia un lado más de lo que se mueva sola.",
+    "Para cuando notes tirantez en el costado izquierdo, desde la cintura hasta la axila. Aguanta 30 segundos respirando con calma, vuelve al centro despacio y repite hacia el otro lado; dos series por lado."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: si notas dolor en la zona lumbar o un pinchazo en el costado, inclínate menos o para.",
+    "Si te molesta el hombro con los brazos arriba, deja el brazo de arriba a media altura o con la mano en la cabeza.",
+    "Si tienes una hernia discal o dolor lumbar que empeora al inclinarte hacia un lado, consulta antes de hacerlo.",
+    "Vuelve al centro despacio y sin rebotes; si te mareas al bajar los brazos, hazlo con más calma o con un apoyo cerca."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "oblicuos"
+    ],
+    "sinergista": [
+      "dorsal"
+    ],
+    "estabilizador": [
+      "gluteo_medio",
+      "abdomen"
+    ]
+  },
+  "matices": "No hay ningún ensayo que estudie este estiramiento, y se dice sin rodeos: no se ha encontrado un estudio que mida cuánto rango de inclinación lateral gana quien lo hace. La técnica es la de las guías de ejercicio y fisioterapia, y la pauta sigue las recomendaciones generales de estiramiento estático: unos 60 s acumulados por ejercicio según el ACSM, y 2-3 series diarias de 30-120 s para el rango a largo plazo según un consenso de expertos de 2025. Qué se estira es razonamiento anatómico, no una medida: los oblicuos y el cuadrado lumbar del lado contrario a la inclinación y, con el brazo arriba, el dorsal. El cuadrado lumbar no tiene zona propia en el mapa; se anotan los oblicuos. No se promete mejorar la postura ni prevenir lesiones: los expertos no recomiendan estirar con esos fines. Si alivia el dolor lumbar no se ha estudiado con este ejercicio. Antes de un esfuerzo de fuerza o de velocidad conviene más un calentamiento dinámico; esto va mejor después de entrenar.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}

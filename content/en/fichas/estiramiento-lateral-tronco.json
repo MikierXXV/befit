@@ -1,0 +1,62 @@
+{
+  "id": "estiramiento-lateral-tronco",
+  "grupo_id": "movilidad",
+  "orden": 24,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Standing side bend stretch",
+  "resumen": "Standing with the arms overhead, lean the trunk to one side without twisting it or pushing the hips forward, to stretch the opposite side from waist to armpit.",
+  "ejecucion": [
+    "Stand with your feet hip-width apart, knees straight but not locked and your weight spread evenly over both feet.",
+    "Raise both arms overhead and hold your left wrist with your right hand; if your shoulder does not allow it, raise only the left arm and rest your right hand on your hip.",
+    "Grow tall first, then lean your trunk to the right as if sliding between two walls: without turning your chest towards the floor, without leaning forwards or backwards, and without pushing your hips out to the side more than they move on their own.",
+    "Stop when you feel a stretch along your left side, from the waist to the armpit. Hold for 30 seconds breathing calmly, come back to the centre slowly and repeat to the other side; two sets per side."
+  ],
+  "precauciones": [
+    "Feeling a stretch is fine, sharp pain is not: if you feel pain in your lower back or a stabbing pain in your side, lean less or stop.",
+    "If your shoulder bothers you with the arms overhead, keep the top arm at half height or with the hand on your head.",
+    "If you have a disc herniation or low back pain that gets worse when you bend sideways, check with a professional first.",
+    "Return to the centre slowly and without bouncing; if you feel dizzy when lowering the arms, take it more slowly or keep a support nearby."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "oblicuos"
+    ],
+    "sinergista": [
+      "dorsal"
+    ],
+    "estabilizador": [
+      "gluteo_medio",
+      "abdomen"
+    ]
+  },
+  "matices": "No trial has studied this stretch, and we say so plainly: we found no study measuring how much side-bending range people gain from it. The technique is the one in exercise and physiotherapy guides, and the prescription follows the general recommendations for static stretching: about 60 s accumulated per exercise according to the ACSM, and 2-3 daily sets of 30-120 s for long-term range according to a 2025 expert consensus. What gets stretched is anatomical reasoning, not a measurement: the obliques and the quadratus lumborum on the side opposite the lean and, with the arm overhead, the lats. The quadratus lumborum has no zone of its own on the map; the obliques are marked instead. We do not promise better posture or fewer injuries: the experts do not recommend stretching for those purposes. Whether it relieves low back pain has not been studied for this exercise. Before a strength or speed effort a dynamic warm-up is the better choice; this fits better after training.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    }
+  ]
+}
