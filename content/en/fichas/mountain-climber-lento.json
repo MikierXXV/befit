@@ -1,0 +1,47 @@
+{
+  "id": "mountain-climber-lento",
+  "grupo_id": "core",
+  "orden": 17,
+  "nombre": "Slow mountain climber",
+  "resumen": "In a high plank with straight arms, you slowly bring one knee towards your chest and back, alternating legs, without the hips rising or rocking. It is the mountain climber without the rush: trunk control instead of running.",
+  "ejecucion": [
+    "Get into a high plank: hands under your shoulders, arms straight, legs stretched out behind you on the balls of your feet, slightly apart.",
+    "Brace your abs and glutes so your body is straight from head to heels, looking at the floor.",
+    "Lift one foot and bring that knee towards your chest over about two seconds, under your body, without your hips rising or sagging.",
+    "Take the leg back over another two seconds until the ball of the foot is down where it started.",
+    "Repeat with the other leg. Each knee to the chest counts as one rep; stop if your hips start to rise or twist or your back starts to arch."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "intermedio",
+  "musculos": {
+    "principal": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "serrato",
+      "deltoides_anterior",
+      "triceps",
+      "cuadriceps",
+      "gluteo_mayor"
+    ]
+  },
+  "matices": "We have found no peer-reviewed study measuring this exercise on the floor, fast or slow. The closest is the suspended knee tuck, with the feet in straps and both knees moving together: in the cited study, with seventeen active men, the rectus abdominis reached about 44-54% of its maximal contraction and the external oblique about 42%, as medians, with wide variation between people. That is a similar position, not this one: with one foot on the floor and only one leg moving, the demand is probably lower, and by how much has not been measured. Going slowly is chosen so the trunk stays still; that it works the abs harder than a fast pace is reasonable but unproven.",
+  "fuentes": [
+    {
+      "titulo": "Core Muscle Activation in Suspension Training Exercises",
+      "autor": "Cugliari and Boccia, J Hum Kinet, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5384053/"
+    },
+    {
+      "titulo": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+      "autor": "Oliva-Lozano and Muyor, Int J Environ Res Public Health, 2020",
+      "url": "https://doi.org/10.3390/ijerph17124306"
+    }
+  ]
+}

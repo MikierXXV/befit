@@ -1,0 +1,47 @@
+{
+  "id": "mountain-climber-lento",
+  "grupo_id": "core",
+  "orden": 17,
+  "nombre": "Mountain climber lento",
+  "resumen": "En plancha alta, con los brazos estirados, se lleva una rodilla hacia el pecho despacio y se vuelve, alternando las piernas, sin que la cadera suba ni se balancee. Es el escalador sin prisa: control del tronco en lugar de carrera.",
+  "ejecucion": [
+    "Colócate en plancha alta: manos apoyadas bajo los hombros, brazos estirados, piernas estiradas atrás y apoyadas en las puntas de los pies, algo separadas.",
+    "Aprieta el abdomen y los glúteos para que el cuerpo quede recto de la cabeza a los talones, con la mirada al suelo.",
+    "Despega un pie y lleva esa rodilla hacia el pecho en unos dos segundos, por debajo del cuerpo, sin que la cadera suba ni se hunda.",
+    "Devuelve la pierna atrás en otros dos segundos hasta apoyar de nuevo la punta del pie donde estaba.",
+    "Repite con la otra pierna. Cada rodilla al pecho cuenta como una repetición; para si la cadera empieza a subir, a girar o la espalda a arquearse."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "intermedio",
+  "musculos": {
+    "principal": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "serrato",
+      "deltoides_anterior",
+      "triceps",
+      "cuadriceps",
+      "gluteo_mayor"
+    ]
+  },
+  "matices": "No hemos encontrado ningún estudio revisado por pares que mida este ejercicio en el suelo, ni rápido ni lento. Lo más cercano es el «knee tuck» en suspensión, con los pies en unas cintas y las dos rodillas a la vez: en el estudio citado, con diecisiete hombres activos, el recto abdominal rondó el 44-54 % de su contracción máxima y el oblicuo externo el 42 %, en medianas y con mucha variación de una persona a otra. Es una postura parecida, no esta: con un pie apoyado en el suelo y una sola pierna en movimiento la exigencia probablemente es menor, y no se ha medido cuánto. Hacerlo despacio se elige para que el tronco no se mueva; que así trabaje más el abdomen que a ritmo rápido es razonable, pero no está probado.",
+  "fuentes": [
+    {
+      "titulo": "Core Muscle Activation in Suspension Training Exercises",
+      "autor": "Cugliari y Boccia, J Hum Kinet, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5384053/"
+    },
+    {
+      "titulo": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+      "autor": "Oliva-Lozano y Muyor, Int J Environ Res Public Health, 2020",
+      "url": "https://doi.org/10.3390/ijerph17124306"
+    }
+  ]
+}
