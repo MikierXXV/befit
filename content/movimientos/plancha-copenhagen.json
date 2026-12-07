@@ -3,6 +3,10 @@
   "$comment_banco": "El banco es una caja sólida desde el suelo en el validador, y la pierna de abajo, bajo el acolchado, quedaría dentro. Por eso va flexionada, con el pie en X 0,4 y unos 2,5 cm sobre el suelo, fuera de la huella del banco (X 0,6 a 1,1). La pierna de arriba apoya el tobillo en el acolchado. Apoyo declarado como \"pies\": el validador no tiene un valor para la pierna.",
   "id": "plancha-copenhagen",
   "duracion": 4,
+  "cartel": {
+    "fase": 0.5,
+    "encuadre": "fase"
+  },
   "asimetria": 0.2,
   "respiracion": {
     "amplitud": 0.006,

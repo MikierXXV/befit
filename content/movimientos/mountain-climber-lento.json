@@ -13,7 +13,8 @@
     "proporcion": "16 / 9"
   },
   "cartel": {
-    "fase": 0.25
+    "fase": 0.25,
+    "encuadre": "fase"
   },
   "poses": [
     {
