@@ -1,0 +1,63 @@
+{
+  "id": "estiramiento-dorsal-colgado",
+  "grupo_id": "movilidad",
+  "orden": 22,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 20,
+    "max": 30
+  },
+  "nombre": "Passive bar hang",
+  "resumen": "Hang from a high bar with straight arms and relaxed shoulders, letting your body weight stretch the sides of your back and your arms overhead.",
+  "ejecucion": [
+    "Stand under a high pull-up bar. Step onto a bench or box if you cannot reach it, so you do not have to jump.",
+    "Grip it with your palms facing forward, hands shoulder-width apart or slightly wider and your thumbs wrapped around the bar.",
+    "Take your feet off the support and let your body hang with straight arms. Let your shoulders go: they rise towards your ears, and in this exercise that is what you want.",
+    "Keep your legs still and together, without swinging, and feel the stretch in your armpits and the sides of your back. If you cannot hold for the time, let your toes brush the floor or the bench to take some of the weight.",
+    "Hold for 20 to 30 seconds, breathing calmly, and come down by putting your feet back first; do not drop. Do two sets."
+  ],
+  "precauciones": [
+    "If you have dislocated a shoulder, or your shoulder feels unstable or loose, check with a professional first: your body weight pulls on the joint.",
+    "A stretch is fine, sharp pain is not: if it hurts inside the shoulder or you feel a painful click, put your feet down and stop.",
+    "If you feel tingling or numbness in your hands or arms, come down and stop.",
+    "Get on and off with something under your feet: letting go suddenly or jumping to the bar loads the shoulders and elbows all at once."
+  ],
+  "material": [
+    "barra-fija"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "dorsal"
+    ],
+    "sinergista": [
+      "pectoral",
+      "triceps"
+    ],
+    "estabilizador": [
+      "antebrazo"
+    ]
+  },
+  "matices": "No trial has studied the passive hang as a stretch, and that is stated plainly: the technique comes from common practice, not from a study. What is repeated online — that it \"opens\" the space under the acromion or cures shoulder impingement — comes from books and accounts without a control group, and is not claimed here. The cited sources are about stretching in general, not this exercise: two sets of 20-30 s come close to the 60 s accumulated per exercise that the ACSM suggests, and a meta-analysis finds no extra range with more volume. It does not claim to improve posture or prevent injury: experts do not recommend stretching for that purpose. Holding the hang also depends on grip strength, which works the whole time; that is why the forearm is listed as a stabiliser. The lat is mapped to the lats zone; teres major, which is also stretched, has no zone of its own.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}

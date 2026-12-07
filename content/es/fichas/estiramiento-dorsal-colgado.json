@@ -1,0 +1,63 @@
+{
+  "id": "estiramiento-dorsal-colgado",
+  "grupo_id": "movilidad",
+  "orden": 22,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 20,
+    "max": 30
+  },
+  "nombre": "Colgado pasivo de la barra",
+  "resumen": "Colgarse de una barra alta con los brazos estirados y los hombros sueltos, dejando que el peso del cuerpo estire los costados de la espalda y los brazos por encima de la cabeza.",
+  "ejecucion": [
+    "Colócate bajo una barra de dominadas alta. Súbete a un banco o un cajón si no llegas, para no tener que saltar.",
+    "Agárrala con las palmas hacia delante, las manos a la anchura de los hombros o un poco más abiertas y el pulgar rodeando la barra.",
+    "Retira los pies del apoyo y deja el cuerpo colgando con los brazos estirados. Afloja los hombros: suben hacia las orejas, y así debe ser en este ejercicio.",
+    "Deja las piernas quietas y juntas, sin balancearte, y nota la tirantez en las axilas y los costados de la espalda. Si no aguantas el tiempo, deja que las puntas de los pies rocen el suelo o el banco para descargar parte del peso.",
+    "Mantén entre 20 y 30 segundos respirando con calma y baja apoyando primero los pies; no te dejes caer. Haz dos series."
+  ],
+  "precauciones": [
+    "Si has tenido una luxación de hombro, o notas el hombro inestable o flojo, no lo hagas sin consultar: el peso del cuerpo tira de la articulación.",
+    "Tirantez sí, dolor punzante no: si duele dentro del hombro o aparece un chasquido doloroso, apoya los pies y para.",
+    "Si notas hormigueo o adormecimiento en las manos o los brazos, baja y para.",
+    "Sube y baja con un apoyo bajo los pies: soltarse de golpe o saltar a la barra carga hombros y codos de repente."
+  ],
+  "material": [
+    "barra-fija"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "dorsal"
+    ],
+    "sinergista": [
+      "pectoral",
+      "triceps"
+    ],
+    "estabilizador": [
+      "antebrazo"
+    ]
+  },
+  "matices": "No hay ningún ensayo que estudie el colgado pasivo como estiramiento, y se dice sin rodeos: la técnica sale de la práctica habitual, no de un estudio. Lo que se repite por internet —que «abre» el espacio bajo el acromion o cura el pinzamiento de hombro— viene de libros y relatos sin grupo de control, y aquí no se afirma. Las fuentes citadas son de estiramiento en general, no de este ejercicio: dos series de 20-30 s se acercan a los 60 s acumulados por ejercicio que indica el ACSM, y un meta-análisis no ve más rango con más volumen. No se promete mejorar la postura ni prevenir lesiones: los expertos no recomiendan estirar con ese fin. Aguantar colgado depende también de la fuerza de agarre, que trabaja todo el tiempo; por eso el antebrazo figura como estabilizador. El dorsal se anota en la zona «dorsal» del mapa; el redondo mayor, que también se estira, no tiene zona propia.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    }
+  ]
+}
