@@ -1,0 +1,74 @@
+{
+  "id": "core-15-minutos",
+  "nombre": "15-minute core",
+  "resumen": "A short trunk session that fits into a gap in the day: seven exercises in two rounds, no equipment, with the floor as your only support. Add it to another routine or use it on days when time is short.",
+  "nivel": "inicial",
+  "frecuencia": 3,
+  "dias": [
+    {
+      "nombre": "Core session",
+      "ejercicios": [
+        {
+          "ejercicio": "plancha-frontal",
+          "series": 2,
+          "min": 20,
+          "max": 45
+        },
+        {
+          "ejercicio": "bicho-muerto",
+          "series": 2,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "ejercicio": "plancha-lateral",
+          "series": 2,
+          "min": 15,
+          "max": 30
+        },
+        {
+          "ejercicio": "perro-pajaro",
+          "series": 2,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "ejercicio": "hollow-hold",
+          "series": 2,
+          "min": 15,
+          "max": 30
+        },
+        {
+          "ejercicio": "mountain-climber-lento",
+          "series": 2,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "ejercicio": "plancha-oso",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ],
+  "matices": "Fifteen minutes comes from two rounds of seven exercises with about 20 seconds of rest between them; if you have time left, do a third round. The numbers for the planks and the hollow hold are seconds; the rest are repetitions, and for the dead bug, the bird dog and the side plank they are per side. What matters is keeping the spine neutral: when the lower back sags, stop and rest before carrying on. The evidence on which exercise activates each trunk muscle most is electrical activity in small studies, not long-term results, so it helps you choose variations, not promise a flat stomach.",
+  "fuentes": [
+    {
+      "titulo": "Influence of Abdominal Hollowing Maneuver on the Core Musculature Activation during the Prone Plank Exercise",
+      "autor": "García-Jaén, Cortell-Tormo, Hernández-Sánchez and Tortosa-Martínez, Int J Environ Res Public Health, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600276/"
+    },
+    {
+      "titulo": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+      "autor": "Oliva-Lozano and Muyor, Int J Environ Res Public Health, 2020",
+      "url": "https://doi.org/10.3390/ijerph17124306"
+    },
+    {
+      "titulo": "Electromyographic Changes in Trunk Muscles During Graded Lumbar Stabilization Exercises",
+      "autor": "Kim et al., PM R, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27317910/"
+    }
+  ]
+}

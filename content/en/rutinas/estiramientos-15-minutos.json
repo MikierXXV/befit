@@ -1,0 +1,92 @@
+{
+  "id": "estiramientos-15-minutos",
+  "nombre": "15-minute stretching",
+  "resumen": "A full-body stretching round for the end of a workout or a rest day: ten positions, each done twice for about 20 to 40 seconds. No equipment, just a wall and the floor.",
+  "nivel": "inicial",
+  "frecuencia": 4,
+  "dias": [
+    {
+      "nombre": "Stretching round",
+      "ejercicios": [
+        {
+          "ejercicio": "estiramiento-dorsal-nino",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cobra",
+          "series": 2,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "ejercicio": "estiramiento-flexor-cadera",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-isquios-tumbado",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-piriforme-figura-4",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cuadriceps-de-pie",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-gemelo-pared",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-pectoral-esquina",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cruzado-hombro",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-triceps-cabeza",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ],
+  "matices": "The numbers are seconds per side and per set: two passes of 20 to 40 seconds add up to about 15 minutes with the changes of position. Held stretches increase range of motion in the short term; the effect on soreness or injury prevention is much less clear, and right before a maximal effort they can cost some strength, so they fit best at the end of the session. Stretch until you feel tension, never pain.",
+  "fuentes": [
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay and McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

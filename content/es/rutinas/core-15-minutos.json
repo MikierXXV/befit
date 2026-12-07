@@ -1,0 +1,74 @@
+{
+  "id": "core-15-minutos",
+  "nombre": "Core en 15 minutos",
+  "resumen": "Una sesión corta de tronco que cabe en un hueco del día: siete ejercicios en dos rondas, sin material y con el suelo como único apoyo. Para sumar a otra rutina o para los días en que no hay tiempo de más.",
+  "nivel": "inicial",
+  "frecuencia": 3,
+  "dias": [
+    {
+      "nombre": "Sesión de core",
+      "ejercicios": [
+        {
+          "ejercicio": "plancha-frontal",
+          "series": 2,
+          "min": 20,
+          "max": 45
+        },
+        {
+          "ejercicio": "bicho-muerto",
+          "series": 2,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "ejercicio": "plancha-lateral",
+          "series": 2,
+          "min": 15,
+          "max": 30
+        },
+        {
+          "ejercicio": "perro-pajaro",
+          "series": 2,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "ejercicio": "hollow-hold",
+          "series": 2,
+          "min": 15,
+          "max": 30
+        },
+        {
+          "ejercicio": "mountain-climber-lento",
+          "series": 2,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "ejercicio": "plancha-oso",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ],
+  "matices": "Quince minutos salen de dos rondas de siete ejercicios con unos 20 segundos de pausa entre ellos; si te sobra tiempo, haz una tercera ronda. Los números de las planchas y del hollow hold son segundos; en el resto son repeticiones, y en el bicho muerto, el perro-pájaro y la plancha lateral, por lado. Lo que importa es mantener la postura neutra de la columna: cuando se hunde la zona lumbar, para y descansa antes de seguir. La evidencia sobre qué ejercicio activa más cada músculo del tronco es de actividad eléctrica en estudios pequeños, no de resultados a largo plazo, así que sirve para elegir variantes, no para prometer un vientre plano.",
+  "fuentes": [
+    {
+      "titulo": "Influence of Abdominal Hollowing Maneuver on the Core Musculature Activation during the Prone Plank Exercise",
+      "autor": "García-Jaén, Cortell-Tormo, Hernández-Sánchez y Tortosa-Martínez, Int J Environ Res Public Health, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600276/"
+    },
+    {
+      "titulo": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+      "autor": "Oliva-Lozano y Muyor, Int J Environ Res Public Health, 2020",
+      "url": "https://doi.org/10.3390/ijerph17124306"
+    },
+    {
+      "titulo": "Electromyographic Changes in Trunk Muscles During Graded Lumbar Stabilization Exercises",
+      "autor": "Kim et al., PM R, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27317910/"
+    }
+  ]
+}

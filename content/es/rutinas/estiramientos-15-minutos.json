@@ -1,0 +1,92 @@
+{
+  "id": "estiramientos-15-minutos",
+  "nombre": "Estiramientos en 15 minutos",
+  "resumen": "Una tanda de estiramientos de cuerpo entero para el final del entreno o para un día de descanso: diez posturas, cada una dos veces de unos 20 a 40 segundos. Sin material, solo una pared y el suelo.",
+  "nivel": "inicial",
+  "frecuencia": 4,
+  "dias": [
+    {
+      "nombre": "Tanda de estiramientos",
+      "ejercicios": [
+        {
+          "ejercicio": "estiramiento-dorsal-nino",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cobra",
+          "series": 2,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "ejercicio": "estiramiento-flexor-cadera",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-isquios-tumbado",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-piriforme-figura-4",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cuadriceps-de-pie",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-gemelo-pared",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-pectoral-esquina",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-cruzado-hombro",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "ejercicio": "estiramiento-triceps-cabeza",
+          "series": 2,
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ],
+  "matices": "Los números son segundos por lado y por serie: dos pasadas de 20 a 40 segundos suman unos 15 minutos con los cambios de postura. Los estiramientos mantenidos aumentan el rango de movimiento a corto plazo; el efecto sobre las agujetas o la prevención de lesiones está mucho menos claro, y justo antes de un esfuerzo máximo pueden restar algo de fuerza, así que van mejor al final de la sesión. Estira hasta notar tensión, nunca dolor.",
+  "fuentes": [
+    {
+      "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "autor": "Behm, Blazevich, Kay y McHugh, Appl Physiol Nutr Metab, 2016",
+      "url": "https://doi.org/10.1139/apnm-2015-0235"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}
