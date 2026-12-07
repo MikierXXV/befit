@@ -13,6 +13,7 @@
   },
   "nombre": "Estiramiento lateral del tronco de pie",
   "resumen": "De pie y con los brazos arriba, inclinar el tronco hacia un lado sin girarlo ni adelantar la cadera, para estirar el costado contrario de la cintura a la axila.",
+  "movimiento_id": "estiramiento-lateral-tronco",
   "ejecucion": [
     "De pie, con los pies a la anchura de la cadera, las rodillas estiradas sin bloquearlas y el peso repartido entre los dos pies.",
     "Sube los dos brazos por encima de la cabeza y agarra la muñeca izquierda con la mano derecha; si el hombro no lo permite, sube solo el brazo izquierdo y apoya la mano derecha en la cadera.",
