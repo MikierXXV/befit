@@ -24,7 +24,8 @@
         0,
         0
       ],
-      "despegue": 0.068,
+      "despegue": 0.060,
+      "brazo": 0.44,
       "angulo": 5,
       "agarre_marco": {
         "i": [
