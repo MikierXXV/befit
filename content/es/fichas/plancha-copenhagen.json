@@ -1,0 +1,47 @@
+{
+  "id": "plancha-copenhagen",
+  "grupo_id": "core",
+  "orden": 19,
+  "nombre": "Plancha Copenhagen",
+  "resumen": "Una plancha lateral sobre el antebrazo con la pierna de arriba apoyada en un banco y la de abajo en el aire. Además del lado del tronco, carga los aductores de la pierna apoyada.",
+  "ejecucion": [
+    "Túmbate de lado junto a un banco plano, con el codo de abajo bajo el hombro y el antebrazo en el suelo, perpendicular al cuerpo.",
+    "Apoya en el banco la pierna de arriba: la cara interna de la rodilla en la versión corta, más fácil, o la cara interna del tobillo y el pie en la larga. La pierna de abajo queda debajo del banco, sin apoyarse.",
+    "Aprieta la pierna de arriba contra el banco y sube la cadera hasta dejar el cuerpo en línea recta de la cabeza a los pies, sin que la cadera caiga ni se vaya hacia atrás. La pierna de abajo puede subir hasta rozar el banco por debajo.",
+    "Aguanta respirando con normalidad, y para cuando la cadera empiece a caer o notes dolor en la ingle. Baja con control y cambia de lado.",
+    "Empieza por la versión corta, con la rodilla en el banco, y pasa a la larga cuando la aguantes bien por los dos lados."
+  ],
+  "material": [
+    "banco"
+  ],
+  "nivel": "intermedio",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "musculos": {
+    "principal": [
+      "aductores",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "abdomen",
+      "gluteo_medio"
+    ],
+    "estabilizador": [
+      "erectores",
+      "deltoides_posterior"
+    ]
+  },
+  "matices": "Los dos ensayos citados no probaron esta plancha estática en banco, sino el «Copenhagen» dinámico: un compañero sujeta la pierna de arriba y el jugador sube y baja el cuerpo. En 24 futbolistas sub-19, ocho semanas de ese ejercicio subieron la fuerza excéntrica de los aductores un 35,7 %, sin cambios en el grupo de control. En un ensayo con 652 futbolistas semiprofesionales noruegos, con un programa basado en él, la prevalencia media de molestias de ingle declaradas durante la temporada fue del 13,5 % en los equipos que lo hicieron, frente al 21,3 % en los que no (un riesgo un 41 % menor). Ese resultado es de un programa concreto, con su dosis, en futbolistas varones, y mide molestias referidas por ellos, no lesiones diagnosticadas: no dice que esta versión isométrica, ni en otras personas, prevenga lesiones de ingle. La plancha en banco es una adaptación habitual del mismo gesto; que gane fuerza en la misma medida no está medido.",
+  "fuentes": [
+    {
+      "titulo": "Large eccentric strength increase using the Copenhagen Adduction exercise in football: a randomized controlled trial",
+      "autor": "Ishøi, Sørensen, Kaae y cols., Scand J Med Sci Sports, 2016",
+      "url": "https://doi.org/10.1111/sms.12585"
+    },
+    {
+      "titulo": "The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial",
+      "autor": "Harøy, Clarsen, Wiger y cols., Br J Sports Med, 2019",
+      "url": "https://doi.org/10.1136/bjsports-2017-098937"
+    }
+  ]
+}

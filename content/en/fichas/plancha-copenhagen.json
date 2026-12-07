@@ -1,0 +1,47 @@
+{
+  "id": "plancha-copenhagen",
+  "grupo_id": "core",
+  "orden": 19,
+  "nombre": "Copenhagen plank",
+  "resumen": "A side plank on the forearm with the top leg resting on a bench and the bottom one in the air. On top of the side of the trunk, it loads the adductors of the supported leg.",
+  "ejecucion": [
+    "Lie on your side next to a flat bench, with your bottom elbow under your shoulder and the forearm on the floor, at right angles to your body.",
+    "Rest your top leg on the bench: the inside of the knee for the short, easier version, or the inside of the ankle and foot for the long one. The bottom leg stays under the bench, unsupported.",
+    "Press the top leg into the bench and lift your hips until your body is in a straight line from head to feet, without the hips sagging or drifting back. The bottom leg can rise until it brushes the underside of the bench.",
+    "Hold while breathing normally, and stop when your hips start to drop or you feel pain in the groin. Lower with control and switch sides.",
+    "Start with the short version, knee on the bench, and move on to the long one once you can hold it well on both sides."
+  ],
+  "material": [
+    "banco"
+  ],
+  "nivel": "intermedio",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "musculos": {
+    "principal": [
+      "aductores",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "abdomen",
+      "gluteo_medio"
+    ],
+    "estabilizador": [
+      "erectores",
+      "deltoides_posterior"
+    ]
+  },
+  "matices": "Neither of the two trials cited tested this static plank on a bench, but the dynamic \"Copenhagen\": a partner holds the top leg and the player lowers and raises the body. In 24 under-19 footballers, eight weeks of that exercise raised eccentric adductor strength by 35.7%, with no change in the control group. In a trial with 652 Norwegian semi-professional footballers, with a programme built on it, the average in-season prevalence of self-reported groin problems was 13.5% in the teams that did it versus 21.3% in those that did not (41% lower risk). That result belongs to a specific programme, with its own dose, in male footballers, and it measures problems the players reported, not diagnosed injuries: it does not show that this isometric version, or use in other people, prevents groin injuries. The bench plank is a common adaptation of the same movement; whether it builds strength to the same degree has not been measured.",
+  "fuentes": [
+    {
+      "titulo": "Large eccentric strength increase using the Copenhagen Adduction exercise in football: a randomized controlled trial",
+      "autor": "Ishøi, Sørensen, Kaae et al., Scand J Med Sci Sports, 2016",
+      "url": "https://doi.org/10.1111/sms.12585"
+    },
+    {
+      "titulo": "The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial",
+      "autor": "Harøy, Clarsen, Wiger et al., Br J Sports Med, 2019",
+      "url": "https://doi.org/10.1136/bjsports-2017-098937"
+    }
+  ]
+}
