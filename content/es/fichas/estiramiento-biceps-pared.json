@@ -1,0 +1,62 @@
+{
+  "id": "estiramiento-biceps-pared",
+  "grupo_id": "movilidad",
+  "orden": 23,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento de bíceps contra la pared",
+  "resumen": "De pie y de lado a una pared, con el brazo estirado hacia atrás a la altura del hombro y la palma apoyada en ella, girar el tronco hacia fuera para estirar el bíceps y la parte delantera del hombro.",
+  "ejecucion": [
+    "Ponte de pie de lado a una pared, a medio paso de ella, con los pies a la anchura de la cadera.",
+    "Estira hacia atrás el brazo más cercano a la pared, a la altura del hombro, y apoya la palma plana en ella con los dedos apuntando hacia atrás y el codo recto, sin bloquearlo con fuerza.",
+    "Con la mano quieta en la pared, gira despacio el pecho y los pies hacia el lado contrario hasta notar tirantez en el bíceps y en la parte delantera del hombro. El hombro se queda bajo, sin subir hacia la oreja.",
+    "Mantén 30 segundos respirando con calma, sin rebotes. Deshaz el giro despacio y cambia de brazo; con dos series por lado suman 60 segundos."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: si notas dolor delante del hombro o en el codo, gira menos o baja la mano.",
+    "Con luxación anterior o inestabilidad de hombro, ojo: el brazo atrás y abierto es su posición de riesgo. Tras una cirugía de hombro, consulta antes.",
+    "Si aparece hormigueo o adormecimiento en el brazo o en los dedos, para: la postura también tensa los nervios del brazo.",
+    "Con una tendinitis del bíceps o una rotura reciente del tendón, no lo estires sin indicación."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "biceps"
+    ],
+    "sinergista": [
+      "deltoides_anterior",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "trapecio_medio"
+    ]
+  },
+  "matices": "No hay estudios de este estiramiento concreto contra la pared. Lo más cercano es una medición con elastografía en 15 hombres jóvenes sanos: con el codo estirado y el antebrazo en pronación, el bíceps se tensó más que en reposo en dos posturas, el hombro extendido con rotación externa y el brazo abierto hacia atrás a la altura del hombro (abducción horizontal) con rotación interna. La porción larga se tensó más con la primera y la corta, con la segunda. Esta versión de pared se parece a la segunda, pero no es igual: la palma suele ir con el pulgar arriba, no en pronación, así que el estudio orienta pero no la mide. Es además un efecto inmediato en personas sanas, sin datos de dolor, función ni lesión. No se afirma que prevenga lesiones de hombro ni que corrija la postura. Los 2 × 30 s por lado son una pauta práctica dentro de lo que indican el ACSM y un consenso de expertos de 2025, no probada para este gesto.",
+  "fuentes": [
+    {
+      "titulo": "Effects of shoulder position during static stretching on shear elastic modulus of biceps brachii muscle",
+      "autor": "Iwane, Yanase, Ikezoe e Ichihashi, J Biomech, 2023",
+      "url": "https://doi.org/10.1016/j.jbiomech.2023.111698"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

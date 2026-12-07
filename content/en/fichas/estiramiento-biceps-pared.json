@@ -1,0 +1,62 @@
+{
+  "id": "estiramiento-biceps-pared",
+  "grupo_id": "movilidad",
+  "orden": 23,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Wall biceps stretch",
+  "resumen": "Standing side-on to a wall, with the arm straight back at shoulder height and the palm flat against it, turn your torso away to stretch the biceps and the front of the shoulder.",
+  "ejecucion": [
+    "Stand side-on to a wall, half a step away from it, with your feet hip-width apart.",
+    "Reach the arm nearest the wall straight back at shoulder height and place your palm flat on the wall, fingers pointing backwards and elbow straight without forcing it locked.",
+    "Keeping your hand still on the wall, slowly turn your chest and feet away from it until you feel a pull in the biceps and the front of the shoulder. Keep the shoulder down, not hunched towards your ear.",
+    "Hold for 30 seconds, breathing calmly, without bouncing. Unwind slowly and switch arms; two sets per side add up to 60 seconds."
+  ],
+  "precauciones": [
+    "A pull is fine, a sharp pain is not: if you feel pain at the front of the shoulder or in the elbow, turn less or lower your hand.",
+    "With a past anterior dislocation or an unstable shoulder, take care: the arm back and out is its risk position. After shoulder surgery, ask first.",
+    "If you feel tingling or numbness in the arm or fingers, stop: the position also puts tension on the nerves of the arm.",
+    "With biceps tendinitis or a recent tendon tear, do not stretch it without advice."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "biceps"
+    ],
+    "sinergista": [
+      "deltoides_anterior",
+      "pectoral"
+    ],
+    "estabilizador": [
+      "trapecio_medio"
+    ]
+  },
+  "matices": "There are no studies of this particular wall stretch. The closest is an elastography study in 15 healthy young men: with the elbow straight and the forearm pronated, the biceps was under more tension than at rest in two positions, the shoulder extended with external rotation and the arm taken back at shoulder height (horizontal abduction) with internal rotation. The long head was stretched more in the first and the short head in the second. This wall version resembles the second but is not the same: the palm usually sits thumb up rather than pronated, so the study points the way but does not measure it. It is also an immediate effect in healthy people, with no data on pain, function or injury. No claim is made that it prevents shoulder injuries or corrects posture. The 2 × 30 s per side is a practical dose within what the ACSM and a 2025 expert consensus recommend, not tested for this stretch.",
+  "fuentes": [
+    {
+      "titulo": "Effects of shoulder position during static stretching on shear elastic modulus of biceps brachii muscle",
+      "autor": "Iwane, Yanase, Ikezoe and Ichihashi, J Biomech, 2023",
+      "url": "https://doi.org/10.1016/j.jbiomech.2023.111698"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}
