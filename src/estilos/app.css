@@ -1718,6 +1718,9 @@ body.con-descanso { padding-bottom: 7.5rem; }
 
   /* El hueco que ocupa la barra, para que no tape el pie ni lo último de cada lista. */
   #sitio { padding-bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px)); }
+  /* En #/fin, donde la página se acaba y el pie es lo último, un respiro sobre la barra: con el pie
+     pegado a ella parecía medio tapado. */
+  body:has(.fin) #sitio { padding-bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px) + var(--e6)); }
   html { scroll-padding-bottom: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px) + var(--e3)); }
 
   /* La barra del descanso se apila encima de la barra inferior, nunca debajo. */
