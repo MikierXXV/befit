@@ -1,0 +1,280 @@
+{
+  "$comment": "Ángulos en grados y posiciones en metros, con el maniquí mirando a +Z. Plancha del oso: cuadrupedia, con los dedos de los pies apoyados (metatarso, talón arriba) y las rodillas despegadas unos 3 cm en «sostener». Es isométrica: el único recorrido es la subida a «sostener» y la bajada al final; entre medias lo que se mueve es la respiración, poca (0,002), que sube y baja el hombro y la cadera unos milímetros. Por eso la muñeca lleva un objetivo distinto en cada pose: la distancia hombro-muñeca queda en el largo del brazo (0,547) en todo el ciclo y el codo no se dobla. El tronco va inclinado 80° con el hombro sobre la cadera, no con toda la cadera subida: subir la cadera levantaba la rodilla. Los pies no se escriben en ángulos: el tobillo va al objetivo y el metatarso se apoya en el suelo. El polo de la rodilla es lo que la despega: −1 deja la espinilla en el suelo («inicio»), −0,45 la deja a unos 3 cm («sostener»).",
+  "id": "plancha-oso",
+  "duracion": 5,
+  "asimetria": 0,
+  "respiracion": {
+    "amplitud": 0.002,
+    "ciclos": 1
+  },
+  "camara": {
+    "vista": "lateral",
+    "proporcion": "16 / 9"
+  },
+  "cartel": {
+    "fase": 0.5
+  },
+  "poses": [
+    {
+      "t": 0,
+      "curva": "esfuerzo",
+      "etiqueta": "inicio",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.495,
+          -0.12
+        ],
+        "orientacion": {
+          "inclinacion": 80
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.0546,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.0546,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.12,
+            0.2,
+            -0.56
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -1,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    },
+    {
+      "t": 0.2,
+      "curva": "lineal",
+      "etiqueta": "sostener",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.495,
+          -0.12
+        ],
+        "orientacion": {
+          "inclinacion": 80
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.0588,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.0588,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.12,
+            0.2,
+            -0.56
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -0.45,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    },
+    {
+      "t": 0.8,
+      "curva": "controlada",
+      "pelvis": {
+        "posicion": [
+          0,
+          0.495,
+          -0.12
+        ],
+        "orientacion": {
+          "inclinacion": 80
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.0504,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.0504,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.12,
+            0.2,
+            -0.56
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -0.45,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    },
+    {
+      "t": 1,
+      "pelvis": {
+        "posicion": [
+          0,
+          0.495,
+          -0.12
+        ],
+        "orientacion": {
+          "inclinacion": 80
+        }
+      },
+      "columna": {
+        "flexion": 0
+      },
+      "cuello": {
+        "flexion": 0
+      },
+      "brazos": {
+        "i": {
+          "objetivo": [
+            0.19,
+            0.0546,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        },
+        "d": {
+          "objetivo": [
+            -0.19,
+            0.0546,
+            0.4
+          ],
+          "codo_hacia": [
+            0,
+            -1,
+            0
+          ],
+          "mano_plana": true,
+          "cierre": 0
+        }
+      },
+      "piernas": {
+        "ambos": {
+          "objetivo": [
+            0.12,
+            0.2,
+            -0.56
+          ],
+          "rodilla_hacia": [
+            0.2,
+            -1,
+            0.2
+          ],
+          "apoyo": "metatarso"
+        }
+      }
+    }
+  ]
+}
