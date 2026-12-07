@@ -1,0 +1,47 @@
+{
+  "id": "plancha-inversa",
+  "grupo_id": "core",
+  "orden": 18,
+  "nombre": "Reverse plank",
+  "resumen": "Face up, supported on your hands behind your hips and on your heels, you lift your hips until shoulders, hips and heels are in line, and hold. It is the plank turned over: it mainly works the back of the trunk.",
+  "ejecucion": [
+    "Sit on the floor with your legs straight out in front, together or hip-width apart.",
+    "Put your hands on the floor behind your hips, under your shoulders or slightly behind them, fingers pointing towards your feet and arms straight.",
+    "Press the floor with your hands and heels and lift your hips until shoulders, hips and heels form a straight line, toes pointing up.",
+    "Keep your chest open, your shoulders away from your ears and your head in line with your trunk, looking up and slightly towards your feet.",
+    "Hold while breathing normally, and lower your hips to the floor when they start to drop or your shoulders start to shrug."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "intermedio",
+  "medida": "tiempo",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "gluteo_mayor"
+    ],
+    "sinergista": [
+      "isquiotibiales",
+      "deltoides_posterior",
+      "triceps"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "abdomen"
+    ]
+  },
+  "matices": "In the first cited study, with nine recreationally trained men and 30-second holds, this same position — straight arms and support on the heels — activated the lumbar erectors at about half their maximal contraction, roughly eight to nine times as much as the front plank on the forearms; the other way round, the external oblique worked much harder in the front plank. Another study, with 20 university students, measured a similar face-up plank, though we could not check whether on straight arms or on the elbows, and found the lumbar erectors much lower: about 11% of their maximum, and 20% with a single leg on a suspended support. That the figures differ so much suggests they depend on how it is done and measured. So this plank complements the front plank rather than replacing it. The glutes, hamstrings and shoulders were not measured: their role here comes from the position, not the study. With nine participants and a single session of measurements, it says nothing about what weeks of training bring, or about back pain.",
+  "fuentes": [
+    {
+      "titulo": "Core Muscle Activation With Foam Rolling and Static Planks",
+      "autor": "Zahiri, Alizadeh, Daneshjoo, Pike, Konrad and Behm, Front Physiol, 2022",
+      "url": "https://doi.org/10.3389/fphys.2022.852094"
+    },
+    {
+      "titulo": "Trunk muscle activity during different variations of the supine plank exercise",
+      "autor": "Calatayud et al., Musculoskelet Sci Pract, 2017",
+      "url": "https://doi.org/10.1016/j.msksp.2017.01.011"
+    }
+  ]
+}

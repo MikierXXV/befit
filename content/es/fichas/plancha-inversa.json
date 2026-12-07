@@ -1,0 +1,47 @@
+{
+  "id": "plancha-inversa",
+  "grupo_id": "core",
+  "orden": 18,
+  "nombre": "Plancha inversa",
+  "resumen": "Boca arriba, apoyado en las manos detrás de la cadera y en los talones, se sube la cadera hasta que hombros, cadera y talones quedan en línea, y se aguanta. Es la plancha del revés: trabaja sobre todo la parte de atrás del tronco.",
+  "ejecucion": [
+    "Siéntate en el suelo con las piernas estiradas al frente y juntas, o separadas el ancho de la cadera.",
+    "Apoya las manos en el suelo detrás de la cadera, bajo los hombros o un poco por detrás, con los dedos apuntando hacia los pies y los brazos estirados.",
+    "Empuja el suelo con las manos y los talones y sube la cadera hasta que hombros, cadera y talones formen una línea recta, con las puntas de los pies hacia arriba.",
+    "Mantén el pecho abierto, los hombros lejos de las orejas y la cabeza en línea con el tronco, mirando hacia arriba y algo hacia los pies.",
+    "Aguanta respirando con normalidad, y baja la cadera al suelo cuando empiece a caer o los hombros a encogerse."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "intermedio",
+  "medida": "tiempo",
+  "musculos": {
+    "principal": [
+      "erectores",
+      "gluteo_mayor"
+    ],
+    "sinergista": [
+      "isquiotibiales",
+      "deltoides_posterior",
+      "triceps"
+    ],
+    "estabilizador": [
+      "trapecio_medio",
+      "abdomen"
+    ]
+  },
+  "matices": "En el primer estudio citado, con nueve hombres con entrenamiento recreativo y apoyos de 30 segundos, esta misma postura —brazos estirados y apoyo en los talones— activó los erectores lumbares alrededor de la mitad de su contracción máxima, unas ocho o nueve veces lo que en la plancha frontal sobre antebrazos; al revés, el oblicuo externo trabajó mucho más en la frontal. Otro estudio, con 20 universitarios, midió una plancha boca arriba parecida, sin que hayamos podido comprobar si con los brazos estirados o sobre los codos, y vio los erectores lumbares mucho más bajos: en torno al 11 % de su máximo, y al 20 % con una sola pierna apoyada en un soporte suspendido. Que las cifras difieran tanto indica que dependen de cómo se haga y se mida. Así que esta plancha complementa a la frontal, no la sustituye. Glúteos, isquiotibiales y hombros no se midieron: su papel aquí sale de la postura, no del estudio. Con nueve participantes y un solo día de mediciones, no dice nada de qué se gana entrenándola semanas, ni de dolor de espalda.",
+  "fuentes": [
+    {
+      "titulo": "Core Muscle Activation With Foam Rolling and Static Planks",
+      "autor": "Zahiri, Alizadeh, Daneshjoo, Pike, Konrad y Behm, Front Physiol, 2022",
+      "url": "https://doi.org/10.3389/fphys.2022.852094"
+    },
+    {
+      "titulo": "Trunk muscle activity during different variations of the supine plank exercise",
+      "autor": "Calatayud et al., Musculoskelet Sci Pract, 2017",
+      "url": "https://doi.org/10.1016/j.msksp.2017.01.011"
+    }
+  ]
+}
