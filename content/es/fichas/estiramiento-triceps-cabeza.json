@@ -13,6 +13,7 @@
   },
   "nombre": "Estiramiento de tríceps por encima de la cabeza",
   "resumen": "Con el codo arriba junto a la cabeza y la mano bajando por la espalda, la otra mano empuja el codo con suavidad para estirar la parte trasera del brazo.",
+  "movimiento_id": "estiramiento-triceps-cabeza",
   "ejecucion": [
     "De pie, con los pies a la anchura de la cadera, las rodillas sueltas y el abdomen algo firme, sube un brazo estirado por encima de la cabeza.",
     "Dobla ese codo del todo y deja caer la mano por detrás de la cabeza hasta la espalda, entre los omóplatos, con el codo apuntando al techo y cerca de la oreja.",
