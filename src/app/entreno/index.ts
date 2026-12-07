@@ -110,7 +110,9 @@ export function montarEntreno(ficha: HTMLElement, f: Ficha, ruta: Ruta): Entreno
       </p>
       <ol class="entreno-barra">${r.items.map((x, n) => {
         const estado = x.completo ? 'hecho' : n === i ? 'actual' : 'pendiente';
-        return `<li data-estado="${estado}"><span class="oculto">${t('entreno.ejercicio_n').replace('{n}', String(n + 1)).replace('{estado}', t(estado === 'hecho' ? 'entreno.hecho_estado' : `entreno.${estado}`))}</span></li>`;
+        // A medias, el tramo se llena en proporción a las series hechas: una de tres ya se nota.
+        const parte = x.completo ? 1 : x.previstas ? x.hechas / x.previstas : 0;
+        return `<li data-estado="${estado}" style="--parte: ${parte}"><span class="oculto">${t('entreno.ejercicio_n').replace('{n}', String(n + 1)).replace('{estado}', t(estado === 'hecho' ? 'entreno.hecho_estado' : `entreno.${estado}`))}</span></li>`;
       }).join('')}</ol>
       <div class="entreno-mandos">
         <button type="button" class="boton" data-paso="-1" ${antes === null ? 'disabled' : ''}><span class="icono" aria-hidden="true">←</span>${t('entreno.anterior')}</button>

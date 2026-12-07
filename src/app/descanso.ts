@@ -86,6 +86,9 @@ function terminar(): void {
   cierre = window.setTimeout(cerrar, AVISO_MS);
 }
 
+/** Quita el descanso en marcha: al terminar el entreno ya no hay serie siguiente que esperar. */
+export const pararDescanso = (): void => { if (estado) cerrar(); };
+
 function cerrar(): void {
   clearInterval(intervalo);
   clearTimeout(cierre);

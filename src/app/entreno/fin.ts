@@ -9,6 +9,7 @@
 import { datos } from '../almacen';
 import { hoy, reloj } from '../calculos.js';
 import { fichaPorId } from '../contenido';
+import { pararDescanso } from '../descanso';
 import { resumen } from '../entreno.js';
 import { enlace, type Ruta } from '../rutas';
 import { t } from '../textos';
@@ -27,6 +28,8 @@ function textoSerie(s: { peso?: number; reps?: number; segundos?: number }): str
 
 export function montarFin(el: HTMLElement, ruta: Ruta): void {
   const de = ruta.de ?? 'hoy';
+  // Terminado el día, la barra del descanso solo taparía el resumen y el pie.
+  pararDescanso();
   const ids = ejerciciosDe(de).map((o) => o.ejercicio);
   const r = resumen(datos().series, hoy(), ids, inicioDe(de));
   const nombre = r.mejor ? fichaPorId(r.mejor.ejercicio)?.nombre ?? r.mejor.ejercicio : '';
@@ -35,7 +38,7 @@ export function montarFin(el: HTMLElement, ruta: Ruta): void {
     : `<dl class="datos">
         <div class="dato"><dt>${t('fin.series')}</dt><dd>${r.series}</dd></div>
         <div class="dato"><dt>${t('fin.tiempo')}</dt><dd>${reloj(r.segundos)}</dd></div>
-        ${r.mejor ? `<div class="dato"><dt>${t('fin.mejor')}</dt><dd>${escapar(nombre)} · ${textoSerie(r.mejor)}</dd></div>` : ''}
+        ${r.mejor ? `<div class="dato"><dt>${t('fin.mejor')}</dt><dd>${escapar(nombre)} · <span class="serie">${textoSerie(r.mejor)}</span></dd></div>` : ''}
       </dl>`;
   el.insertAdjacentHTML('beforeend', `<p><a class="boton principal" href="${enlace({ vista: 'hoy', filtros: {} })}">${t('fin.volver')}</a></p>`);
 }

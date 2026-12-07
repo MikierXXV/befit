@@ -1732,16 +1732,47 @@ body.con-descanso { padding-bottom: 7.5rem; }
 }
 
 /* ------------------------------------------------------------- modo entreno -- */
-/* La hoja plegada crece lo justo para llevar el recorrido y los dos botones grandes. */
-.ficha-fija.en-entreno { --panel-plegado: calc(8rem + var(--e16) + var(--e8)); }
+/*
+ * La hoja plegada mide lo que lleva: el recorrido, los dos botones grandes y el nombre. En el
+ * móvil sobra lo que ya dice el recorrido —el grupo y el «N de M» repetido—: con ellos, y con la
+ * barra del descanso, al maniquí le quedaba una tira de 60 px.
+ */
+@container (max-width: 44.99rem) {
+  .ficha-fija.en-entreno:not(.llena) header :is(.grupo, .posicion span:first-child) { display: none; }
+  .ficha-fija.en-entreno:not(.llena) header { padding-bottom: var(--e2); }
+  /* La línea de tiempo y sus rótulos (unos 70 px) se quedan en la ficha normal: entrenando se mira
+     el gesto, no se para en una etapa, y con ella el lienzo medía 93 px de 265 con el descanso. */
+  .ficha-fija.en-entreno .figura .tiempo { display: none; }
+  /* Y la velocidad: sin ella, pausa y vistas caben en UNA fila de mandos (eran dos, 112 px). */
+  .ficha-fija.en-entreno .figura .controles .grupo:not(.vistas, .tinte) { display: none; }
+  /* Las vistas solas llenan la fila: la pausa sube a la escena, bajo «Volver», como el tinte a la derecha. */
+  .ficha-fija.en-entreno .figura .controles .reproducir { position: absolute; z-index: 1; top: 4rem; left: var(--e2); }
+}
+/*
+ * Entrenando, el descanso va en UNA fila (qué, tiempo y los tres mandos): es lo que más se repite y
+ * en dos filas le quitaba al maniquí otros 50 px. La ficha le reserva solo ese alto.
+ */
+body:has(.en-entreno) .descanso .dentro {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "que tiempo mandos";
+  gap: var(--e2) var(--e3);
+  padding: var(--e2) var(--e2) var(--e2) var(--e3);
+}
+body:has(.en-entreno) .descanso .tiempo { font-size: var(--t-medio); }
+body:has(.en-entreno) .descanso .mandos .boton { min-width: 44px; padding-inline: var(--e2); }
+body.con-descanso:has(.en-entreno) .ficha-fija:not(.llena) { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 5rem); }
+body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5rem); }
+/* La mejor serie del día no se parte entre el peso y las repeticiones. */
+.fin .serie { white-space: nowrap; }
 .ficha-fija .entreno { flex: none; display: grid; gap: var(--e2); padding-bottom: var(--e2); }
 .ficha-fija .entreno-cuenta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e1) var(--e3); margin: 0; }
 .ficha-fija .entreno-cuenta span { color: var(--texto-secundario); }
 /* Segmentada: un tramo por ejercicio. El estado va en el color Y en el grosor, no solo en el color. */
 .ficha-fija .entreno-barra { display: flex; gap: var(--e1); margin: 0; padding: 0; list-style: none; }
 .ficha-fija .entreno-barra li { flex: 1; height: var(--e1); border-radius: var(--radio-pildora); background: var(--fondo-hundido); }
+.ficha-fija .entreno-barra li { background: linear-gradient(to right, var(--acento) calc(var(--parte, 0) * 100%), var(--fondo-hundido) 0); }
 .ficha-fija .entreno-barra li[data-estado='hecho'] { background: var(--acento); }
-.ficha-fija .entreno-barra li[data-estado='actual'] { height: var(--e2); margin-block: calc(var(--e1) / -2); background: var(--texto-secundario); }
+.ficha-fija .entreno-barra li[data-estado='actual'] { height: var(--e2); margin-block: calc(var(--e1) / -2); background: linear-gradient(to right, var(--acento) calc(var(--parte, 0) * 100%), var(--texto-secundario) 0); }
 .ficha-fija .entreno-mandos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
 .ficha-fija .entreno-mandos .boton { justify-content: center; min-height: 3.25rem; font-size: var(--t-medio); }
 .ficha-fija .entreno-mandos .boton[disabled] { opacity: 0.4; }
