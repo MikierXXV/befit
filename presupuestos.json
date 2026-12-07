@@ -41,7 +41,8 @@
     "#/progreso"
   ],
   "rutas_3d": [
-    "#/f/sentadilla-barra"
+    "#/f/sentadilla-barra",
+    "#/f/sentadilla-barra?de=hoy&modo=entreno"
   ],
   "fotogramas_lentos_3d_pct": 35,
   "$comment_3d": "Porcentaje de fotogramas por encima de 50 ms con la escena reproduciéndose. Más estricto que el del scroll porque aquí no hay excusa de maqueta: si se pasa, es la escena.",

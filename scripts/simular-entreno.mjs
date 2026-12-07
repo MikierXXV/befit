@@ -85,6 +85,7 @@ await p.locator('[data-empezar="0"]').tap();
 await p.waitForSelector('.entreno');
 await maniqui('entreno al empezar el día de la rutina');
 await p.goto(`${BASE}#/hoy`); await p.waitForSelector('.plan');
+await p.locator('.ejercicios-hoy a').first().tap();
 await maniqui('hoy al empezar el plan');
 for (let i = 1; i < 4; i++) {
   await p.locator('.ejercicios-hoy a').nth(i).tap();
