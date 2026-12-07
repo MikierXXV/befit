@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-triceps-cabeza",
+  "grupo_id": "movilidad",
+  "orden": 21,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Overhead triceps stretch",
+  "resumen": "With the elbow up beside the head and the hand reaching down the back, the other hand gently presses the elbow to stretch the back of the arm.",
+  "ejecucion": [
+    "Stand with your feet hip-width apart, knees soft and your abs lightly braced, and raise one arm straight overhead.",
+    "Bend that elbow fully and let the hand drop behind your head down to your upper back, between the shoulder blades, with the elbow pointing at the ceiling and close to your ear.",
+    "Place the other hand on the raised elbow or just below it and gently press it back and down until you feel a stretch at the back of the arm, between the elbow and the armpit.",
+    "Keep your head straight and your ribs down: if your lower back arches or your head pokes forward, ease off the push. Hold for 30 seconds breathing calmly, release slowly and switch arms; two sets per side."
+  ],
+  "precauciones": [
+    "Feeling a stretch is fine, sharp pain is not: if you feel a pinch or pain at the front or top of the shoulder as you raise the arm, lower the elbow or push less.",
+    "If raising your arm overhead is hard because of a shoulder problem, a previous dislocation or recent surgery, check with a professional first.",
+    "Press slowly and without bouncing; do not pull your head forward with the arm.",
+    "If you feel tingling or numbness in the arm or hand, stop."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "triceps"
+    ],
+    "sinergista": [
+      "dorsal"
+    ],
+    "estabilizador": [
+      "abdomen"
+    ]
+  },
+  "matices": "No trial has studied this stretch on its own, and we say so plainly: the technique comes from common practice, not from a study measuring how much range the triceps gains with it. What supports the prescription are the general recommendations for static stretching: about 60 s accumulated per exercise according to the ACSM, and 2-3 daily sets of 30-120 s for long-term range according to a 2025 expert consensus; a meta-analysis found no relation between total stretching time and range gained. That it mainly stretches the long head of the triceps is anatomy (it crosses both shoulder and elbow, and both are flexed here), not a measurement. With the arm overhead you also feel the lats, to a degree that varies from person to person. We do not claim it prevents elbow or shoulder injuries or improves posture: the same consensus does not recommend stretching for those purposes. Better after training or in a separate session than right before an overhead press.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes et al. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo et al., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    }
+  ]
+}

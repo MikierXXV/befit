@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-triceps-cabeza",
+  "grupo_id": "movilidad",
+  "orden": 21,
+  "categoria": "movilidad",
+  "modalidad": "estatico",
+  "medida": "tiempo",
+  "lateralidad": "por_lado",
+  "pauta": {
+    "series": 2,
+    "min": 30,
+    "max": 30
+  },
+  "nombre": "Estiramiento de tríceps por encima de la cabeza",
+  "resumen": "Con el codo arriba junto a la cabeza y la mano bajando por la espalda, la otra mano empuja el codo con suavidad para estirar la parte trasera del brazo.",
+  "ejecucion": [
+    "De pie, con los pies a la anchura de la cadera, las rodillas sueltas y el abdomen algo firme, sube un brazo estirado por encima de la cabeza.",
+    "Dobla ese codo del todo y deja caer la mano por detrás de la cabeza hasta la espalda, entre los omóplatos, con el codo apuntando al techo y cerca de la oreja.",
+    "Apoya la otra mano sobre el codo levantado o justo por debajo y empújalo con suavidad hacia atrás y hacia abajo, hasta notar tirantez en la parte trasera del brazo, entre el codo y la axila.",
+    "Mantén la cabeza recta y las costillas abajo: si la zona lumbar se arquea o la cabeza se va hacia delante, afloja el empuje. Aguanta 30 segundos respirando con calma, suelta despacio y cambia de brazo; dos series por lado."
+  ],
+  "precauciones": [
+    "Tirantez sí, dolor punzante no: si notas pinchazo o dolor delante o arriba del hombro al subir el brazo, baja el codo o empuja menos.",
+    "Si te cuesta subir el brazo por encima de la cabeza por un problema de hombro, una luxación previa o una cirugía reciente, consulta antes de hacerlo.",
+    "Empuja despacio y sin rebotes; no tires de la cabeza hacia delante con el brazo.",
+    "Si aparece hormigueo o adormecimiento en el brazo o en la mano, para."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "triceps"
+    ],
+    "sinergista": [
+      "dorsal"
+    ],
+    "estabilizador": [
+      "abdomen"
+    ]
+  },
+  "matices": "No hay ningún ensayo que estudie este estiramiento por separado, y se dice tal cual: la técnica sale de la práctica habitual, no de un estudio que mida cuánto rango gana el tríceps con ella. Lo que respalda la pauta son las recomendaciones generales de estiramiento estático: unos 60 s acumulados por ejercicio según el ACSM, y 2-3 series diarias de 30-120 s para ganar rango a largo plazo según un consenso de expertos de 2025; un meta-análisis no encontró relación entre el tiempo total de estiramiento y el rango ganado. Que estire sobre todo la cabeza larga del tríceps es anatomía (cruza el hombro y el codo, y aquí los dos se flexionan), no una medida. Con el brazo arriba también se nota el dorsal, en un grado que varía de una persona a otra. No se afirma que prevenga lesiones de codo u hombro ni que mejore la postura: el mismo consenso no recomienda estirar con esos fines. Mejor después de entrenar o en una sesión aparte que justo antes de un press por encima de la cabeza.",
+  "fuentes": [
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    },
+    {
+      "titulo": "Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults",
+      "autor": "Garber, Blissmer, Deschenes y cols. (ACSM), Med Sci Sports Exerc, 2011",
+      "url": "https://doi.org/10.1249/mss.0b013e318213fefb"
+    },
+    {
+      "titulo": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: a systematic review with meta-analysis",
+      "autor": "Konrad, Alizadeh, Daneshjoo y cols., J Sport Health Sci, 2024",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.002"
+    }
+  ]
+}
