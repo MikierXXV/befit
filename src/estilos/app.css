@@ -508,7 +508,8 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
      aparecer cada imagen y el presupuesto de CLS se incumple sin que nadie toque nada. Es la
      proporción del propio cartel (340×476): así llena la tarjeta, sin bandas. */
   aspect-ratio: 5 / 7;
-  background: var(--fondo-hundido);
+  /* Un estudio, como el de la ficha, pero con su propio centro en claro (ver tokens.css). */
+  background: radial-gradient(ellipse 90% 75% at 50% 42%, var(--cartel-fondo-centro), var(--cartel-fondo-borde));
   overflow: hidden;
 }
 .tarjeta img {
@@ -1849,7 +1850,7 @@ body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5re
   width: 2.75rem;
   aspect-ratio: 5 / 7;
   border-radius: var(--radio-pequeno);
-  background: var(--fondo-hundido);
+  background: radial-gradient(ellipse 90% 75% at 50% 42%, var(--cartel-fondo-centro), var(--cartel-fondo-borde));
   overflow: hidden;
 }
 .ejercicios-hoy .miniatura img { display: block; width: 100%; height: 100%; object-fit: contain; }

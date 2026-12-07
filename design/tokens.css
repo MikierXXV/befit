@@ -158,6 +158,13 @@
   --claro-escena-fondo-centro: #F7F6F9;
   --claro-escena-fondo-borde: #CFCDD6;
   --claro-escena-suelo: #BFBCC6;
+  /*
+   * El fondo del cartel en su tarjeta. En claro NO es el del estudio: su centro (#F7F6F9) cae justo
+   * detrás del maniquí, casi del valor del yeso, y los carteles se veían desvaídos (E5d, E8). Con un
+   * centro más hundido el yeso se lee por luminosidad. En oscuro, el del estudio va bien.
+   */
+  --claro-cartel-fondo-centro: #E6E6EA;
+  --claro-cartel-fondo-borde: #D2D1D9;
   --claro-sombra: 0 1px 2px rgba(20, 20, 24, 0.05), 0 8px 24px rgba(20, 20, 24, 0.06);
 
   --oscuro-fondo: #0B0B0F;
@@ -213,6 +220,8 @@
   --escena-fondo-centro: var(--claro-escena-fondo-centro);
   --escena-fondo-borde: var(--claro-escena-fondo-borde);
   --escena-suelo: var(--claro-escena-suelo);
+  --cartel-fondo-centro: var(--claro-cartel-fondo-centro);
+  --cartel-fondo-borde: var(--claro-cartel-fondo-borde);
   --entreno-implemento: var(--accion);
 }
 
@@ -236,6 +245,8 @@
   --escena-fondo-centro: var(--oscuro-escena-fondo-centro);
   --escena-fondo-borde: var(--oscuro-escena-fondo-borde);
   --escena-suelo: var(--oscuro-escena-suelo);
+  --cartel-fondo-centro: var(--oscuro-escena-fondo-centro);
+  --cartel-fondo-borde: var(--oscuro-escena-fondo-borde);
   --entreno-implemento: var(--accion);
 }
 
@@ -265,6 +276,8 @@
     --escena-fondo-centro: var(--oscuro-escena-fondo-centro);
     --escena-fondo-borde: var(--oscuro-escena-fondo-borde);
     --escena-suelo: var(--oscuro-escena-suelo);
+    --cartel-fondo-centro: var(--oscuro-escena-fondo-centro);
+    --cartel-fondo-borde: var(--oscuro-escena-fondo-borde);
     --entreno-implemento: var(--accion);
   }
 }

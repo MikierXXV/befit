@@ -212,6 +212,25 @@
  * nueve rectángulos blancos sobre el tema oscuro.
  */
 .figura.cartel .lienzo { background: transparent; }
+/*
+ * Y ocupa la ventana entera del generador (340×476, la proporción 5:7 de la tarjeta), no la de su
+ * movimiento: con `--proporcion-lienzo` y el margen de la ficha salían de 308×174 o 308×206 según el
+ * ejercicio, y la rejilla mezclaba formatos (E8). La cámara se encuadra en la proporción que quede.
+ */
+.figura.cartel .lienzo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  visibility: visible;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+/* El lienzo es transparente, y la captura de un elemento recoge lo que se pinta DETRÁS: la barra de
+   arriba y la línea de tiempo salían en los 125 carteles. Se esconde todo menos el lienzo. */
+body:has(.figura.cartel) { visibility: hidden; }
 
 /*
  * El mapa muscular acompaña; no compite con el maniquí.
