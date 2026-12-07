@@ -147,6 +147,9 @@
       "estabilizador": "Holds the position"
     },
     "etapas": {
+      "pecho": "Chest",
+      "cadera": "Hip",
+      "vuelta": "Return",
       "inicio": "Start",
       "vaca": "Cow",
       "gato": "Cat",
