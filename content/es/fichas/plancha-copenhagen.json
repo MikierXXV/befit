@@ -4,6 +4,7 @@
   "orden": 19,
   "nombre": "Plancha Copenhagen",
   "resumen": "Una plancha lateral sobre el antebrazo con la pierna de arriba apoyada en un banco y la de abajo en el aire. Además del lado del tronco, carga los aductores de la pierna apoyada.",
+  "movimiento_id": "plancha-copenhagen",
   "ejecucion": [
     "Túmbate de lado junto a un banco plano, con el codo de abajo bajo el hombro y el antebrazo en el suelo, perpendicular al cuerpo.",
     "Apoya en el banco la pierna de arriba: la cara interna de la rodilla en la versión corta, más fácil, o la cara interna del tobillo y el pie en la larga. La pierna de abajo queda debajo del banco, sin apoyarse.",
