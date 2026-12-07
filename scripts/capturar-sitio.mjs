@@ -55,6 +55,15 @@ for (const vista of VISTAS) {
       // que el camino "sin elección guardada" funciona, que es el de todo visitante nuevo.
       colorScheme: tema === 'oscuro' ? 'dark' : 'light',
     });
+    /*
+     * Pero la preferencia del sistema NO elige el tema: sin `tema` guardado, index.html arranca en
+     * oscuro a propósito. Solo con `colorScheme` las dos pasadas salían en oscuro y el claro no se
+     * miraba nunca. El oscuro sigue por el camino del visitante nuevo; el claro se guarda antes de
+     * cargar cada página (también tras el `localStorage.clear()` de los mandos de la cabecera).
+     */
+    if (tema === 'claro') {
+      await contexto.addInitScript(() => { try { localStorage.setItem('tema', 'claro'); } catch {} });
+    }
     const pagina = await contexto.newPage();
     const etiqueta = `${vista.nombre}-${tema}`;
 

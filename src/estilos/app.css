@@ -1065,7 +1065,9 @@ body.con-descanso { padding-bottom: 7.5rem; }
   box-shadow: var(--sombra);
   pointer-events: auto;
 }
-.descanso .progreso { position: absolute; inset: 0 0 auto; height: 3px; background: var(--fondo-hundido); }
+/* `padding` y `max-width` a mano: `.progreso` es también la vista «Progreso», y su relleno de arriba
+   convertía esta barrita de 3 px en una franja de 35 px que tapaba el reloj. */
+.descanso .progreso { position: absolute; inset: 0 0 auto; height: 3px; max-width: none; padding: 0; background: var(--fondo-hundido); }
 .descanso .progreso span {
   display: block;
   height: 100%;
@@ -1740,6 +1742,20 @@ body.con-descanso { padding-bottom: 7.5rem; }
 @container (max-width: 44.99rem) {
   .ficha-fija.en-entreno:not(.llena) header :is(.grupo, .posicion span:first-child) { display: none; }
   .ficha-fija.en-entreno:not(.llena) header { padding-bottom: var(--e2); }
+  /* El nombre ocupa SIEMPRE dos líneas: con una o tres según el ejercicio, la hoja cambiaba de alto
+     al pasar al siguiente y el maniquí daba un salto. Uno más largo se corta; abierta, se lee entero. */
+  .ficha-fija.en-entreno:not(.llena, .abierta) header h1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    /* Con un interlineado de 0,92 la tilde de una mayúscula sobresale de la línea: el respiro de
+       arriba evita que el recorte se la coma. */
+    box-sizing: border-box;
+    height: calc(2em * var(--poster-interlineado) + 0.12em);
+    padding-top: 0.12em;
+    overflow: hidden;
+  }
+  .ficha-fija.en-entreno:not(.llena) header .posicion { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
   /* La línea de tiempo y sus rótulos (unos 70 px) se quedan en la ficha normal: entrenando se mira
      el gesto, no se para en una etapa, y con ella el lienzo medía 93 px de 265 con el descanso. */
   .ficha-fija.en-entreno .figura .tiempo { display: none; }
@@ -1753,10 +1769,34 @@ body.con-descanso { padding-bottom: 7.5rem; }
  * en dos filas le quitaba al maniquí otros 50 px. La ficha le reserva solo ese alto.
  */
 body:has(.en-entreno) .descanso .dentro {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: "que tiempo mandos";
-  gap: var(--e2) var(--e3);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tiempo mandos" "que mandos";
+  gap: 0 var(--e3);
   padding: var(--e2) var(--e2) var(--e2) var(--e3);
+}
+body:has(.en-entreno) .descanso.listo .dentro { grid-template-areas: "que mandos"; }
+/* Con el tiempo, el nombre y los tres mandos en fila, al nombre le quedaban 80 px y salía
+   «Sentadil…». El tiempo sube encima del nombre, que gana su ancho y pasa a dos líneas, más pequeño:
+   la fila mide lo mismo. «Descanso» lo dicen el reloj y la barra; se queda para el lector de pantalla. */
+body:has(.en-entreno) .descanso:not(.listo) .titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body:has(.en-entreno) .descanso .tiempo { justify-self: start; }
+body:has(.en-entreno) .descanso .nombre {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--t-pequeno);
+  line-height: var(--il-apretado);
+  /* Siempre dos líneas de alto, aunque el nombre quepa en una: la fila no cambia entre ejercicios. */
+  min-height: calc(2em * var(--il-apretado));
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 body:has(.en-entreno) .descanso .tiempo { font-size: var(--t-medio); }
 body:has(.en-entreno) .descanso .mandos .boton { min-width: 44px; padding-inline: var(--e2); }
