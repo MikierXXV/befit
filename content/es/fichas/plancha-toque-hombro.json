@@ -1,7 +1,7 @@
 {
   "id": "plancha-toque-hombro",
   "grupo_id": "core",
-  "orden": 11,
+  "orden": 12,
   "nombre": "Plancha con toque de hombro",
   "resumen": "En plancha alta, con los brazos estirados, se toca un hombro con la mano contraria y luego el otro, sin que la cadera gire. Añade al trabajo de la plancha el de resistir la rotación.",
   "movimiento_id": "plancha-toque-hombro",

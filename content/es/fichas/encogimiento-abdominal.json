@@ -1,7 +1,7 @@
 {
   "id": "encogimiento-abdominal",
   "grupo_id": "core",
-  "orden": 6,
+  "orden": 7,
   "nombre": "Encogimiento abdominal",
   "resumen": "Tumbado boca arriba, solo se despegan los hombros del suelo. Recorrido corto, sin levantar la espalda entera.",
   "movimiento_id": "encogimiento-abdominal",

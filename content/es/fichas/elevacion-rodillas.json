@@ -1,7 +1,7 @@
 {
   "id": "elevacion-rodillas",
   "grupo_id": "core",
-  "orden": 5,
+  "orden": 6,
   "nombre": "Elevación de rodillas colgado",
   "resumen": "Colgado de una barra, las rodillas suben hacia el pecho. El abdomen trabaja enrollando la pelvis, no solo levantando las piernas.",
   "movimiento_id": "elevacion-rodillas",

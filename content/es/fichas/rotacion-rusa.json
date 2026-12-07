@@ -1,7 +1,7 @@
 {
   "id": "rotacion-rusa",
   "grupo_id": "core",
-  "orden": 9,
+  "orden": 10,
   "nombre": "Rotación rusa",
   "resumen": "Sentado con el tronco echado atrás y los pies en el aire o apoyados, se gira el tronco de un lado a otro. Trabaja los oblicuos, con o sin peso en las manos.",
   "movimiento_id": "rotacion-rusa",

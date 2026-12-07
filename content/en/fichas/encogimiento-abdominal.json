@@ -1,7 +1,7 @@
 {
   "id": "encogimiento-abdominal",
   "grupo_id": "core",
-  "orden": 6,
+  "orden": 7,
   "nombre": "Abdominal crunch",
   "resumen": "Lying face up, only the shoulders leave the floor. A short range, without lifting the whole back.",
   "movimiento_id": "encogimiento-abdominal",

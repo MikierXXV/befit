@@ -1,7 +1,7 @@
 {
   "id": "elevacion-piernas-colgado",
   "grupo_id": "core",
-  "orden": 10,
+  "orden": 11,
   "nombre": "Elevación de piernas colgado",
   "resumen": "Colgado de una barra fija, se suben las piernas estiradas hasta la horizontal o más, sin balancearse. Uno de los ejercicios de abdomen más exigentes.",
   "movimiento_id": "elevacion-piernas-colgado",

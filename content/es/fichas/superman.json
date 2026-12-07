@@ -1,7 +1,7 @@
 {
   "id": "superman",
   "grupo_id": "core",
-  "orden": 12,
+  "orden": 13,
   "nombre": "Superman",
   "resumen": "Tumbado boca abajo, se despegan del suelo a la vez los brazos estirados y las piernas, y se aguanta arriba. Trabaja la musculatura de la espalda sin material.",
   "movimiento_id": "superman",

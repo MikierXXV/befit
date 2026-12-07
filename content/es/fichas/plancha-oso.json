@@ -1,0 +1,47 @@
+{
+  "id": "plancha-oso",
+  "grupo_id": "core",
+  "orden": 5,
+  "nombre": "Plancha del oso",
+  "resumen": "A cuatro patas, con las rodillas despegadas un par de dedos del suelo y la espalda quieta. Es la cuadrupedia de siempre, pero sin apoyar las rodillas, y eso hace trabajar mucho más el abdomen.",
+  "movimiento_id": "plancha-oso",
+  "ejecucion": [
+    "A cuatro patas, con las manos bajo los hombros, las rodillas bajo las caderas y los dedos de los pies apoyados en el suelo.",
+    "Empuja el suelo con las manos y las puntas de los pies y despega las rodillas unos tres centímetros, sin subir la cadera.",
+    "La espalda queda plana, igual que estaba con las rodillas apoyadas, y la cabeza en línea con ella, mirando al suelo.",
+    "Aguanta respirando con normalidad, y para cuando la cadera empiece a subir o la espalda a arquearse."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "medida": "tiempo",
+  "musculos": {
+    "principal": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "erectores",
+      "cuadriceps",
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "serrato",
+      "deltoides_anterior",
+      "triceps"
+    ]
+  },
+  "matices": "En el estudio citado, con diecinueve universitarios sanos, despegar las rodillas de la cuadrupedia aumentó la actividad del recto abdominal, los oblicuos externos y los erectores frente a la misma postura con las rodillas apoyadas. Es una muestra pequeña y joven, medida con electromiografía de superficie, y no se comparó con la plancha frontal: que trabaje «más que una plancha» no está medido. Lo que sí apoya es usarla como paso entre la cuadrupedia y ejercicios más exigentes.",
+  "fuentes": [
+    {
+      "titulo": "The deer play in Wuqinxi and four-point hand−knee kneeling positions for training core muscle function and spinal mobility",
+      "autor": "Chang, Chen, Shen, Wang, Huang, Qi y Niu, Front Bioeng Biotechnol, 2022",
+      "url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2022.965295/full"
+    },
+    {
+      "titulo": "Essentials of Strength Training and Conditioning (4.ª ed.)",
+      "autor": "National Strength and Conditioning Association"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "plancha-oso",
+  "grupo_id": "core",
+  "orden": 5,
+  "nombre": "Bear plank",
+  "resumen": "On all fours, with the knees lifted a couple of fingers off the floor and the back still. It is the usual all-fours position without resting the knees, and that makes the abs work much harder.",
+  "movimiento_id": "plancha-oso",
+  "ejecucion": [
+    "On all fours, hands under your shoulders, knees under your hips and toes tucked on the floor.",
+    "Press the floor with your hands and toes and lift your knees about three centimetres, without raising your hips.",
+    "Your back stays flat, just as it was with the knees down, and your head in line with it, looking at the floor.",
+    "Hold while breathing normally, and stop when your hips start to rise or your back starts to arch."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "medida": "tiempo",
+  "musculos": {
+    "principal": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "sinergista": [
+      "erectores",
+      "cuadriceps",
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "serrato",
+      "deltoides_anterior",
+      "triceps"
+    ]
+  },
+  "matices": "In the cited study, with nineteen healthy university students, lifting the knees off the floor in the all-fours position increased the activity of the rectus abdominis, external obliques and erectors compared with the same position with the knees down. It is a small, young sample measured with surface electromyography, and it was not compared with the front plank: that it works \"more than a plank\" has not been measured. What it does support is using it as a step between the all-fours position and harder exercises.",
+  "fuentes": [
+    {
+      "titulo": "The deer play in Wuqinxi and four-point hand−knee kneeling positions for training core muscle function and spinal mobility",
+      "autor": "Chang, Chen, Shen, Wang, Huang, Qi and Niu, Front Bioeng Biotechnol, 2022",
+      "url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2022.965295/full"
+    },
+    {
+      "titulo": "Essentials of Strength Training and Conditioning (4th ed.)",
+      "autor": "National Strength and Conditioning Association"
+    }
+  ]
+}
