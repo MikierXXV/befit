@@ -4,6 +4,7 @@
   "orden": 20,
   "nombre": "Leñador en polea",
   "resumen": "De lado a la polea alta, las dos manos bajan el agarre en diagonal hasta la cadera contraria con los brazos casi rectos, girando el tronco y pivotando el pie de atrás. Es un giro con carga, de arriba abajo.",
+  "movimiento_id": "lenador-polea",
   "ejecucion": [
     "Pon la polea en lo alto, por encima de la cabeza, y colócate de lado a ella, a un paso largo, con los pies algo más abiertos que la cadera y las rodillas un poco flexionadas.",
     "Coge la manija o la cuerda con las dos manos, una sobre otra, con los brazos casi rectos y estirados hacia la polea, por encima del hombro más cercano. El pecho mira un poco hacia la polea.",

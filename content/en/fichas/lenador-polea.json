@@ -4,6 +4,7 @@
   "orden": 20,
   "nombre": "Cable woodchop",
   "resumen": "Side-on to a high pulley, both hands bring the handle down diagonally to the opposite hip with the arms almost straight, turning the torso and pivoting the back foot. It is a loaded rotation, from high to low.",
+  "movimiento_id": "lenador-polea",
   "ejecucion": [
     "Set the pulley high, above head height, and stand side-on to it, a long step away, with your feet a little wider than your hips and your knees slightly bent.",
     "Hold the handle or rope with both hands, one over the other, arms almost straight and reaching towards the pulley, above your nearer shoulder. Your chest faces slightly towards the pulley.",
