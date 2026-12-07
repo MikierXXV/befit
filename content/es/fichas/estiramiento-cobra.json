@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-cobra",
+  "grupo_id": "movilidad",
+  "orden": 25,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Cobra (extensión de espalda tumbado boca abajo)",
+  "resumen": "Boca abajo y con las manos bajo los hombros, empujar el suelo para arquear la espalda dejando la pelvis apoyada, y bajar despacio, repetición a repetición.",
+  "ejecucion": [
+    "Túmbate boca abajo sobre una esterilla, con las piernas estiradas y algo separadas, el empeine en el suelo y la frente apoyada. Coloca las palmas en el suelo bajo los hombros, con los codos doblados y pegados al cuerpo.",
+    "Deja los glúteos y la espalda sueltos y empuja el suelo con las manos para levantar despacio la cabeza, el pecho y el abdomen, de arriba abajo, mientras la pelvis y las piernas siguen apoyadas.",
+    "Sube hasta donde la pelvis no se despegue ni moleste la zona lumbar: los codos pueden quedar algo doblados. Hombros lejos de las orejas y la mirada al frente, sin echar la cabeza atrás.",
+    "Quédate un par de segundos arriba soltando el aire y baja despacio hasta apoyar la frente. Haz 8 a 10 repeticiones, intentando subir un poco más en cada una si no hay molestia, y dos series."
+  ],
+  "precauciones": [
+    "Si el dolor lumbar aumenta o baja hacia la pierna al subir, o aparece hormigueo en una pierna, para: es señal de que esta dirección no te conviene y conviene que te valore un profesional.",
+    "Con estenosis de canal, espondilolistesis o una fractura vertebral, consulta antes: arquear la columna puede empeorar los síntomas.",
+    "Sube con los brazos, no con los lumbares: si la pelvis se despega del suelo, sube menos.",
+    "Embarazo avanzado: no te tumbes boca abajo; busca otra opción."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "abdomen"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "triceps"
+    ]
+  },
+  "matices": "Lo que se ha medido de esta postura es la mecánica, no un beneficio: en un estudio con radioscopia en 12 mujeres sanas, la extensión con brazos estirados (la versión del método McKenzie) arqueó más la zona lumbar que tumbarse boca abajo o apoyarse en los codos; no midió dolor ni rango a largo plazo. Aquí se hace en repeticiones y no aguantando porque así se prescribe en ese método, que la usa como movimiento repetido; las 8-10 repeticiones son práctica habitual, no una dosis probada. El método McKenzie es más que este ejercicio (valoración y elección de la dirección), y una revisión Cochrane de 2023 concluyó que en el dolor lumbar agudo o subagudo sus efectos no son clínicamente importantes (alivio pequeño a corto plazo: unos 7 puntos menos de dolor sobre 100, evidencia de certeza baja). Así que aquí no se presenta como tratamiento del dolor de espalda, ni para mejorar la postura o prevenir lesiones: es movilidad suave en extensión. Que estire el abdomen y, con la pelvis apoyada, algo los flexores de la cadera es razonamiento anatómico; con la versión de codos doblados el arco es menor.",
+  "fuentes": [
+    {
+      "titulo": "Kinematic analysis of lumbar spine depending on three McKenzie's extension exercises in prone",
+      "autor": "Hwang Bo y Park, J Phys Ther Sci, 2012",
+      "url": "https://doi.org/10.1589/jpts.24.271"
+    },
+    {
+      "titulo": "The McKenzie method for (sub)acute non-specific low back pain",
+      "autor": "Almeida, Narciso Garcia, Menezes Costa y cols., Cochrane Database Syst Rev, 2023",
+      "url": "https://doi.org/10.1002/14651858.CD009711.pub2"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich y cols., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}

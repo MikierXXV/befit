@@ -1,0 +1,61 @@
+{
+  "id": "estiramiento-cobra",
+  "grupo_id": "movilidad",
+  "orden": 25,
+  "categoria": "movilidad",
+  "modalidad": "dinamico",
+  "medida": "reps",
+  "lateralidad": "ambos",
+  "pauta": {
+    "series": 2,
+    "min": 8,
+    "max": 10
+  },
+  "nombre": "Cobra (prone back extension)",
+  "resumen": "Lying face down with the hands under the shoulders, push the floor away to arch the back while the pelvis stays down, then lower slowly, one rep at a time.",
+  "ejecucion": [
+    "Lie face down on a mat with your legs straight and slightly apart, the tops of your feet on the floor and your forehead resting down. Place your palms on the floor under your shoulders, elbows bent and tucked in.",
+    "Keep your glutes and back relaxed and push the floor away with your hands to slowly lift your head, chest and belly, from the top down, while your pelvis and legs stay on the floor.",
+    "Go up only as far as your pelvis stays down and your lower back feels fine: your elbows can stay slightly bent. Shoulders away from your ears and eyes forward, without throwing your head back.",
+    "Stay at the top for a couple of seconds breathing out, then lower slowly until your forehead rests on the floor. Do 8 to 10 reps, trying to go a little higher each time if there is no discomfort, and two sets."
+  ],
+  "precauciones": [
+    "If your low back pain increases or spreads down the leg as you rise, or you feel tingling in a leg, stop: this direction may not suit you and a professional should assess it.",
+    "With spinal stenosis, spondylolisthesis or a vertebral fracture, check with a professional first: arching the spine can make symptoms worse.",
+    "Lift with your arms, not your lower back: if your pelvis comes off the floor, go less high.",
+    "Late pregnancy: do not lie face down; choose another option."
+  ],
+  "material": [
+    "ninguno"
+  ],
+  "nivel": "inicial",
+  "musculos": {
+    "principal": [
+      "abdomen"
+    ],
+    "sinergista": [
+      "flexores_cadera"
+    ],
+    "estabilizador": [
+      "triceps"
+    ]
+  },
+  "matices": "What has been measured for this position is the mechanics, not a benefit: in a fluoroscopy study of 12 healthy women, the straight-arm version (the press-up of the McKenzie method) arched the lower back more than lying face down or propping on the elbows; it did not measure pain or long-term range. It is done here in reps rather than as a hold because that is how the method prescribes it, as a repeated movement; the 8-10 reps are common practice, not a tested dose. The McKenzie method is more than this exercise (assessment and choosing a direction), and a 2023 Cochrane review concluded that in acute or subacute low back pain its effects are not clinically important (a small short-term reduction in pain: about 7 points less out of 100, low-certainty evidence). So it is not presented here as a treatment for back pain, nor as a way to improve posture or prevent injuries: it is gentle mobility into extension. That it stretches the abs and, with the pelvis down, somewhat the hip flexors is anatomical reasoning; with the elbows bent the arch is smaller.",
+  "fuentes": [
+    {
+      "titulo": "Kinematic analysis of lumbar spine depending on three McKenzie's extension exercises in prone",
+      "autor": "Hwang Bo and Park, J Phys Ther Sci, 2012",
+      "url": "https://doi.org/10.1589/jpts.24.271"
+    },
+    {
+      "titulo": "The McKenzie method for (sub)acute non-specific low back pain",
+      "autor": "Almeida, Narciso Garcia, Menezes Costa et al., Cochrane Database Syst Rev, 2023",
+      "url": "https://doi.org/10.1002/14651858.CD009711.pub2"
+    },
+    {
+      "titulo": "Practical recommendations on stretching exercise: a Delphi consensus statement of international research experts",
+      "autor": "Warneke, Thomas, Blazevich et al., J Sport Health Sci, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/"
+    }
+  ]
+}
