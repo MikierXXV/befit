@@ -1,0 +1,47 @@
+{
+  "id": "lenador-polea",
+  "grupo_id": "core",
+  "orden": 20,
+  "nombre": "Leñador en polea",
+  "resumen": "De lado a la polea alta, las dos manos bajan el agarre en diagonal hasta la cadera contraria con los brazos casi rectos, girando el tronco y pivotando el pie de atrás. Es un giro con carga, de arriba abajo.",
+  "ejecucion": [
+    "Pon la polea en lo alto, por encima de la cabeza, y colócate de lado a ella, a un paso largo, con los pies algo más abiertos que la cadera y las rodillas un poco flexionadas.",
+    "Coge la manija o la cuerda con las dos manos, una sobre otra, con los brazos casi rectos y estirados hacia la polea, por encima del hombro más cercano. El pecho mira un poco hacia la polea.",
+    "Tira en diagonal hacia abajo y a través del cuerpo hasta llevar las manos por fuera de la cadera contraria, sin doblar los codos. El giro sale de la cadera y de la parte alta de la espalda: el pie más cercano a la polea pivota sobre la punta y el peso pasa a la otra pierna.",
+    "Vuelve despacio por el mismo camino, resistiendo el tirón del cable, hasta la posición de partida. Haz todas las repeticiones de un lado y cambia."
+  ],
+  "material": [
+    "polea"
+  ],
+  "nivel": "intermedio",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "musculos": {
+    "principal": [
+      "oblicuos",
+      "abdomen"
+    ],
+    "sinergista": [
+      "dorsal",
+      "gluteo_mayor"
+    ],
+    "estabilizador": [
+      "erectores",
+      "gluteo_medio",
+      "triceps"
+    ]
+  },
+  "matices": "Hay poca investigación sobre este ejercicio, y no hemos encontrado ninguna que mida cuánto activa los oblicuos frente a otros. Un estudio con 23 hombres en forma comprobó que la potencia del leñador de pie en polea se mide de forma fiable y distingue a unos de otros: es un trabajo sobre cómo evaluarlo, no sobre qué produce entrenarlo. Un estudio piloto con 18 hombres que jugaban al golf o al tenis vio que el orden en que se activan piernas y tronco al hacerlo se parece en parte al del golpe, aunque allí el leñador se describe de abajo arriba y con el tronco lo más quieto posible, no como aquí; no prueba que entrenarlo mejore el golpe. Que el giro deba salir de la cadera y la parte alta de la espalda, y no de la zona lumbar, es criterio técnico habitual, no un resultado medido. Tampoco hay pruebas de que prevenga el dolor de espalda.",
+  "fuentes": [
+    {
+      "titulo": "A novel method for assessing muscle power during the standing cable wood chop exercise",
+      "autor": "Zemková, Cepková, Uvaček y Šooš, J Strength Cond Res, 2017",
+      "url": "https://doi.org/10.1519/JSC.0000000000001692"
+    },
+    {
+      "titulo": "Comparison of muscle onset activation sequences between a golf or tennis swing and common training exercises using surface electromyography: a pilot study",
+      "autor": "Vasudevan, Logan, Shultz y cols., J Sports Med, 2016",
+      "url": "https://doi.org/10.1155/2016/3987486"
+    }
+  ]
+}

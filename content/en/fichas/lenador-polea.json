@@ -1,0 +1,47 @@
+{
+  "id": "lenador-polea",
+  "grupo_id": "core",
+  "orden": 20,
+  "nombre": "Cable woodchop",
+  "resumen": "Side-on to a high pulley, both hands bring the handle down diagonally to the opposite hip with the arms almost straight, turning the torso and pivoting the back foot. It is a loaded rotation, from high to low.",
+  "ejecucion": [
+    "Set the pulley high, above head height, and stand side-on to it, a long step away, with your feet a little wider than your hips and your knees slightly bent.",
+    "Hold the handle or rope with both hands, one over the other, arms almost straight and reaching towards the pulley, above your nearer shoulder. Your chest faces slightly towards the pulley.",
+    "Pull diagonally down and across your body until your hands are outside the opposite hip, without bending your elbows. The turn comes from the hips and upper back: the foot nearer the pulley pivots on its toes and your weight shifts onto the other leg.",
+    "Return slowly along the same path, resisting the pull of the cable, to the starting position. Do all the reps on one side, then switch."
+  ],
+  "material": [
+    "polea"
+  ],
+  "nivel": "intermedio",
+  "medida": "reps",
+  "lateralidad": "por_lado",
+  "musculos": {
+    "principal": [
+      "oblicuos",
+      "abdomen"
+    ],
+    "sinergista": [
+      "dorsal",
+      "gluteo_mayor"
+    ],
+    "estabilizador": [
+      "erectores",
+      "gluteo_medio",
+      "triceps"
+    ]
+  },
+  "matices": "There is little research on this exercise, and we have found none that measures how much it works the obliques compared with others. A study of 23 fit men found that power in the standing cable woodchop can be measured reliably and tells people apart: it is about how to assess the exercise, not about what training it does. A pilot study of 18 men who played golf or tennis found that the order in which legs and trunk switch on during the exercise partly matches that of the stroke, although there the chop is described from low to high with the trunk kept as still as possible, not as here; it does not test whether training it improves the stroke. That the turn should come from the hips and upper back rather than the lower back is common coaching practice, not a measured finding. Nor is there evidence that it prevents back pain.",
+  "fuentes": [
+    {
+      "titulo": "A novel method for assessing muscle power during the standing cable wood chop exercise",
+      "autor": "Zemková, Cepková, Uvaček and Šooš, J Strength Cond Res, 2017",
+      "url": "https://doi.org/10.1519/JSC.0000000000001692"
+    },
+    {
+      "titulo": "Comparison of muscle onset activation sequences between a golf or tennis swing and common training exercises using surface electromyography: a pilot study",
+      "autor": "Vasudevan, Logan, Shultz et al., J Sports Med, 2016",
+      "url": "https://doi.org/10.1155/2016/3987486"
+    }
+  ]
+}
