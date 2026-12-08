@@ -1,7 +1,7 @@
 {
   "id": "estiramientos-15-minutos",
   "nombre": "Estiramientos en 15 minutos",
-  "resumen": "Una tanda de estiramientos de cuerpo entero para el final del entreno o para un día de descanso: diez posturas, cada una dos veces de unos 20 a 40 segundos. Sin material, solo una pared y el suelo.",
+  "resumen": "Una tanda de estiramientos de cuerpo entero para el final del entreno o para un día de descanso: siete posturas de unos 20 a 30 segundos, dos veces (cada lado, en las que van por lado), y una cobra de 8 a 10 repeticiones. Sin material, solo una pared y el suelo.",
   "nivel": "inicial",
   "frecuencia": 4,
   "dias": [
@@ -12,66 +12,54 @@
           "ejercicio": "estiramiento-dorsal-nino",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-cobra",
-          "series": 2,
-          "min": 6,
+          "series": 1,
+          "min": 8,
           "max": 10
         },
         {
           "ejercicio": "estiramiento-flexor-cadera",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-isquios-tumbado",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-piriforme-figura-4",
           "series": 2,
           "min": 20,
-          "max": 40
-        },
-        {
-          "ejercicio": "estiramiento-cuadriceps-de-pie",
-          "series": 2,
-          "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-gemelo-pared",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-pectoral-esquina",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-cruzado-hombro",
           "series": 2,
           "min": 20,
-          "max": 40
-        },
-        {
-          "ejercicio": "estiramiento-triceps-cabeza",
-          "series": 2,
-          "min": 20,
-          "max": 40
+          "max": 30
         }
       ]
     }
   ],
-  "matices": "Los números son segundos por lado y por serie: dos pasadas de 20 a 40 segundos suman unos 15 minutos con los cambios de postura. Los estiramientos mantenidos aumentan el rango de movimiento a corto plazo; el efecto sobre las agujetas o la prevención de lesiones está mucho menos claro, y justo antes de un esfuerzo máximo pueden restar algo de fuerza, así que van mejor al final de la sesión. Estira hasta notar tensión, nunca dolor.",
+  "matices": "Los números son segundos por serie, y por lado en los que se hacen de un lado (todos menos el dorsal del niño); la cobra, en cambio, son 8 a 10 repeticiones: dos pasadas de 20 a 30 segundos por lado suman unos 15 minutos con los cambios de postura. Los estiramientos mantenidos aumentan el rango de movimiento a corto plazo; el efecto sobre las agujetas o la prevención de lesiones está mucho menos claro, y justo antes de un esfuerzo máximo pueden restar algo de fuerza, así que van mejor al final de la sesión. Estira hasta notar tensión, nunca dolor.",
   "fuentes": [
     {
       "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",

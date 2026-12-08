@@ -14,7 +14,7 @@
 import './estilos/sitio.css';
 import './estilos/app.css';
 import { reloj } from './app/calculos.js';
-import { FICHAS, GRUPOS, cargarMovimiento, categoriaDe, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, proporcionDe, valoresDe, type Ficha } from './app/contenido';
+import { FICHAS, GRUPOS, cargarMovimiento, categoriaDe, descansoDe, etiqueta, fichaPorId, grupoPorId, precargarMovimientos, precargarOtroIdioma, proporcionDe, valoresDe, type Ficha } from './app/contenido';
 import { suscribir } from './app/almacen';
 import { alternar, enlaceCompartir, esFavorito, favoritos, recibirDeEnlace } from './app/favoritos';
 import { alCambiarRuta, enlace, irA, rutaActual, type Ruta } from './app/rutas';
@@ -966,12 +966,14 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && !revisar) {
      * Instalada, se trae YA lo que hace falta para abrir cualquier ficha: el visor, Three.js y el
      * modelo. Si no, una ficha nunca abierta con red no abriría sin ella, y eso es justo lo que se
      * descubre en el sótano. En una pestaña normal NO se hace: serían 150 kB de Three.js para
-     * alguien que quizá solo mira el catálogo.
+     * alguien que quizá solo mira el catálogo. Lo mismo el otro idioma: instalada tiene que poder
+     * cambiar de idioma sin conexión, pero en una pestaña serían casi 100 kB que no se leen.
      */
     if (matchMedia('(display-mode: standalone)').matches) {
       const precargar = (): void => {
         void cargarFigura?.();
         precargarMovimientos();
+        precargarOtroIdioma();
         void fetch(`${import.meta.env.BASE_URL}modelos/maniqui.glb`).catch(() => undefined);
       };
       enReposo(precargar);

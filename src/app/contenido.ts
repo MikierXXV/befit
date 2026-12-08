@@ -69,24 +69,42 @@ export interface Ficha {
   fuentes?: Array<{ titulo: string; url?: string; autor?: string }>;
 }
 
-const ficherosGrupos = import.meta.glob<{ default: { grupos: Grupo[] } }>('../../content/*/grupos.json', { eager: true });
-const ficherosFichas = import.meta.glob<{ default: Ficha }>('../../content/*/fichas/*.json', { eager: true });
-const ficherosRutinas = import.meta.glob<{ default: RutinaDeInicio }>('../../content/*/rutinas/*.json', { eager: true });
+/*
+ * Solo se carga el idioma activo: el otro es un chunk aparte (ver vite.config.ts) que no se pide. El
+ * idioma se fija en index.html antes del módulo y cambiarlo recarga la página, así que basta con
+ * esperarlo una vez al arrancar. Con `eager` los dos idiomas viajaban en el chunk crítico.
+ */
+const ficherosGrupos = import.meta.glob<{ grupos: Grupo[] }>('../../content/*/grupos.json', { import: 'default' });
+const ficherosFichas = import.meta.glob<Ficha>('../../content/*/fichas/*.json', { import: 'default' });
+const ficherosRutinas = import.meta.glob<RutinaDeInicio>('../../content/*/rutinas/*.json', { import: 'default' });
 // Sin `eager`: cada movimiento es un trozo aparte que se pide al abrir su ficha. Ver vite.config.ts.
 const ficherosMovimientos = import.meta.glob<unknown>('../../content/movimientos/*.json', { import: 'default' });
 
 const idioma = () => document.documentElement.lang || 'es';
-const delIdioma = <T>(ficheros: Record<string, { default: T }>): T[] =>
-  Object.entries(ficheros).filter(([ruta]) => ruta.includes(`/${idioma()}/`)).map(([, m]) => m.default);
+const delIdioma = <T>(ficheros: Record<string, () => Promise<T>>): Promise<T[]> =>
+  Promise.all(Object.entries(ficheros).filter(([ruta]) => ruta.includes(`/${idioma()}/`)).map(([, cargar]) => cargar()));
 
-const GRUPOS_TODOS: Grupo[] = (delIdioma(ficherosGrupos)[0]?.grupos ?? []).slice().sort((a, b) => a.orden - b.orden);
+/** Pide el otro idioma, para que la app instalada pueda cambiar de idioma sin conexión. */
+export function precargarOtroIdioma(): void {
+  for (const ficheros of [ficherosGrupos, ficherosFichas, ficherosRutinas]) {
+    for (const [ruta, cargar] of Object.entries(ficheros)) if (!ruta.includes(`/${idioma()}/`)) void cargar().catch(() => undefined);
+  }
+}
+
+const [DATOS_GRUPOS, DATOS_FICHAS, DATOS_RUTINAS] = await Promise.all([
+  delIdioma(ficherosGrupos),
+  delIdioma(ficherosFichas),
+  delIdioma(ficherosRutinas),
+]);
+
+const GRUPOS_TODOS: Grupo[] = (DATOS_GRUPOS[0]?.grupos ?? []).slice().sort((a, b) => a.orden - b.orden);
 
 /*
  * Orden del catálogo: primero el grupo, después la ficha dentro del grupo. Con solo `orden`, dos
  * fichas de grupos distintos empatan y el catálogo sale en el orden en que el empaquetador leyó los
  * ficheros, que es alfabético y no significa nada para quien lo lee.
  */
-export const FICHAS: Ficha[] = delIdioma(ficherosFichas)
+export const FICHAS: Ficha[] = DATOS_FICHAS
   .slice()
   .sort((a, b) => (ordenDeGrupo(a.grupo_id) - ordenDeGrupo(b.grupo_id)) || (a.orden - b.orden));
 
@@ -154,6 +172,6 @@ export function etiqueta(campo: string, valor: string): string {
 export const descansoDe = (f: Ficha): number => f.descanso ?? grupoPorId(f.grupo_id)?.descanso ?? 90;
 
 /** Las rutinas de inicio del idioma, en el orden de su nivel: primero la de quien empieza. */
-export const RUTINAS: RutinaDeInicio[] = delIdioma(ficherosRutinas)
+export const RUTINAS: RutinaDeInicio[] = DATOS_RUTINAS
   .slice()
   .sort((a, b) => ['inicial', 'intermedio', 'avanzado'].indexOf(a.nivel) - ['inicial', 'intermedio', 'avanzado'].indexOf(b.nivel) || a.frecuencia - b.frecuencia);

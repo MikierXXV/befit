@@ -49,7 +49,14 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Three.js en su propio chunk: separarlo es lo que permite que no bloquee el primer pintado.
-        manualChunks: (id) => (id.includes('node_modules/three') ? 'three' : undefined),
+        manualChunks: (id) => {
+          if (id.includes('node_modules/three')) return 'three';
+          // Un chunk por idioma: el activo se pide al arrancar y el otro no se descarga.
+          // Solo lo que contenido.ts pide perezoso: ui.json se importa estático y, metido aquí, hacía
+          // estáticos los dos chunks y volvían a viajar los dos idiomas.
+          const idioma = /[\/]content[\/](es|en)[\/](?:fichas[\/]|rutinas[\/]|grupos\.json)/.exec(id)?.[1];
+          return idioma ? `contenido-${idioma}` : undefined;
+        },
       },
     },
   },

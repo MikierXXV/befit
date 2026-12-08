@@ -1,7 +1,7 @@
 {
   "id": "estiramientos-15-minutos",
   "nombre": "15-minute stretching",
-  "resumen": "A full-body stretching round for the end of a workout or a rest day: ten positions, each done twice for about 20 to 40 seconds. No equipment, just a wall and the floor.",
+  "resumen": "A full-body stretching round for the end of a workout or a rest day: seven positions held for about 20 to 30 seconds, twice (each side, in the one-sided ones), and one cobra of 8 to 10 repetitions. No equipment, just a wall and the floor.",
   "nivel": "inicial",
   "frecuencia": 4,
   "dias": [
@@ -12,66 +12,54 @@
           "ejercicio": "estiramiento-dorsal-nino",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-cobra",
-          "series": 2,
-          "min": 6,
+          "series": 1,
+          "min": 8,
           "max": 10
         },
         {
           "ejercicio": "estiramiento-flexor-cadera",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-isquios-tumbado",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-piriforme-figura-4",
           "series": 2,
           "min": 20,
-          "max": 40
-        },
-        {
-          "ejercicio": "estiramiento-cuadriceps-de-pie",
-          "series": 2,
-          "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-gemelo-pared",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-pectoral-esquina",
           "series": 2,
           "min": 20,
-          "max": 40
+          "max": 30
         },
         {
           "ejercicio": "estiramiento-cruzado-hombro",
           "series": 2,
           "min": 20,
-          "max": 40
-        },
-        {
-          "ejercicio": "estiramiento-triceps-cabeza",
-          "series": 2,
-          "min": 20,
-          "max": 40
+          "max": 30
         }
       ]
     }
   ],
-  "matices": "The numbers are seconds per side and per set: two passes of 20 to 40 seconds add up to about 15 minutes with the changes of position. Held stretches increase range of motion in the short term; the effect on soreness or injury prevention is much less clear, and right before a maximal effort they can cost some strength, so they fit best at the end of the session. Stretch until you feel tension, never pain.",
+  "matices": "The numbers are seconds per set, and per side in the one-sided stretches (all but the child's pose lat stretch); the cobra, instead, is 8 to 10 repetitions: two passes of 20 to 30 seconds per side add up to about 15 minutes with the changes of position. Held stretches increase range of motion in the short term; the effect on soreness or injury prevention is much less clear, and right before a maximal effort they can cost some strength, so they fit best at the end of the session. Stretch until you feel tension, never pain.",
   "fuentes": [
     {
       "titulo": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
