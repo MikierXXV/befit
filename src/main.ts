@@ -366,7 +366,7 @@ function tarjeta(f: Ficha, n: number): string {
                width="340" height="476" onerror="this.hidden = true" />
           ${f.movimiento_id ? '' : `<span class="pendiente">${t('catalogo.sin_maniqui')}</span>`}
         </span>
-        <span class="nombre">${escapar(f.nombre)}</span>
+        <span class="nombre" ${palabra(f.nombre)}>${escapar(f.nombre)}</span>
         <span class="etiqueta-grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}</span>
       </a>
       ${botonFavorito(f)}
@@ -462,7 +462,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
       <button type="button" class="asa" aria-expanded="false" aria-controls="hoja-cuerpo"><span class="oculto">${t('ficha.detalles')}</span></button>
       <header>
         <p class="grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
-        <h1>${escapar(f.nombre)}</h1>
+        <h1 ${palabra(f.nombre)}>${escapar(f.nombre)}</h1>
         ${situacion(f, ruta)}
       </header>
       <div class="cuerpo" id="hoja-cuerpo">
@@ -882,6 +882,14 @@ async function alPulsar(e: MouseEvent): Promise<void> {
 
 const escapar = (s: string): string =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+/**
+ * Letras de la palabra más larga de un título, para el CSS (`--palabra`): el titular póster baja de
+ * tamaño hasta que esa palabra cabe entera, en vez de partirse («ESTIRAMIENT / O»). Tras un guion
+ * ya se puede cortar, así que «Chest-supported» cuenta como «supported».
+ */
+const palabra = (s: string): string =>
+  `style="--palabra: ${Math.max(1, ...s.split(/\s+|(?<=-)/).map((p) => p.length))}"`;
 
 /**
  * Modo hoja de revisión: `?hoja=<id>` pinta todas las vistas del movimiento en una sola imagen, para

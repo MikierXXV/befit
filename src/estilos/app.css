@@ -534,13 +534,17 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   line-height: var(--il-apretado);
   text-transform: uppercase;
   text-wrap: balance;
-  /* Sin cortes con guion (hacían «PRESS DE BANC-A»): la palabra más larga cabe por tamaño, y solo
-     si aun así no cupiera se parte, sin guion. */
+  /* Sin cortes en mitad de palabra (hacían «PRESS DE BANC-A» y «ESTIRAMIENT / O»): la letra baja
+     hasta que la palabra más larga (`--palabra`, en letras, desde main.ts) cabe entera en la
+     tarjeta. 0,72 em por letra es la mayúscula más ancha de Inter 900 con algo de holgura. */
+  --tamano-nombre: var(--poster-tarjeta);
+  font-size: min(var(--tamano-nombre), calc((100cqi - 2 * var(--e3) - 2px) / (var(--palabra, 1) * 0.72)));
   hyphens: none;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
 }
+.tarjeta { container-type: inline-size; }
 @media (max-width: 44.99rem) {
-  .tarjeta .nombre { font-size: clamp(0.75rem, 3.1vw, 0.9375rem); }
+  .tarjeta .nombre { --tamano-nombre: clamp(0.75rem, 3.1vw, 0.9375rem); }
 }
 /* El rótulo del grupo arranca en la misma vertical que el nombre: llevaba un filete de 3 px más su
    relleno y su texto empezaba 11 px a la derecha. Nueve tarjetas, nueve escalones. */
@@ -730,14 +734,16 @@ body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
 }
 .ficha-fija.abierta .asa::before { rotate: 225deg; translate: 0 -0.15rem; }
 .ficha-fija header, .ficha-fija:not(.abierta) .hoja { touch-action: none; }
-.ficha-fija header { flex: none; padding-bottom: var(--e3); }
+.ficha-fija header { flex: none; padding-bottom: var(--e3); container-type: inline-size; }
 .ficha-fija header h1 {
   max-width: none;
-  font-size: var(--poster-ficha);
+  /* Como en la tarjeta: la palabra más larga cabe entera, bajando la letra si hace falta. */
+  font-size: min(var(--poster-ficha), calc(100cqi / (var(--palabra, 1) * 0.72)));
   font-weight: var(--poster-peso);
   line-height: var(--poster-interlineado);
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  hyphens: none;
+  overflow-wrap: normal;
 }
 .ficha-fija .posicion { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); margin: 0; font-weight: var(--peso-semibold); }
 .ficha-fija .posicion span + span { color: var(--texto-secundario); font-weight: var(--peso-regular); }
