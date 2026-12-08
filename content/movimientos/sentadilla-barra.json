@@ -9,7 +9,7 @@
     "ciclos": 1
   },
   "camara": {
-    "vista": "lateral",
+    "vista": "tres_cuartos",
     "detalle": "mano_i"
   },
   "implementos": {

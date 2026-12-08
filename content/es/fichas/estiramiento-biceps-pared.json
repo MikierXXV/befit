@@ -35,10 +35,10 @@
       "biceps"
     ],
     "sinergista": [
-      "deltoides_anterior",
-      "pectoral"
+      "deltoides_anterior"
     ],
     "estabilizador": [
+      "pectoral",
       "trapecio_medio"
     ]
   },

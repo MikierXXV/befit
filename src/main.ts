@@ -507,7 +507,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
     </div>
     </article>`;
 
-  montarPanel(sitio.querySelector<HTMLElement>('.ficha-fija')!);
+  montarPanel(sitio.querySelector<HTMLElement>('.ficha-fija')!, { entreno: Boolean(ruta.entreno) });
 
   // El modo entreno es un trozo aparte: solo se trae con `modo=entreno`.
   const fija = sitio.querySelector<HTMLElement>('.ficha-fija')!;

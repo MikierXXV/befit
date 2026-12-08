@@ -32,7 +32,7 @@ export interface Movimiento {
   /* Qué lado hace el maniquí: 'd' o 'i'. `lado_rotulo: 'brazo'` lo nombra como brazo. Sin él, no se rotula. */
   lado?: 'd' | 'i';
   lado_rotulo?: 'brazo';
-  camara: { vista: Vista; detalle?: string; proporcion?: string; margen?: Partial<Record<Vista, number>>; desplazar?: [number, number, number] };
+  camara: { vista: Vista; detalle?: string; proporcion?: string; margen?: Partial<Record<Vista, number>>; desplazar?: [number, number, number]; giro?: number };
   implementos?: Record<string, { tipo: string; [k: string]: unknown }>;
   poses: Array<{ t: number; etiqueta?: string; [k: string]: unknown }>;
 }
@@ -363,6 +363,12 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       tres_cuartos: new THREE.Vector3(-0.72, 0.38, 0.72),
       detalle: new THREE.Vector3(-0.6, 0.45, 0.66),
     }[vista].clone();
+    /*
+     * `giro`, en grados alrededor de la vertical, gira TODAS las vistas juntas (negativo: hacia la
+     * espalda). Un perfil exacto deja una pared que está al costado del maniquí como telón de fondo,
+     * y la mano apoyada en ella parecía al aire; 25° más atrás la pared se ve sesgada y el apoyo se lee.
+     */
+    if (movimiento.camara.giro) desde.applyAxisAngle(new THREE.Vector3(0, 1, 0), (movimiento.camara.giro * Math.PI) / 180);
     camara.aspect = ancho / alto;
 
     /*

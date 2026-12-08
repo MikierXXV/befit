@@ -12,10 +12,16 @@ const GESTO_TEXTO = 70;
 const RUEDA = 60;
 /** Si la columna lateral se dejó abierta. De la sesión, no de los datos del visitante. */
 const CLAVE = 'befit.panel';
-const recordada = (): boolean => { try { return sessionStorage.getItem(CLAVE) === '1'; } catch { return false; } };
+const guardada = (): string | null => { try { return sessionStorage.getItem(CLAVE); } catch { return null; } };
 const recordar = (si: boolean): void => { try { sessionStorage.setItem(CLAVE, si ? '1' : '0'); } catch {} };
 
-export function montarPanel(ficha: HTMLElement): void {
+/**
+ * `entreno`: en el modo entreno la columna arranca ABIERTA, porque lleva «Anterior» y «Siguiente».
+ * Recogida no enseña nada más que el asa (antes asomaba el botón cortado por el borde); si el
+ * visitante la recoge a propósito, se respeta en los ejercicios siguientes.
+ */
+export function montarPanel(ficha: HTMLElement, { entreno = false } = {}): void {
+  const recordada = (): boolean => guardada() === '1' || (entreno && guardada() !== '0');
   const hoja = ficha.querySelector<HTMLElement>('.hoja')!;
   const asa = hoja.querySelector<HTMLButtonElement>('.asa')!;
   const cuerpo = hoja.querySelector<HTMLElement>('.cuerpo')!;
