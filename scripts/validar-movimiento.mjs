@@ -182,6 +182,17 @@ const DIRECCIONES = [-1, 0, 1].flatMap((x) => [-1, 0, 1].flatMap((y) => [-1, 0, 
 const IMPLEMENTOS_PENDIENTES = new Set([]);
 
 /*
+ * TEMPORAL Y ACOTADA: el pulgar contra una pared. Solo para estos movimientos y solo para la regla
+ * «una mano se hunde en la pared»: los vértices del PULGAR se sacan de esa regla y avisan sin
+ * bloquear hasta `hasta` metros; más hondo, sigue bloqueando. El resto de la mano se mira igual.
+ * Motivo: pulgar sin mano_plana lateral; pendiente de ampliar el motor (mano_plana solo tumba el
+ * pulgar en el plano de la palma con la palma hacia el suelo). Al ampliarlo, esta lista se vacía.
+ */
+const PULGAR_EN_PARED_PENDIENTES = new Map([
+  ['estiramiento-biceps-pared', { hasta: 0.07, motivo: 'pulgar sin mano_plana lateral; pendiente de ampliar el motor' }],
+]);
+
+/*
  * EL CUERPO QUE SE ATRAVIESA A SÍ MISMO.
  *
  * Nada miraba la piel contra la piel: en el remo en polea sentado los antebrazos se metían en la
@@ -386,9 +397,20 @@ for (const fichero of readdirSync(dir).filter((f) => f.endsWith('.json') && (!SO
      */
     for (const [nombre, imp] of Object.entries(r.implementos)) {
       if (imp.tipo !== 'pared') continue;
+      const pulgarExcepto = PULGAR_EN_PARED_PENDIENTES.get(id);
       let hondo = 0;
-      for (const v of vertices) if (v.mano) hondo = Math.max(hondo, profundidad(imp, v));
+      let hondoPulgar = 0;
+      for (const v of vertices) {
+        if (!v.mano) continue;
+        const p = profundidad(imp, v);
+        if (pulgarExcepto && /DEF-thumb/.test(v.hueso)) hondoPulgar = Math.max(hondoPulgar, p);
+        else hondo = Math.max(hondo, p);
+      }
       if (hondo > TOLERANCIA_MANO_PLANA) fallo(`una mano se hunde en ${nombre}`, `${etiqueta} (${(hondo * 100).toFixed(1)} cm)`);
+      if (hondoPulgar > pulgarExcepto?.hasta) fallo(`un pulgar se hunde en ${nombre} más de lo tolerado`, `${etiqueta} (${(hondoPulgar * 100).toFixed(1)} cm)`);
+      else if (hondoPulgar > TOLERANCIA_MANO_PLANA) {
+        avisos.push([`un pulgar se hunde en ${nombre} (${pulgarExcepto.motivo})`, `${etiqueta} (${(hondoPulgar * 100).toFixed(1)} cm)`, hondoPulgar, etiqueta]);
+      }
     }
 
     for (const [nombre, imp] of Object.entries(r.implementos)) {

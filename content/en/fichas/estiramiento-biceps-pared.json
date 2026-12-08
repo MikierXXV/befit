@@ -13,6 +13,7 @@
   },
   "nombre": "Wall biceps stretch",
   "resumen": "Standing side-on to a wall, with the arm straight back at shoulder height and the palm flat against it, turn your torso away to stretch the biceps and the front of the shoulder.",
+  "movimiento_id": "estiramiento-biceps-pared",
   "ejecucion": [
     "Stand side-on to a wall, half a step away from it, with your feet hip-width apart.",
     "Reach the arm nearest the wall straight back at shoulder height and place your palm flat on the wall, fingers pointing backwards and elbow straight without forcing it locked.",

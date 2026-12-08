@@ -13,6 +13,7 @@
   },
   "nombre": "Estiramiento de bíceps contra la pared",
   "resumen": "De pie y de lado a una pared, con el brazo estirado hacia atrás a la altura del hombro y la palma apoyada en ella, girar el tronco hacia fuera para estirar el bíceps y la parte delantera del hombro.",
+  "movimiento_id": "estiramiento-biceps-pared",
   "ejecucion": [
     "Ponte de pie de lado a una pared, a medio paso de ella, con los pies a la anchura de la cadera.",
     "Estira hacia atrás el brazo más cercano a la pared, a la altura del hombro, y apoya la palma plana en ella con los dedos apuntando hacia atrás y el codo recto, sin bloquearlo con fuerza.",
