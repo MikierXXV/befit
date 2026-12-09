@@ -19,7 +19,7 @@ import { suscribir } from './app/almacen';
 import { alternar, enlaceCompartir, esFavorito, favoritos, recibirDeEnlace } from './app/favoritos';
 import { alCambiarRuta, enlace, irA, rutaActual, type Ruta } from './app/rutas';
 import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
-import { ICONOS } from './app/iconos';
+import { ICONOS, caja } from './app/iconos';
 import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
 import { t } from './app/textos';
@@ -198,7 +198,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
         <div class="panel-cabeza">
           <h2>${t('catalogo.filtros')}</h2>
           <button type="button" class="boton plano" data-accion="cerrar-filtros" aria-label="${t('catalogo.cerrar')}">
-            <span class="icono" aria-hidden="true">✕</span>
+            ${caja('cerrar')}
           </button>
         </div>
         <div class="panel-grupos">${FACETAS.map(faceta).join('')}</div>
@@ -215,7 +215,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
         </form>
         <div class="chips" role="group" aria-label="${t('catalogo.filtros')}">
           <button type="button" class="boton abrir-filtros" data-accion="abrir-filtros">
-            <span class="icono" aria-hidden="true">≡</span>${t('catalogo.filtrar')}
+            ${caja('filtro')}${t('catalogo.filtrar')}
             ${puestos.length ? `<span class="insignia">${puestos.length}</span>` : ''}
           </button>
           ${puestos.filter(([campo]) => campo !== 'grupo').map(([campo, valor]) => {
@@ -223,7 +223,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
             const nombre = cual ? cual.nombre(valor) : valor;
             return `<button type="button" class="quitar" data-campo="${campo}" data-valor="${escapar(valor)}"
                       aria-label="${t('catalogo.quitar').replace('{valor}', escapar(nombre))}">
-              ${escapar(nombre)}<span class="icono" aria-hidden="true">✕</span>
+              ${escapar(nombre)}${caja('cerrar')}
             </button>`;
           }).join('')}
           ${puestos.length || ruta.busqueda ? `<button type="button" class="boton plano" data-accion="limpiar">${t('catalogo.limpiar')}</button>` : ''}
@@ -330,12 +330,12 @@ function vecinos(f: Ficha, ruta: Ruta): string {
   const anterior = hermanas[n - 1];
   const siguiente = hermanas[n + 1];
   if (!anterior && !siguiente) return '';
-  const enlaceA = (x: Ficha, flecha: string) =>
+  const enlaceA = (x: Ficha, flecha: 'izquierda' | 'derecha') =>
     `<a class="boton" href="${enlace({ vista: 'ficha', id: x.id, filtros: ruta.filtros })}">
-       <span class="icono" aria-hidden="true">${flecha}</span>${escapar(x.nombre)}</a>`;
+       ${caja(flecha)}${escapar(x.nombre)}</a>`;
   return `<nav class="vecinos" aria-label="${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}">
-    ${anterior ? enlaceA(anterior, '←') : '<span></span>'}
-    ${siguiente ? enlaceA(siguiente, '→') : ''}
+    ${anterior ? enlaceA(anterior, 'izquierda') : '<span></span>'}
+    ${siguiente ? enlaceA(siguiente, 'derecha') : ''}
   </nav>`;
 }
 
@@ -397,7 +397,7 @@ const botonFavorito = (f: Ficha): string => {
   return `
   <button type="button" class="favorito" data-favorito="${f.id}" aria-pressed="${guardado}"
           aria-label="${t(guardado ? 'favoritos.quitar' : 'favoritos.guardar').replace('{nombre}', f.nombre)}">
-    <span class="icono" aria-hidden="true">${guardado ? '★' : '☆'}</span>
+    ${caja(guardado ? 'estrellaLlena' : 'favorito')}
   </button>`;
 };
 
@@ -445,7 +445,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
       -->
       <div class="acciones">
         <a class="boton" href="${enlace({ vista: 'catalogo', filtros: ruta.filtros })}">
-          <span class="icono" aria-hidden="true">←</span>${t('ficha.volver')}
+          ${caja('izquierda')}${t('ficha.volver')}
         </a>
         ${botonFavorito(f)}
       </div>
@@ -604,7 +604,7 @@ function cabecera(ruta: Ruta): string {
         -->
         <a class="solo-ancho" href="${enlace({ vista: 'favoritos', filtros: {} })}" ${actual(ruta.vista === 'favoritos')}
            aria-label="${t('favoritos.titulo')}${favoritos().length ? ` (${favoritos().length})` : ''}">
-          <span class="icono" aria-hidden="true">★</span><span class="texto-nav">${t('favoritos.titulo')}</span>
+          ${caja('estrellaLlena')}<span class="texto-nav">${t('favoritos.titulo')}</span>
           ${favoritos().length ? `<span class="insignia">${favoritos().length}</span>` : ''}
         </a>
         <a class="solo-amplio solo-icono" href="${enlace({ vista: 'datos', filtros: {} })}" ${actual(ruta.vista === 'datos')}

@@ -10,6 +10,7 @@
  * cada día. El MES es un vistazo con marcas; tocar un día lleva a su semana.
  */
 
+import { caja } from '../iconos';
 import { datos } from '../almacen';
 import { ejerciciosDelDia, hoy } from '../calculos.js';
 import {
@@ -206,9 +207,9 @@ export function montarCalendario(el: HTMLElement, ruta: Ruta): void {
           <a class="boton" href="${ir('mes', fecha)}" ${modo === 'mes' ? 'aria-current="true"' : ''}>${t('calendario.mes')}</a>
         </div>
         <div class="cal-paso">
-          <a class="boton plano" href="${ir(modo, antes)}" aria-label="${t(`calendario.anterior_${modo}`)}"><span class="icono" aria-hidden="true">←</span></a>
+          <a class="boton plano" href="${ir(modo, antes)}" aria-label="${t(`calendario.anterior_${modo}`)}">${caja('izquierda')}</a>
           <h2 class="cal-titulo" aria-live="polite">${escapar(titulo)}</h2>
-          <a class="boton plano" href="${ir(modo, despues)}" aria-label="${t(`calendario.siguiente_${modo}`)}"><span class="icono" aria-hidden="true">→</span></a>
+          <a class="boton plano" href="${ir(modo, despues)}" aria-label="${t(`calendario.siguiente_${modo}`)}">${caja('derecha')}</a>
         </div>
         <a class="boton" href="${ir(modo)}">${t('calendario.volver_hoy')}</a>
       </div>

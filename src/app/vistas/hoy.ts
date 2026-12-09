@@ -10,6 +10,7 @@
  * de llegar a diez: el síntoma sería un maniquí en blanco lejos de su causa.
  */
 
+import { ICONOS } from '../iconos';
 import { datos } from '../almacen';
 import { ejerciciosDelDia, hoy, volumen } from '../calculos.js';
 import { fichaPorId, grupoPorId, proporcionDe, type Ficha } from '../contenido';
@@ -116,7 +117,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
             const acento = f ? grupoPorId(f.grupo_id)?.color_acento?.[temaActual()] : undefined;
             return `<li><a href="${enlace({ vista: 'hoy', id: ejercicio, filtros: {} })}" ${ejercicio === activo?.id ? 'aria-current="true"' : ''} ${completo ? 'data-completo' : ''}>
               <span class="miniatura"><img src="${import.meta.env.BASE_URL}carteles/${ejercicio}.png" alt="" decoding="async" loading="lazy" width="340" height="476" onerror="this.hidden = true" /></span>
-              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">✓</span>` : ''}<span class="punto" aria-hidden="true" ${acento ? `style="--acento-chip: ${acento}"` : ''}></span>${escapar(f?.nombre ?? ejercicio)}</span>
+              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">${ICONOS.marca}</span>` : ''}<span class="punto" aria-hidden="true" ${acento ? `style="--acento-chip: ${acento}"` : ''}></span>${escapar(f?.nombre ?? ejercicio)}</span>
               <span class="cuantas">${texto}</span></a></li>`;
           }).join('')}
           </ol>

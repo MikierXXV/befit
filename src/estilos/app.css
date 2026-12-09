@@ -165,6 +165,8 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   line-height: 1;
   font-size: 1.1em;
 }
+/* Si lleva un SVG (`app/iconos.ts`), llena la caja: así el centro del dibujo es el de la caja. */
+.icono > .icono-svg { width: 100%; height: 100%; }
 
 /*
  * La insignia: una pastilla con un número DENTRO Y CENTRADO.
@@ -733,7 +735,22 @@ body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
   translate: 0 0.15rem;
 }
 .ficha-fija.abierta .asa::before { rotate: 225deg; translate: 0 -0.15rem; }
-.ficha-fija header, .ficha-fija:not(.abierta) .hoja { touch-action: none; }
+.ficha-fija header, .ficha-fija .entreno, .ficha-fija:not(.abierta) .hoja { touch-action: none; }
+/*
+ * Arrastrando (`app/panel.ts`): la hoja sale del flujo, cubre la ficha y se mueve solo con
+ * `translate`, que sigue al dedo. El texto se ve aunque aún no sea `abierta`, y con la hoja ya
+ * `llena` (cerrándose) la escena sigue a la vista por debajo. Al soltar, `encajando` le da una
+ * transición suave; sin movimiento reducido el encaje es inmediato (lo decide el guion).
+ */
+/* `relative` en la ficha, como en `llena`: sin él la hoja se posicionaba contra un antepasado y
+   perdía su sitio y su margen lateral. */
+.ficha-fija.arrastrando { position: relative; }
+.ficha-fija.arrastrando .hoja { position: absolute; z-index: 2; inset: 0; will-change: translate; }
+.ficha-fija.llena.arrastrando .figura { visibility: visible; }
+.ficha-fija.arrastrando .acciones { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ficha-fija.encajando .hoja { transition: translate var(--m-rapido) var(--curva-suave); }
+}
 .ficha-fija header { flex: none; padding-bottom: var(--e3); container-type: inline-size; }
 .ficha-fija header h1 {
   max-width: none;
@@ -754,7 +771,7 @@ body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
   overscroll-behavior: contain;
   padding-block: var(--e3) calc(var(--e4) + env(safe-area-inset-bottom, 0px));
 }
-.ficha-fija:not(.abierta) .cuerpo { display: none; }
+.ficha-fija:not(.abierta, .arrastrando) .cuerpo { display: none; }
 .ficha-fija .cuerpo .pie { margin-block: var(--e8) 0; }
 .ficha-fija .musculos-ranura { margin-bottom: var(--e8); }
 
@@ -1833,7 +1850,8 @@ body.con-descanso:has(.en-entreno) .ficha-fija:not(.llena) { height: calc(100dvh
 body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5rem); }
 /* La mejor serie del día no se parte entre el peso y las repeticiones. */
 .fin .serie { white-space: nowrap; }
-.ficha-fija .entreno { flex: none; display: grid; gap: var(--e2); padding-bottom: var(--e2); }
+/* Más aire bajo los botones que sobre ellos: el nombre del ejercicio venía pegado. */
+.ficha-fija .entreno { flex: none; display: grid; gap: var(--e2); padding-bottom: var(--e4); }
 .ficha-fija .entreno-cuenta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e1) var(--e3); margin: 0; }
 .ficha-fija .entreno-cuenta span { color: var(--texto-secundario); }
 /* Segmentada: un tramo por ejercicio. El estado va en el color Y en el grosor, no solo en el color. */
@@ -1843,7 +1861,7 @@ body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5re
 .ficha-fija .entreno-barra li[data-estado='hecho'] { background: var(--acento); }
 .ficha-fija .entreno-barra li[data-estado='actual'] { height: var(--e2); margin-block: calc(var(--e1) / -2); background: linear-gradient(to right, var(--acento) calc(var(--parte, 0) * 100%), var(--texto-secundario) 0); }
 .ficha-fija .entreno-mandos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
-.ficha-fija .entreno-mandos .boton { justify-content: center; min-height: 3.25rem; font-size: var(--t-medio); }
+.ficha-fija .entreno-mandos .boton { justify-content: center; min-height: 2.75rem; font-size: var(--t-base); }
 .ficha-fija .entreno-mandos .boton[disabled] { opacity: 0.4; }
 .ficha-fija .entreno-info { display: grid; gap: var(--e2); }
 .ficha-fija .entreno-serie { display: flex; align-items: center; gap: var(--e3); }

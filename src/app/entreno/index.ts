@@ -6,6 +6,7 @@
  * y se navega.
  */
 
+import { caja } from '../iconos';
 import { hoy } from '../calculos.js';
 import { datos } from '../almacen';
 import type { Ficha } from '../contenido';
@@ -115,8 +116,8 @@ export function montarEntreno(ficha: HTMLElement, f: Ficha, ruta: Ruta): Entreno
         return `<li data-estado="${estado}" style="--parte: ${parte}"><span class="oculto">${t('entreno.ejercicio_n').replace('{n}', String(n + 1)).replace('{estado}', t(estado === 'hecho' ? 'entreno.hecho_estado' : `entreno.${estado}`))}</span></li>`;
       }).join('')}</ol>
       <div class="entreno-mandos">
-        <button type="button" class="boton" data-paso="-1" ${antes === null ? 'disabled' : ''}><span class="icono" aria-hidden="true">←</span>${t('entreno.anterior')}</button>
-        <button type="button" class="boton principal" data-paso="1">${t(despues === null ? 'entreno.terminar' : 'entreno.siguiente')}${despues === null ? '' : '<span class="icono" aria-hidden="true">→</span>'}</button>
+        <button type="button" class="boton" data-paso="-1" ${antes === null ? 'disabled' : ''}>${caja('izquierda')}${t('entreno.anterior')}</button>
+        <button type="button" class="boton principal" data-paso="1">${t(despues === null ? 'entreno.terminar' : 'entreno.siguiente')}${despues === null ? '' : caja('derecha')}</button>
       </div>`;
   }
 

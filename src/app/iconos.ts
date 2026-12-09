@@ -37,4 +37,20 @@ export const ICONOS = {
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   /** Aspa: cerrar el menú. */
   cerrar: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  /**
+   * Flechas, más, estrella llena y filtro, para los botones con icono: antes eran caracteres de
+   * texto (← → ✕ ★ ≡), y una letra se asienta sobre la línea base y su caja no es la del dibujo,
+   * así que quedaba un pelo descentrada. Éstos están dibujados centrados en la rejilla de 24.
+   */
+  izquierda: svg('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  derecha: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  arriba: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+  abajo: svg('<path d="M12 5v14M6 13l6 6 6-6"/>'),
+  mas: svg('<path d="M12 5v14M5 12h14"/>'),
+  estrellaLlena: svg('<path fill="currentColor" d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>'),
+  filtro: svg('<path d="M4 7h16M7 12h10M10 17h4"/>'),
+  marca: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
 };
+
+/** El icono dentro de su caja `.icono` (1em, centrada), lista para ponerla en un botón. */
+export const caja = (nombre: keyof typeof ICONOS): string => `<span class="icono" aria-hidden="true">${ICONOS[nombre]}</span>`;

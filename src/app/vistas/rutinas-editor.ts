@@ -3,6 +3,7 @@
  * no pesen en el arranque: `main.ts` los pide al entrar.
  */
 
+import { caja } from '../iconos';
 import { FICHAS, GRUPOS, fichaPorId, type Ficha } from '../contenido';
 import { buscarRutina, guardarCompartida, guardarRutina } from '../mis-rutinas';
 import { deEnlace, LIMITES, type Rutina } from '../rutinas.js';
@@ -87,11 +88,11 @@ export function montarEditor(el: HTMLElement, id: string): { titulo: string } | 
                     <span class="nombre">${nombre}</span>
                     <span class="orden">
                       <button type="button" class="boton plano" data-mover="${d},${e},-1" ${e === 0 ? 'disabled' : ''}
-                              aria-label="${escapar(t('rutinas.subir').replace('{nombre}', f?.nombre ?? o.ejercicio))}"><span class="icono" aria-hidden="true">↑</span></button>
+                              aria-label="${escapar(t('rutinas.subir').replace('{nombre}', f?.nombre ?? o.ejercicio))}">${caja('arriba')}</button>
                       <button type="button" class="boton plano" data-mover="${d},${e},1" ${e === dia.ejercicios.length - 1 ? 'disabled' : ''}
-                              aria-label="${escapar(t('rutinas.bajar').replace('{nombre}', f?.nombre ?? o.ejercicio))}"><span class="icono" aria-hidden="true">↓</span></button>
+                              aria-label="${escapar(t('rutinas.bajar').replace('{nombre}', f?.nombre ?? o.ejercicio))}">${caja('abajo')}</button>
                       <button type="button" class="boton plano" data-quitar="${d},${e}"
-                              aria-label="${escapar(t('rutinas.quitar').replace('{nombre}', f?.nombre ?? o.ejercicio))}"><span class="icono" aria-hidden="true">✕</span></button>
+                              aria-label="${escapar(t('rutinas.quitar').replace('{nombre}', f?.nombre ?? o.ejercicio))}">${caja('cerrar')}</button>
                     </span>
                   </div>
                   <div class="numeros">

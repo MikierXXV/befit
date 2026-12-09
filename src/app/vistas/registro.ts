@@ -7,6 +7,7 @@
  * Three.js y el modelo— a cada toque, con la pantalla parpadeando en mitad del gimnasio.
  */
 
+import { caja } from '../iconos';
 import { pitar, prepararAudio, vibrar } from '../avisos';
 import { evolucion, hoy, mejorMarca, queSeSigue, reloj, REPS_FIABLES, sesiones, unoRM } from '../calculos.js';
 import { descansoDe, type Ficha } from '../contenido';
@@ -302,7 +303,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
             <span class="valor">${textoSerie(s)}</span>
             <span class="rir">${textoRir(s)}</span>
             <button type="button" class="boton plano" data-borrar="${s.id}" aria-label="${escapar(con('registro.borrar', { n: String(n + 1) }))}">
-              <span class="icono" aria-hidden="true">✕</span>
+              ${caja('cerrar')}
             </button>
           </li>`).join('')}
         </ol>` : ''}

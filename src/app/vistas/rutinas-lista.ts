@@ -8,6 +8,7 @@
  * día y empezarlo, no un formulario.
  */
 
+import { caja } from '../iconos';
 import { RUTINAS, etiqueta, fichaPorId } from '../contenido';
 import {
   borrarRutina, buscarRutina, copiar, empezarDia, enlaceCompartir, misRutinas, nuevaRutina,
@@ -108,7 +109,7 @@ export function montarRutina(el: HTMLElement, id: string): { titulo: string; ent
       ${deInicio?.fuentes?.length ? `<section class="fuentes"><h2>${t('ficha.fuentes')}</h2><ul>${deInicio.fuentes.map(
         (s) => `<li>${s.url ? `<a href="${escapar(s.url)}" rel="noreferrer">${escapar(s.titulo)}</a>` : escapar(s.titulo)}${s.autor ? ` · ${escapar(s.autor)}` : ''}</li>`,
       ).join('')}</ul></section>` : ''}
-      <p><a class="boton" href="${enlace({ vista: 'rutinas', filtros: {} })}"><span class="icono" aria-hidden="true">←</span>${t('rutinas.todas')}</a></p>`;
+      <p><a class="boton" href="${enlace({ vista: 'rutinas', filtros: {} })}">${caja('izquierda')}${t('rutinas.todas')}</a></p>`;
   }
 
   el.addEventListener('click', async (e) => {

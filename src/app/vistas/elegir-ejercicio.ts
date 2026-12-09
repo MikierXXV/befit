@@ -13,6 +13,7 @@
  * en el contenedor: atarlos a los botones los perdía en el primer repintado.
  */
 
+import { caja } from '../iconos';
 import { FICHAS, GRUPOS, grupoPorId, type Ficha } from '../contenido';
 import { favoritos } from '../favoritos';
 import { temaActual } from '../tema';
@@ -57,13 +58,13 @@ export function elegirEjercicio(enlaceA: (id: string) => string): string {
     `<button type="button" class="chip" data-filtro-elegir="${clave}" aria-pressed="${puesto}">${escapar(texto)}</button>`;
   return `
     <button type="button" class="boton principal abrir-elegir" data-abrir-elegir>
-      <span class="icono" aria-hidden="true">+</span>${t('hoy.anadir')}
+      ${caja('mas')}${t('hoy.anadir')}
     </button>
     <dialog class="elegir" aria-labelledby="elegir-titulo">
       <div class="elegir-cabeza">
         <h2 id="elegir-titulo">${t('hoy.anadir')}</h2>
         <button type="button" class="boton plano" data-cerrar-elegir aria-label="${t('catalogo.cerrar')}">
-          <span class="icono" aria-hidden="true">✕</span>
+          ${caja('cerrar')}
         </button>
         <label class="oculto" for="elegir-q">${t('hoy.buscar')}</label>
         <input id="elegir-q" type="search" placeholder="${t('hoy.buscar')}" autocomplete="off" data-buscar-elegir />
