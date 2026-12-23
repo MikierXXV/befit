@@ -20,11 +20,15 @@
     "menu": "More options",
     "cambiar_idioma": "View the page in Spanish",
     "sin_cargar": "This screen could not be loaded. Check your connection.",
-    "reintentar": "Try again"
+    "reintentar": "Try again",
+    "sin_guardar_idioma": "This browser will not store the preference, so the language cannot be changed."
   },
   "catalogo": {
     "buscar": "Search",
-    "resultados": "{n} exercises",
+    "resultados": {
+      "una": "{n} exercise",
+      "varias": "{n} exercises"
+    },
     "sin_resultados": "Nothing matches those filters.",
     "campo": {
       "grupo": "Group",
@@ -85,7 +89,10 @@
     "filtrar": "Filter",
     "cerrar": "Close",
     "buscar_en": "Search muscle",
-    "ver_resultados": "Show {n} exercises",
+    "ver_resultados": {
+      "una": "Show {n} exercise",
+      "varias": "Show {n} exercises"
+    },
     "quitar": "Remove the {valor} filter",
     "categoria": {
       "fuerza": "Strength",
@@ -110,13 +117,22 @@
     "descanso": "Rest",
     "descanso_valor": "{v} min",
     "pauta": "Dosage",
-    "pauta_reps": "{series} sets of {rango} reps",
-    "pauta_tiempo": "{series} sets of {rango} s",
+    "pauta_reps": {
+      "una": "{series} set of {rango} reps",
+      "varias": "{series} sets of {rango} reps"
+    },
+    "pauta_tiempo": {
+      "una": "{series} set of {rango} s",
+      "varias": "{series} sets of {rango} s"
+    },
     "precauciones": "Precautions",
     "lateralidad": {
       "por_lado": "per side",
       "alterno": "alternating sides"
-    }
+    },
+    "volver_hoy": "Back to Today",
+    "volver_rutina": "Back to the routine",
+    "volver_favoritos": "Back to favourites"
   },
   "favoritos": {
     "titulo": "Favourites",
@@ -238,9 +254,12 @@
     "tus_datos": "Back up and restore your data",
     "ultima_vez": "Last time",
     "segundos_lado": "Seconds per side",
-    "reps_lado": "Reps per side"
+    "reps_lado": "Reps per side",
+    "sin_guardar": "The set could not be saved in this browser: it will be lost when you close the tab.",
+    "exportar": "Export"
   },
   "progreso": {
+    "ver_dias": "See day by day",
     "titulo": "Progress",
     "entradilla": "What you have trained, how much and on which days. Counted in sets, which is what can be added up across exercises.",
     "vacio": "Nothing to count yet. Log your sets in “Today” or on any exercise and you will see here which muscles you train.",
@@ -264,8 +283,14 @@
     "patrones_nota_semana": "Sets logged this week in each movement pattern, unweighted.",
     "patrones_nota_media": "Weekly average over the four previous weeks, unweighted.",
     "actividad": "Activity",
-    "actividad_resumen": "{dias} training days in the last {semanas} weeks.",
-    "series_dia": "{n} sets",
+    "actividad_resumen": {
+      "una": "{dias} training day in the last {semanas} weeks.",
+      "varias": "{dias} training days in the last {semanas} weeks."
+    },
+    "series_dia": {
+      "una": "{n} set",
+      "varias": "{n} sets"
+    },
     "cal_0": "Rest",
     "cal_1": "1–9 sets",
     "cal_2": "10–19 sets",
@@ -378,7 +403,8 @@
     "rango_reps": "{rango} reps",
     "rango_tiempo": "{rango} s",
     "rango_reps_lado": "{rango} reps per side",
-    "rango_tiempo_lado": "{rango} s per side"
+    "rango_tiempo_lado": "{rango} s per side",
+    "quitado": "Removed: {nombre}"
   },
   "hoy": {
     "titulo": "Today",
@@ -435,7 +461,8 @@
     "rutina": "Routine",
     "elige_rutina": "Pick a routine",
     "quitar": "Remove the plan",
-    "planificar": "Plan it in the calendar"
+    "planificar": "Plan it in the calendar",
+    "semana_quitada": "Week removed"
   },
   "pie": {
     "derechos": "© {anio} befit",

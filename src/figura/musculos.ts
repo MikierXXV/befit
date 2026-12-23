@@ -57,6 +57,14 @@ export function pintarMapa(contenedor: HTMLElement, musculos: Partial<Record<Rol
   dibujar(contenedor, rolDe);
 }
 
+/** «Principal: pectoral, tríceps», uno por papel con músculos, en el orden de la leyenda. */
+export function porRol(musculos: Partial<Record<Rol, string[]>>): Array<{ rol: Rol; texto: string }> {
+  return (['principal', 'sinergista', 'estabilizador'] as Rol[]).flatMap((rol) => {
+    const nombres = (musculos[rol] ?? []).map((m) => t(`catalogo.musculos.${m}`));
+    return nombres.length ? [{ rol, texto: `${t(`figura.roles.${rol}`)}: ${[...new Set(nombres)].join(', ')}` }] : [];
+  });
+}
+
 /**
  * El mismo mapa, pintado por GRADOS en vez de por papeles: 1, 2 o 3 por músculo. Es el de la
  * pantalla de progreso, donde lo que se cuenta es cuánto se ha trabajado cada músculo, no qué papel

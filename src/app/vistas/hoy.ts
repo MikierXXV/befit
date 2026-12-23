@@ -30,7 +30,7 @@ export interface OpcionesHoy {
   /** El ejercicio que se abre: el de la ruta, o si no el último que se tocó hoy. */
   activo?: string;
   /** Monta el maniquí de una ficha. Lo pone quien sabe si el proyecto lleva el módulo `figura`. */
-  montarManiqui: (contenedor: HTMLElement, f: Ficha) => Promise<{ destruir(): void } | null>;
+  montarManiqui: (contenedor: HTMLElement, f: Ficha) => Promise<{ destruir(): void; retemar?(): void } | null>;
 }
 
 const idioma = (): string => document.documentElement.lang || 'es';
@@ -47,9 +47,9 @@ const escapar = (s: string): string =>
 export const fechaDeHoy = (): string =>
   new Intl.DateTimeFormat(idioma(), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 
-export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir(): void } {
+export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir(): void; retemar(): void } {
   let destruido = false;
-  let maniqui: { destruir(): void } | null = null;
+  let maniqui: { destruir(): void; retemar?(): void } | null = null;
   // La pantalla encendida mientras se está aquí: es la que queda abierta en el banco entre series.
   mantenerEncendida('hoy', true);
 
@@ -117,7 +117,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
             const acento = f ? grupoPorId(f.grupo_id)?.color_acento?.[temaActual()] : undefined;
             return `<li><a href="${enlace({ vista: 'hoy', id: ejercicio, filtros: {} })}" ${ejercicio === activo?.id ? 'aria-current="true"' : ''} ${completo ? 'data-completo' : ''}>
               <span class="miniatura"><img src="${import.meta.env.BASE_URL}carteles/${ejercicio}.png" alt="" decoding="async" loading="lazy" width="340" height="476" onerror="this.hidden = true" /></span>
-              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">${ICONOS.marca}</span>` : ''}<span class="punto" aria-hidden="true" ${acento ? `style="--acento-chip: ${acento}"` : ''}></span>${escapar(f?.nombre ?? ejercicio)}</span>
+              <span class="nombre">${completo ? `<span class="icono hecho" aria-hidden="true">${ICONOS.marca}</span>` : ''}<span class="punto" aria-hidden="true" data-acento="${f?.grupo_id ?? ''}" ${acento ? `style="--acento-chip: ${acento}"` : ''}></span>${escapar(f?.nombre ?? ejercicio)}</span>
               <span class="cuantas">${texto}</span></a></li>`;
           }).join('')}
           </ol>
@@ -184,6 +184,7 @@ export function montarHoy(el: HTMLElement, opciones: OpcionesHoy): { destruir():
   }
 
   return {
+    retemar(): void { maniqui?.retemar?.(); },
     destruir(): void {
       destruido = true;
       maniqui?.destruir();

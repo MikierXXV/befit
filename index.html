@@ -30,14 +30,16 @@
     -->
     <script>
       (() => {
-        const guardado = localStorage.getItem('tema');
+        // Con el almacenamiento bloqueado, leer lanza: sin esto, ni tema ni idioma se aplicaban.
+        const leer = (clave) => { try { return localStorage.getItem(clave); } catch { return null; } };
+        const guardado = leer('tema');
         // Sin preferencia guardada, OSCURO. No es el gusto del sistema: es el tema en el que está
         // pensada la app —fondo casi negro y un solo acento—, y el claro es la alternativa.
         const oscuro = guardado ? guardado === 'oscuro' : true;
         document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
 
         const idiomas = ['es', 'en'];
-        const pedido = localStorage.getItem('idioma') ?? navigator.language.slice(0, 2);
+        const pedido = leer('idioma') ?? navigator.language.slice(0, 2);
         document.documentElement.lang = idiomas.includes(pedido) ? pedido : 'es';
       })();
     </script>

@@ -12,7 +12,7 @@ import { GRUPOS, etiqueta, fichaPorId } from '../contenido';
 import { actividad, CORTES, deFuerza, grado, lunesDe, seriesPorGrupo, seriesPorMusculo, sumarDias } from '../progreso.js';
 import { enlace } from '../rutas';
 import { temaActual } from '../tema';
-import { t } from '../textos';
+import { contar, t } from '../textos';
 
 type Periodo = 'semana' | 'media';
 
@@ -128,7 +128,7 @@ export function montarProgreso(el: HTMLElement): void {
           const acento = g.color_acento?.[temaActual()];
           return `<li>
             <span class="nombre">${escapar(g.nombre)}</span>
-            <span class="barra-fondo"><span class="barra-valor" style="width: ${((porGrupo[g.id] ?? 0) / maxGrupo) * 100}%;${acento ? ` background: ${acento};` : ''}"></span></span>
+            <span class="barra-fondo"><span class="barra-valor" data-acento="${g.id}" data-acento-en="background" style="width: ${((porGrupo[g.id] ?? 0) / maxGrupo) * 100}%;${acento ? ` background: ${acento};` : ''}"></span></span>
             <span class="valor">${numero(v, 1)}</span>
           </li>`;
         }).join('')}
@@ -207,7 +207,7 @@ function calendario(cal: ReturnType<typeof actividad>, diasActivos: number): str
     const siguiente = meses.findIndex((m, j) => j > i && m);
     if (siguiente !== -1 && siguiente - i < SEPARACION) meses[i] = '';
   }
-  const resumen = t('progreso.actividad_resumen').replace('{dias}', numero(diasActivos)).replace('{semanas}', numero(SEMANAS));
+  const resumen = contar('progreso.actividad_resumen', diasActivos, 'dias').replace('{semanas}', numero(SEMANAS));
   return `
     <div class="tabla-desplazable">
       <div class="calendario" role="img" aria-label="${escapar(resumen)}" style="--semanas: ${cal.length}">
@@ -217,11 +217,16 @@ function calendario(cal: ReturnType<typeof actividad>, diasActivos: number): str
           ${cal.map((semana) => {
             const c = semana[d];
             if (!c) return '<span class="celda futura"></span>';
-            return `<span class="celda t${tono(c.series)}" title="${escapar(`${fechaCorta(c.fecha)}: ${t('progreso.series_dia').replace('{n}', numero(c.series))}`)}"></span>`;
+            return `<span class="celda t${tono(c.series)}" title="${escapar(`${fechaCorta(c.fecha)}: ${contar('progreso.series_dia', c.series)}`)}"></span>`;
           }).join('')}`).join('')}
       </div>
     </div>
     <p class="ayuda">${resumen}</p>
+    ${diasActivos ? `<details class="dia-a-dia">
+      <summary>${t('progreso.ver_dias')}</summary>
+      <ul>${cal.flat().filter((c) => c && c.series > 0).reverse()
+        .map((c) => `<li>${escapar(`${fechaCorta(c!.fecha)}: ${contar('progreso.series_dia', c!.series)}`)}</li>`).join('')}</ul>
+    </details>` : ''}
     <ul class="leyenda-grados en-linea">
       <li><span class="muestra t0" aria-hidden="true"></span>${t('progreso.cal_0')}</li>
       <li><span class="muestra t1" aria-hidden="true"></span>${t('progreso.cal_1')}</li>

@@ -14,6 +14,7 @@
  */
 
 import { datos, modificar } from './almacen';
+import { anunciar } from './anunciar';
 import { pitar, prepararAudio, vibrar } from './avisos';
 import { reloj } from './calculos.js';
 import { mantenerEncendida } from './pantalla';
@@ -83,6 +84,7 @@ function terminar(): void {
   mantenerEncendida('descanso', false);
   guardar();
   pintar();
+  anunciar(t('descanso.terminado'));
   cierre = window.setTimeout(cerrar, AVISO_MS);
 }
 
@@ -132,6 +134,8 @@ function pintar(): void {
   document.body.classList.toggle('con-descanso', !!estado);
   if (!estado) { barra.innerHTML = ''; return; }
   barra.classList.toggle('listo', terminado);
+  // Repintar se lleva el botón que se acaba de pulsar: el foco vuelve al suyo.
+  const enfocado = barra.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.ajustar : undefined;
   barra.innerHTML = `
     <div class="dentro">
       <div class="progreso" aria-hidden="true"><span></span></div>
@@ -145,8 +149,8 @@ function pintar(): void {
              <button type="button" class="boton" data-ajustar="${PASO}" aria-label="${t('descanso.mas_largo')}">${t('descanso.mas')}</button>
              <button type="button" class="boton" data-cerrar>${t('descanso.saltar')}</button>`}
       </div>
-      <p class="oculto" role="status">${terminado ? t('descanso.terminado') : ''}</p>
     </div>`;
+  if (enfocado) barra.querySelector<HTMLElement>(`[data-ajustar="${enfocado}"]`)?.focus();
   tic();
 }
 

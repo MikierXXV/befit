@@ -48,5 +48,14 @@ export function t(ruta: string): string {
   return ruta;
 }
 
+/** Una cadena con plural (`{una, varias}`): la regla la pone el idioma, no un `n === 1`. */
+export function contar(ruta: string, n: number, hueco = 'n'): string {
+  const forma = new Intl.PluralRules(idiomaActual()).select(n) === 'one' ? 'una' : 'varias';
+  return t(`${ruta}.${forma}`).replace(`{${hueco}}`, new Intl.NumberFormat(idiomaActual()).format(n));
+}
+
+/** Para buscar: sin mayúsculas ni tildes, que «biceps» encuentre «bíceps». */
+export const normalizar = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 /** El árbol completo, para quien necesite recorrerlo (bancos de pruebas, generadores). */
 export const TEXTOS = arbol;

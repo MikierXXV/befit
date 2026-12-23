@@ -3,6 +3,7 @@
  * no pesen en el arranque: `main.ts` los pide al entrar.
  */
 
+import { anunciar } from '../anunciar';
 import { caja } from '../iconos';
 import { FICHAS, GRUPOS, fichaPorId, type Ficha } from '../contenido';
 import { buscarRutina, guardarCompartida, guardarRutina } from '../mis-rutinas';
@@ -129,8 +130,20 @@ export function montarEditor(el: HTMLElement, id: string): { titulo: string } | 
    * un número o un nombre. Repintar en el `change` de un número pasaba al siguiente campo con el
    * tabulador... y el repintado se llevaba el foco de ese campo nuevo: había que volver a tocarlo.
    */
+  /* Quitar un ejercicio o un día es un toque: se puede volver atrás hasta el siguiente. */
+  let deshacer: { texto: string; rehacer: () => string } | null = null;
+
+  function ofrecer(texto: string, rehacer: () => string): void {
+    deshacer = { texto, rehacer };
+    anunciar(texto);
+  }
+
   function repintar(foco?: string): void {
     pintar();
+    if (deshacer) {
+      el.insertAdjacentHTML('beforeend', `<p class="estado deshacer">${escapar(deshacer.texto)}
+        <button type="button" class="boton" data-deshacer>${t('registro.deshacer')}</button></p>`);
+    }
     if (foco) el.querySelector<HTMLElement>(foco)?.focus();
   }
 
@@ -207,14 +220,30 @@ export function montarEditor(el: HTMLElement, id: string): { titulo: string } | 
     }
     if (ds.quitar) {
       const [d, i] = ds.quitar.split(',').map(Number) as [number, number];
-      rutina.dias[d]!.ejercicios.splice(i, 1);
+      const [quitado] = rutina.dias[d]!.ejercicios.splice(i, 1);
+      const dia = rutina.dias[d]!;
+      ofrecer(t('rutinas.quitado').replace('{nombre}', fichaPorId(quitado!.ejercicio)?.nombre ?? quitado!.ejercicio), () => {
+        dia.ejercicios.splice(i, 0, quitado!);
+        return `[data-quitar="${rutina.dias.indexOf(dia)},${i}"]`;
+      });
       guardar();
-      repintar(`[data-anadir-a="${d}"]`);
+      repintar('[data-deshacer]');
     }
     if (ds.quitarDia !== undefined) {
-      rutina.dias.splice(Number(ds.quitarDia), 1);
+      const d = Number(ds.quitarDia);
+      const [quitado] = rutina.dias.splice(d, 1);
+      ofrecer(t('rutinas.quitado').replace('{nombre}', quitado!.nombre), () => {
+        rutina.dias.splice(d, 0, quitado!);
+        return `[data-dia-nombre="${d}"]`;
+      });
       guardar();
-      repintar('input[name=nombre]');
+      repintar('[data-deshacer]');
+    }
+    if ('deshacer' in ds && deshacer) {
+      const foco = deshacer.rehacer();
+      deshacer = null;
+      guardar();
+      repintar(foco);
     }
     if ('anadirDia' in ds) {
       rutina.dias.push({ nombre: t('rutinas.dia_n').replace('{n}', String(rutina.dias.length + 1)), ejercicios: [] });

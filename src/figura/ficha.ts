@@ -11,7 +11,7 @@
 
 import '../estilos/figura.css';
 import { t } from '../app/textos';
-import { pintarMapa, pintarMinimapa, type Rol } from './musculos';
+import { pintarMapa, pintarMinimapa, porRol, type Rol } from './musculos';
 import { crearVisor, vistasDe, type Movimiento, type Vista } from './visor';
 
 interface Ficha {
@@ -23,7 +23,7 @@ export async function montarFigura(
   contenedor: HTMLElement,
   movimiento: unknown,
   ficha: Ficha,
-): Promise<{ destruir(): void }> {
+): Promise<{ destruir(): void; retemar?(): void }> {
   const mov = movimiento as Movimiento;
   /*
    * `?cartel` congela la primera pose y esconde los controles: es como se saca la imagen fija del
@@ -111,15 +111,6 @@ export async function montarFigura(
     .join('');
 
   const lienzo = contenedor.querySelector<HTMLCanvasElement>('.lienzo')!;
-  const visor = await crearVisor(lienzo, ficha.musculos);
-  visor.cargar(mov);
-
-  // Interruptor del tinte muscular: solo si hay algo que señalar en el maniquí.
-  if (visor.hayTinte) {
-    contenedor.querySelector('.controles')!.insertAdjacentHTML('beforeend',
-      `<span class="grupo tinte"><button type="button" data-tinte aria-pressed="true">${t('figura.tinte')}</button></span>`);
-  }
-
   const grupoVistas = contenedor.querySelector('.vistas')!;
   // El cartel puede pedir su propia vista: un cuerpo tumbado, de tres cuartos, sale ancho y diminuto en un cartel vertical.
   let vista: Vista = (cartel && mov.cartel?.vista) || (parametros.get('vista') as Vista) || mov.camara.vista;
@@ -134,8 +125,9 @@ export async function montarFigura(
     return b;
   }));
   pintarMapa(contenedor.querySelector<HTMLElement>('.mapas')!, ficha.musculos ?? {});
-  contenedor.querySelector('.leyenda')!.innerHTML = (['principal', 'sinergista', 'estabilizador'] as Rol[])
-    .map((rol) => `<li><span class="muestra ${rol}"></span>${t(`figura.roles.${rol}`)}</li>`).join('');
+  // B07: la leyenda dice qué músculos tiene cada papel; el tono del color solo no bastaba.
+  contenedor.querySelector('.leyenda')!.innerHTML = porRol(ficha.musculos ?? {})
+    .map(({ rol, texto }) => `<li><span class="muestra ${rol}" aria-hidden="true"></span><span>${texto}</span></li>`).join('');
   /*
    * De dónde salen los roles, dicho una vez y en todas las fichas. Sin esta línea, un reparto de
    * manual puesto al lado de una fuente de electromiografía se lee como si fuera una medición, y
@@ -175,6 +167,37 @@ export async function montarFigura(
     }
   }
 
+  let visor: Awaited<ReturnType<typeof crearVisor>>;
+  try {
+    visor = await crearVisor(lienzo, ficha.musculos);
+    visor.cargar(mov);
+  } catch {
+    const escena = contenedor.querySelector<HTMLElement>('.escenario')!;
+    let otro: { destruir(): void; retemar?(): void } | null = null;
+    let fuera = false;
+    escena.innerHTML = `<div class="sin-3d" role="alert"><p>${t('figura.sin_3d')}</p>
+      <button type="button" class="boton">${t('ui.reintentar')}</button></div>`;
+    const soltar = (): void => {
+      contenedor.replaceChildren();
+      mapaMuscular.remove();
+      minimapa?.remove();
+    };
+    escena.querySelector('button')!.addEventListener('click', () => {
+      soltar();
+      void montarFigura(contenedor, movimiento, ficha).then((m) => { if (fuera) m.destruir(); else otro = m; });
+    });
+    return {
+      destruir() { fuera = true; if (otro) otro.destruir(); else soltar(); },
+      retemar() { otro?.retemar?.(); },
+    };
+  }
+
+  // Interruptor del tinte muscular: solo si hay algo que señalar en el maniquí.
+  if (visor.hayTinte) {
+    contenedor.querySelector('.controles')!.insertAdjacentHTML('beforeend',
+      `<span class="grupo tinte"><button type="button" data-tinte aria-pressed="true">${t('figura.tinte')}</button></span>`);
+  }
+
   /*
    * El lado. El movimiento declara el que hace el maniquí (`lado`) y la ficha lo rotula; «ver el
    * otro lado» espeja el lienzo con CSS, que es gratis y exacto, en vez de duplicar la animación.
@@ -204,7 +227,13 @@ export async function montarFigura(
   }
 
   let velocidad = 1;
-  let pausado = cartel;
+  let pausado = cartel || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reproducir = contenedor.querySelector<HTMLButtonElement>('.reproducir')!;
+  const rotularPausa = (): void => {
+    reproducir.setAttribute('aria-label', t(pausado ? 'figura.seguir' : 'figura.pausa'));
+    reproducir.setAttribute('aria-pressed', String(pausado));
+  };
+  rotularPausa();
   // El cartel se saca del punto que el movimiento diga, no siempre del principio.
   let fase = cartel ? (mov.cartel?.fase ?? 0) : 0;
   let claveAnterior: string | undefined;
@@ -249,10 +278,7 @@ export async function montarFigura(
      * en el siguiente fotograma y sería imposible dejarlo donde uno quiere: se pelean los dos.
      */
     pausado = true;
-    const boton = contenedor.querySelector<HTMLButtonElement>('.reproducir')!;
-    boton.querySelector('.icono')!.textContent = '▶';
-    boton.setAttribute('aria-label', t('figura.seguir'));
-    boton.setAttribute('aria-pressed', 'true');
+    rotularPausa();
     visor.posar(fase);
     visor.pintar(vista, lienzo.clientWidth, lienzo.clientHeight);
   });
@@ -267,8 +293,7 @@ export async function montarFigura(
        * accesible. Con el texto dentro, el botón cambiaba de ancho al pulsarlo —«Pausa» y «Seguir»
        * no miden lo mismo— y la fila de controles daba un salto lateral cada vez.
        */
-      b.setAttribute('aria-label', t(pausado ? 'figura.seguir' : 'figura.pausa'));
-      b.setAttribute('aria-pressed', String(pausado));
+      rotularPausa();
     }
     if (b.dataset.velocidad) {
       velocidad = Number(b.dataset.velocidad);
@@ -311,6 +336,7 @@ export async function montarFigura(
   animacion = requestAnimationFrame(bucle);
 
   return {
+    retemar() { visor.retemar(); },
     destruir() {
       cancelAnimationFrame(animacion);
       observador.disconnect();

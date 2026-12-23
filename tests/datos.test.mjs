@@ -138,3 +138,11 @@ test('una serie de movilidad por segundos sobrevive a migrar, y lleva sus segund
   assert.equal(s.reps, undefined);
   assert.equal(s.peso, undefined);
 });
+
+import { avisoDeAnotacion } from '../src/app/datos.js';
+
+test('al anotar, solo se dice «anotada» si de verdad quedó guardada', () => {
+  assert.equal(avisoDeAnotacion(true, true), 'registro.anotada');
+  assert.equal(avisoDeAnotacion(true, false), 'registro.sin_guardar');
+  assert.equal(avisoDeAnotacion(false, true), 'registro.error');
+});

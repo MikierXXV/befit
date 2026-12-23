@@ -13,14 +13,39 @@ export type Tema = 'claro' | 'oscuro';
 
 const oyentes = new Set<(tema: Tema) => void>();
 
+/** La barra del navegador se tiñe con el fondo del tema: con un valor fijo seguía oscura en claro. */
+function teñirNavegador(): void {
+  const fondo = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+  if (fondo) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', fondo);
+}
+teñirNavegador();
+
+function aplicar(tema: Tema): void {
+  document.documentElement.dataset.tema = tema;
+  teñirNavegador();
+  oyentes.forEach((f) => f(tema));
+}
+
+/** `localStorage` lanza al tocarlo en navegación privada o con las cookies bloqueadas. */
+function temaGuardado(): string | null {
+  try {
+    return localStorage.getItem('tema');
+  } catch {
+    return null;
+  }
+}
+
 export function temaActual(): Tema {
   return document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro';
 }
 
 export function cambiarTema(tema: Tema = temaActual() === 'claro' ? 'oscuro' : 'claro'): void {
-  document.documentElement.dataset.tema = tema;
-  localStorage.setItem('tema', tema);
-  oyentes.forEach((f) => f(tema));
+  try {
+    localStorage.setItem('tema', tema);
+  } catch {
+    // Sin almacenamiento, la elección dura lo que la pestaña.
+  }
+  aplicar(tema);
 }
 
 /**
@@ -41,8 +66,6 @@ export function alCambiarTema(f: (tema: Tema) => void): () => void {
  * sesión.
  */
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  if (localStorage.getItem('tema')) return;
-  const tema: Tema = e.matches ? 'oscuro' : 'claro';
-  document.documentElement.dataset.tema = tema;
-  oyentes.forEach((f) => f(tema));
+  if (temaGuardado()) return;
+  aplicar(e.matches ? 'oscuro' : 'claro');
 });

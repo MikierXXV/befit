@@ -41,7 +41,7 @@ export function rutaActual(): Ruta {
   }
 
   const partes = (camino ?? '').split('/').filter(Boolean);
-  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], de: parametros.get('de') ?? undefined, entreno: parametros.get('modo') === 'entreno', filtros };
+  if (partes[0] === 'f' && partes[1]) return { vista: 'ficha', id: partes[1], de: parametros.get('de') ?? undefined, entreno: parametros.get('modo') === 'entreno', busqueda: parametros.get('q') ?? undefined, filtros };
   if (partes[0] === 'fin') return { vista: 'fin', de: parametros.get('de') ?? undefined, filtros };
   if (partes[0] === 'datos') return { vista: 'datos', filtros };
   if (partes[0] === 'hoy') return { vista: 'hoy', id: partes[1], filtros };
@@ -53,7 +53,7 @@ export function rutaActual(): Ruta {
   if (partes[0] === 'rutina' && partes[1] === 'compartida') return { vista: 'rutina', compartida: parametros.get('r') ?? '', filtros };
   if (partes[0] === 'rutina' && partes[1]) return { vista: 'rutina', id: partes[1], editar: partes[2] === 'editar', filtros };
   if (partes[0] === 'favoritos') {
-    return { vista: 'favoritos', filtros, ids: parametros.get('ids')?.split(',').filter(Boolean) };
+    return { vista: 'favoritos', busqueda: parametros.get('q') ?? '', filtros, ids: parametros.get('ids')?.split(',').filter(Boolean) };
   }
   return { vista: 'catalogo', busqueda: parametros.get('q') ?? '', filtros };
 }

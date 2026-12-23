@@ -15,6 +15,7 @@ import {
 } from '../mis-rutinas';
 import type { Rutina } from '../rutinas.js';
 import { enlace, irA } from '../rutas';
+import { anunciar } from '../anunciar';
 import { t } from '../textos';
 import { portada } from './portada-rutina';
 import { escapar, plural, textoObjetivo } from './rutinas';
@@ -103,7 +104,7 @@ export function montarRutina(el: HTMLElement, id: string): { titulo: string; ent
                <button type="button" class="boton" data-compartir>${t('rutinas.compartir')}</button>
                <button type="button" class="boton" data-borrar>${t('rutinas.borrar')}</button>`}
       </div>
-      <p class="estado" role="status">${estado}</p>
+      <p class="estado">${estado}</p>
       ${dias(rutina, true)}
       ${deInicio?.matices ? `<section class="matices"><h2>${t('ficha.matices')}</h2><p>${escapar(deInicio.matices)}</p></section>` : ''}
       ${deInicio?.fuentes?.length ? `<section class="fuentes"><h2>${t('ficha.fuentes')}</h2><ul>${deInicio.fuentes.map(
@@ -143,6 +144,7 @@ export function montarRutina(el: HTMLElement, id: string): { titulo: string; ent
         estado = t('rutinas.no_copiado');
       }
       pintar();
+      anunciar(estado);
     }
     if ('borrar' in d) { confirmando = true; pintar(); el.querySelector<HTMLButtonElement>('[data-borrar-no]')?.focus(); }
     if ('borrarNo' in d) { confirmando = false; pintar(); el.querySelector<HTMLButtonElement>('[data-borrar]')?.focus(); }

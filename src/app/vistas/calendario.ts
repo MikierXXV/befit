@@ -10,6 +10,7 @@
  * cada día. El MES es un vistazo con marcas; tocar un día lleva a su semana.
  */
 
+import { anunciar } from '../anunciar';
 import { caja } from '../iconos';
 import { datos } from '../almacen';
 import { ejerciciosDelDia, hoy } from '../calculos.js';
@@ -248,9 +249,19 @@ export function montarCalendario(el: HTMLElement, ruta: Ruta): void {
   });
 
   el.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('[data-quitar-semana]')) {
+    const objetivo = e.target as HTMLElement;
+    if (objetivo.closest('[data-quitar-semana]')) {
+      const anterior = calendario().semana;
       quitarSemana();
       pintar();
+      if (!anterior) return;
+      // La semana son siete desplegables repartidos a mano: se puede volver atrás hasta salir de aquí.
+      el.insertAdjacentHTML('afterbegin', `<p class="estado deshacer">${t('calendario.semana_quitada')}
+        <button type="button" class="boton" data-deshacer>${t('registro.deshacer')}</button></p>`);
+      anunciar(t('calendario.semana_quitada'));
+      const boton = el.querySelector<HTMLButtonElement>('[data-deshacer]')!;
+      boton.addEventListener('click', () => { ponerSemana(anterior.rutina, anterior.dias); pintar(); });
+      boton.focus();
     }
   });
 

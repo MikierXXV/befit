@@ -8,6 +8,7 @@
 
 import { datos, exportar, importar, vaciar } from '../almacen';
 import { hoy } from '../calculos.js';
+import { anunciar } from '../anunciar';
 import { t } from '../textos';
 
 const numero = (n: number): string => new Intl.NumberFormat(document.documentElement.lang || 'es').format(n);
@@ -26,7 +27,7 @@ export function montarDatos(el: HTMLElement): void {
         <div class="dato"><dt>${t('datos.dias')}</dt><dd>${numero(dias)}</dd></div>
         <div class="dato"><dt>${t('datos.rutinas')}</dt><dd>${numero(rutinas.length)}</dd></div>
       </dl>
-      <p class="estado" role="status">${estado}</p>
+      <p class="estado">${estado}</p>
 
       <section>
         <h2>${t('datos.exportar_titulo')}</h2>
@@ -80,6 +81,7 @@ export function montarDatos(el: HTMLElement): void {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       estado = t('datos.exportado');
       pintar();
+      anunciar(estado);
     }
     if ('importar' in d) el.querySelector<HTMLInputElement>('[data-fichero]')?.click();
     if ('borrar' in d) { confirmando = true; estado = ''; pintar(); el.querySelector<HTMLButtonElement>('[data-borrar-no]')?.focus(); }
@@ -89,6 +91,7 @@ export function montarDatos(el: HTMLElement): void {
       confirmando = false;
       estado = t('datos.borrado');
       pintar();
+      anunciar(estado);
     }
   });
 
@@ -106,6 +109,7 @@ export function montarDatos(el: HTMLElement): void {
       estado = t(clave);
     }
     pintar();
+    if (estado) anunciar(estado);
   });
 
   pintar();

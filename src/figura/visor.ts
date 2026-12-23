@@ -131,6 +131,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
    * enseñaban una mancha blanca bajo el maniquí en todo el catálogo en oscuro.
    */
   const paraCartel = new URLSearchParams(location.search).has('cartel');
+  let matSuelo: THREE.MeshStandardMaterial | null = null;
   if (!paraCartel) {
     const suelo = new THREE.Mesh(
       new THREE.CircleGeometry(1.8, 48).rotateX(-Math.PI / 2),
@@ -146,13 +147,20 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       }),
     );
     suelo.receiveShadow = true;
+    matSuelo = suelo.material;
     escena.add(suelo);
   }
   render.shadowMap.enabled = render.shadowMap.enabled && !paraCartel;
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}modelos/maniqui.glb`);
+  // Si el modelo no llega, el contexto WebGL se suelta antes de avisar: si no, cada reintento
+  // dejaba uno vivo.
+  const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}modelos/maniqui.glb`).catch((error: unknown) => {
+    render.dispose();
+    render.forceContextLoss();
+    throw error;
+  });
   const modelo = gltf.scene;
   /*
    * Los músculos que trabajan, teñidos sobre la propia piel: un atributo por vértice y dos líneas en
@@ -182,6 +190,7 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
       sombra.fragmentShader = `uniform float uTinte;\nuniform vec3 uColorTinte;\nvarying float vTrabajo;\n${sombra.fragmentShader
         .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uColorTinte, vTrabajo * uTinte);')}`;
     };
+    mat.userData.articulacion = articulacion;
     o.material = mat;
     const trabajo = tintePorVertice(o, musculos, opacidad);
     hayTinte ||= trabajo.some((v) => v > 0);
@@ -404,6 +413,20 @@ export async function crearVisor(lienzo: HTMLCanvasElement, musculos: Musculos =
   }
 
   return {
+    /** El tema cambió con la escena montada: se releen sus colores sin volver a cargar nada. */
+    retemar() {
+      matSuelo?.color.copy(colorDelTema('--escena-suelo', 0x2c2c38));
+      colorTinte.value.copy(colorDelTema('--entreno-implemento', 0xff7a1a));
+      const cuerpo = colorDelTema('--maniqui-cuerpo', 0xd8cebf);
+      const articulaciones = colorDelTema('--maniqui-articulacion', 0xa99c8b);
+      modelo.traverse((o) => {
+        if (!(o instanceof THREE.SkinnedMesh)) return;
+        const m = o.material as THREE.MeshStandardMaterial;
+        m.color.copy(m.userData.articulacion ? articulaciones : cuerpo);
+      });
+      // Los implementos eligen metal y cojín según el suelo del tema: se vuelven a hacer.
+      if (movimiento) montarImplementos(movimiento);
+    },
     render,
     /** Si el ejercicio tiene algún músculo que se pueda señalar en el maniquí. */
     hayTinte: hayTinte && !paraCartel,

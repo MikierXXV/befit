@@ -20,11 +20,15 @@
     "menu": "Más opciones",
     "cambiar_idioma": "Ver la página en inglés",
     "sin_cargar": "No se ha podido cargar esta pantalla. Comprueba la conexión.",
-    "reintentar": "Reintentar"
+    "reintentar": "Reintentar",
+    "sin_guardar_idioma": "Este navegador no deja guardar la preferencia: el idioma no se puede cambiar."
   },
   "catalogo": {
     "buscar": "Buscar",
-    "resultados": "{n} ejercicios",
+    "resultados": {
+      "una": "{n} ejercicio",
+      "varias": "{n} ejercicios"
+    },
     "sin_resultados": "Nada coincide con esos filtros.",
     "campo": {
       "grupo": "Grupo",
@@ -88,7 +92,10 @@
     "filtrar": "Filtrar",
     "cerrar": "Cerrar",
     "buscar_en": "Buscar músculo",
-    "ver_resultados": "Ver {n} ejercicios",
+    "ver_resultados": {
+      "una": "Ver {n} ejercicio",
+      "varias": "Ver {n} ejercicios"
+    },
     "quitar": "Quitar el filtro {valor}",
     "categoria": {
       "fuerza": "Fuerza",
@@ -113,13 +120,22 @@
     "descanso": "Descanso",
     "descanso_valor": "{v} min",
     "pauta": "Pauta",
-    "pauta_reps": "{series} series de {rango} repeticiones",
-    "pauta_tiempo": "{series} series de {rango} s",
+    "pauta_reps": {
+      "una": "{series} serie de {rango} repeticiones",
+      "varias": "{series} series de {rango} repeticiones"
+    },
+    "pauta_tiempo": {
+      "una": "{series} serie de {rango} s",
+      "varias": "{series} series de {rango} s"
+    },
     "precauciones": "Precauciones",
     "lateralidad": {
       "por_lado": "por lado",
       "alterno": "alternando lados"
-    }
+    },
+    "volver_hoy": "Volver a Hoy",
+    "volver_rutina": "Volver a la rutina",
+    "volver_favoritos": "Volver a favoritos"
   },
   "favoritos": {
     "titulo": "Favoritos",
@@ -242,9 +258,12 @@
     "tus_datos": "Copia y restauración de tus datos",
     "ultima_vez": "La última vez",
     "segundos_lado": "Segundos por lado",
-    "reps_lado": "Repeticiones por lado"
+    "reps_lado": "Repeticiones por lado",
+    "sin_guardar": "La serie no se ha podido guardar en este navegador: se perderá al cerrar la pestaña.",
+    "exportar": "Exportar"
   },
   "progreso": {
+    "ver_dias": "Ver día a día",
     "titulo": "Progreso",
     "entradilla": "Qué has trabajado, cuánto y qué días. Contado en series, que es lo que se puede sumar entre ejercicios.",
     "vacio": "Aún no hay nada que contar. Anota tus series en «Hoy» o en cualquier ficha y aquí verás qué músculos trabajas.",
@@ -268,8 +287,14 @@
     "patrones_nota_semana": "Series anotadas esta semana en cada patrón de movimiento, sin ponderar.",
     "patrones_nota_media": "Media semanal de las cuatro semanas anteriores, sin ponderar.",
     "actividad": "Actividad",
-    "actividad_resumen": "{dias} días con entreno en las últimas {semanas} semanas.",
-    "series_dia": "{n} series",
+    "actividad_resumen": {
+      "una": "{dias} día con entreno en las últimas {semanas} semanas.",
+      "varias": "{dias} días con entreno en las últimas {semanas} semanas."
+    },
+    "series_dia": {
+      "una": "{n} serie",
+      "varias": "{n} series"
+    },
     "cal_0": "Descanso",
     "cal_1": "1–9 series",
     "cal_2": "10–19 series",
@@ -382,7 +407,8 @@
     "rango_reps": "{rango} rep.",
     "rango_tiempo": "{rango} s",
     "rango_reps_lado": "{rango} rep. por lado",
-    "rango_tiempo_lado": "{rango} s por lado"
+    "rango_tiempo_lado": "{rango} s por lado",
+    "quitado": "Quitado: {nombre}"
   },
   "hoy": {
     "titulo": "Hoy",
@@ -439,7 +465,8 @@
     "rutina": "Rutina",
     "elige_rutina": "Elige una rutina",
     "quitar": "Quitar la planificación",
-    "planificar": "Planificar en el calendario"
+    "planificar": "Planificar en el calendario",
+    "semana_quitada": "Semana quitada"
   },
   "pie": {
     "derechos": "© {anio} befit",

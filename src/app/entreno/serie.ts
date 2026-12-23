@@ -9,6 +9,7 @@
 import { pitar, prepararAudio, vibrar } from '../avisos';
 import { reloj } from '../calculos.js';
 import { mantenerEncendida } from '../pantalla';
+import { anunciar } from '../anunciar';
 import { t } from '../textos';
 
 export interface Temporizador {
@@ -26,7 +27,7 @@ export function montarTemporizador(el: HTMLElement, segundos: number, alAnotar: 
   function pintar(): void {
     el.innerHTML = `
       <span class="tiempo" role="timer">${reloj(fase === 'corriendo' ? quedan() : fase === 'listo' ? 0 : segundos)}</span>
-      <span class="fase" role="status">${fase === 'listo' ? t('entreno.serie_lista') : ''}</span>
+      <span class="fase">${fase === 'listo' ? t('entreno.serie_lista') : ''}</span>
       ${fase === 'listo'
         ? `<button type="button" class="boton principal" data-anotar>${t('entreno.anotar_serie').replace('{s}', String(segundos))}</button>`
         : `<button type="button" class="boton" data-serie>${t(fase === 'corriendo' ? 'entreno.parar_serie' : 'entreno.empezar_serie')}</button>`}`;
@@ -45,6 +46,7 @@ export function montarTemporizador(el: HTMLElement, segundos: number, alAnotar: 
       pitar();
       vibrar();
       pintar();
+      anunciar(t('entreno.serie_lista'));
       el.querySelector<HTMLButtonElement>('[data-anotar]')?.focus();
       return;
     }

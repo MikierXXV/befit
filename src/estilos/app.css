@@ -19,6 +19,8 @@
   /* La barra inferior del móvil (sin la zona segura): la usan su alto, el hueco del contenido y la
      barra del descanso, que se apila encima. */
   --alto-barra-inferior: 4rem;
+  /* Lo que la barra inferior le quita a la ficha fija: nada donde no hay barra. */
+  --pie-ficha: 0px;
   --ancho-pagina: 72rem;
 }
 
@@ -75,7 +77,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   margin-right: auto;
   color: var(--texto);
   font-weight: var(--peso-semibold);
-  font-size: 1.0625rem;
+  font-size: var(--t-base);
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -414,7 +416,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 .opciones { list-style: none; margin: 0; padding: 0 var(--e2) var(--e2); display: grid; gap: 1px; }
 /* Con muchos valores —veinticinco músculos—, la lista se desplaza dentro en vez de estirar la
    columna hasta que el panel deja de caber en la pantalla. */
-.opciones.larga { max-height: 15rem; overflow-y: auto; overscroll-behavior: contain; }
+.opciones.larga { max-height: 24rem; overflow-y: auto; overscroll-behavior: contain; }
 
 .opciones label {
   display: flex;
@@ -432,7 +434,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
 .opciones .cuantas { color: var(--texto-secundario); font-size: var(--t-micro); font-variant-numeric: tabular-nums; }
 /* Un valor que no daría ningún resultado se apaga, pero no se esconde: saber que existe y que ahora
    no lleva a nada es información; que desaparezca parece un fallo del sitio. */
-.opciones label[data-vacia='si'] { opacity: 0.45; }
+.opciones label[data-vacia='si'] { color: var(--texto-secundario); }
 
 /* El punto del color del grupo, el mismo que en la tarjeta: es lo que ata el filtro con lo filtrado. */
 .opciones .punto {
@@ -587,7 +589,7 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
   padding: 0;
   border-radius: var(--radio-pildora);
   background: var(--fondo-elevado);
-  font-size: 1.25rem;
+  font-size: var(--t-medio);
   line-height: 1;
 }
 .favorito .icono { width: 1em; height: 1em; font-size: 1em; }
@@ -672,16 +674,18 @@ html { scroll-padding-top: calc(var(--alto-barra) + var(--e3)); }
  * se desplaza, se desplaza el panel por dentro.
  */
 .ficha { container-type: inline-size; padding-block: var(--e2) 0; --acento: var(--accion); }
+/* El mapa muscular va con el acento del grupo, que lo pone `main.ts`; el resto de la ficha, en naranja. */
+.ficha :is(.musculos, .minimapa) { --acento: var(--acento-grupo, var(--accion)); }
 .ficha-fija {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--e2);
-  height: calc(100vh - var(--alto-barra) - var(--e2) - 1px);
-  height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px);
+  height: calc(100vh - var(--alto-barra) - var(--e2) - 1px - var(--pie-ficha));
+  height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - var(--pie-ficha));
   min-height: 28rem;
 }
 /* Con la barra del descanso puesta, la hoja acaba encima de ella y no debajo. */
-body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 7.5rem); }
+body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 7.5rem - var(--pie-ficha)); }
 /*
  * EN ESTRECHO, LA HOJA DESPLEGADA ES TODA LA PANTALLA (`llena` lo pone `app/panel.ts`): a media
  * altura se leía por una rendija. La cabecera del sitio se aparta, y la hoja se monta encima de la
@@ -691,8 +695,8 @@ body.con-descanso .ficha-fija { height: calc(100dvh - var(--alto-barra) - var(--
  */
 body:has(.ficha-fija.llena) #cabecera { display: none; }
 .ficha:has(.ficha-fija.llena) { padding-block: 0; }
-.ficha-fija.llena { position: relative; height: 100vh; height: 100dvh; min-height: 0; }
-body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
+.ficha-fija.llena { position: relative; height: calc(100vh - var(--pie-ficha)); height: calc(100dvh - var(--pie-ficha)); min-height: 0; }
+body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem - var(--pie-ficha)); }
 .ficha-fija.llena .hoja { position: absolute; z-index: 2; inset: 0; border: 0; border-radius: 0; padding-top: calc(var(--e2) + env(safe-area-inset-top, 0px)); }
 .ficha-fija.llena .acciones { z-index: 3; top: calc(var(--e2) + env(safe-area-inset-top, 0px)); }
 .ficha-fija.llena .figura { visibility: hidden; }
@@ -911,8 +915,8 @@ body.con-descanso .ficha-fija.llena { height: calc(100dvh - 7.5rem); }
   margin: 0;
   font-size: var(--t-micro);
 }
-/* Los créditos, más apagados que los derechos: son obligatorios, no protagonistas. */
-.pie .creditos { color: color-mix(in oklab, var(--texto-secundario) 78%, var(--fondo)); }
+/* Los créditos iban al 78 % sobre el fondo: en claro quedaban en 4,2:1, bajo el AA. */
+.pie .creditos { color: var(--texto-secundario); }
 
 /*
  * El salto al contenido, visible solo con teclado: sin él, quien navega tabulando recorre el panel
@@ -1339,7 +1343,7 @@ body.con-descanso { padding-bottom: 7.5rem; }
 .tarjetas-rutina .detalle { color: var(--texto-secundario); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: 0.06em; }
 
 .acciones-rutina { margin-bottom: var(--e2); }
-.dia { margin-top: var(--e6); }
+section.dia { margin-top: var(--e6); }
 .dia-cabeza { display: flex; align-items: end; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; margin-bottom: var(--e3); }
 .dia-cabeza h2 { margin: 0; }
 .objetivos { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--e2); }
@@ -1452,7 +1456,7 @@ body.con-descanso { padding-bottom: 7.5rem; }
   grid-auto-rows: 12px;
   gap: 2px;
   width: max-content;
-  font-size: 10px;
+  font-size: var(--t-pequeno);
   line-height: 12px;
   color: var(--texto-secundario);
 }
@@ -1592,7 +1596,7 @@ body.con-descanso { padding-bottom: 7.5rem; }
 /* En bloque en línea: `::first-letter` no se aplica a un elemento en línea, y salía «lunes». */
 .cal-dia-cabeza .dia-semana { display: inline-block; }
 .cal-dia-cabeza .dia-semana::first-letter { text-transform: uppercase; }
-.cal-dia-cabeza .dia-numero { margin-left: var(--e2); color: var(--texto-secundario); font-weight: 400; }
+.cal-dia-cabeza .dia-numero { margin-left: var(--e2); color: var(--texto-secundario); font-weight: var(--peso-regular); }
 .cal-estado { color: var(--texto-secundario); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
 .cal-plan { margin: 0; }
 .cal-plan .rutina { color: var(--texto-secundario); }
@@ -1659,7 +1663,8 @@ body.con-descanso { padding-bottom: 7.5rem; }
   background: var(--texto-secundario);
 }
 [data-estado='futuro'] > .punto-estado, .punto-estado[data-estado='futuro'] { box-shadow: inset 0 0 0 1.5px var(--texto-secundario); }
-[data-estado='libre'] > .punto-estado, .punto-estado[data-estado='libre'] { background: var(--texto); }
+/* Cuadrado: con dos círculos llenos, «libre» y «completo» solo se distinguían por el color. */
+[data-estado='libre'] > .punto-estado, .punto-estado[data-estado='libre'] { background: var(--texto); border-radius: 1px; }
 .cal-leyenda { list-style: none; margin: 0 0 var(--e8); padding: 0; display: flex; flex-wrap: wrap; gap: var(--e2) var(--e4); color: var(--texto-secundario); font-size: var(--t-pequeno); }
 .cal-leyenda li { display: flex; align-items: center; gap: var(--e2); }
 
@@ -1773,10 +1778,8 @@ body.con-descanso { padding-bottom: 7.5rem; }
   .boton.boton, .chips > *, .ejercicios-hoy a { min-height: 48px; }
   .ficha-fija .acciones .boton { width: 48px; min-height: 48px; }
 
-  /* En la ficha manda la hoja: la barra se oculta y el descanso vuelve al borde. */
-  body:has(.ficha-fija) .barra-inferior { display: none; }
-  body:has(.ficha-fija) #sitio { padding-bottom: 0; }
-  body:has(.ficha-fija) .descanso { bottom: 0; padding-bottom: calc(var(--e3) + env(safe-area-inset-bottom, 0px)); }
+  /* En la ficha la barra también está: la escena y la hoja le dejan su hueco. */
+  body { --pie-ficha: calc(var(--alto-barra-inferior) + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ------------------------------------------------------------- modo entreno -- */
@@ -1809,6 +1812,8 @@ body.con-descanso { padding-bottom: 7.5rem; }
   .ficha-fija.en-entreno .figura .controles .grupo:not(.vistas, .tinte) { display: none; }
   /* Las vistas solas llenan la fila: la pausa sube a la escena, bajo «Volver», como el tinte a la derecha. */
   .ficha-fija.en-entreno .figura .controles .reproducir { position: absolute; z-index: 1; top: 4rem; left: var(--e2); }
+  /* Y el rótulo del lado, que estaba en esa misma esquina, baja debajo de ella. */
+  .ficha-fija.en-entreno .figura:not(.cartel) .lado-rotulo { top: 7.5rem; }
 }
 /*
  * Entrenando, el descanso va en UNA fila (qué, tiempo y los tres mandos): es lo que más se repite y
@@ -1846,8 +1851,8 @@ body:has(.en-entreno) .descanso .nombre {
 }
 body:has(.en-entreno) .descanso .tiempo { font-size: var(--t-medio); }
 body:has(.en-entreno) .descanso .mandos .boton { min-width: 44px; padding-inline: var(--e2); }
-body.con-descanso:has(.en-entreno) .ficha-fija:not(.llena) { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 5rem); }
-body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5rem); }
+body.con-descanso:has(.en-entreno) .ficha-fija:not(.llena) { height: calc(100dvh - var(--alto-barra) - var(--e2) - 1px - 5rem - var(--pie-ficha)); }
+body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5rem - var(--pie-ficha)); }
 /* La mejor serie del día no se parte entre el peso y las repeticiones. */
 .fin .serie { white-space: nowrap; }
 /* Más aire bajo los botones que sobre ellos: el nombre del ejercicio venía pegado. */
@@ -1931,3 +1936,14 @@ body.con-descanso:has(.en-entreno) .ficha-fija.llena { height: calc(100dvh - 5re
   .marca { min-height: 44px; }
   .figura .controles .segmentado button { min-width: 44px; }
 }
+
+/* El enlace de la selección y, si no hay portapapeles, el campo para copiarlo a mano. */
+.boton.compartir { margin-bottom: var(--e4); }
+input.compartir { width: 100%; min-height: 44px; margin-bottom: var(--e4); padding-inline: var(--e3); border: 1px solid var(--borde-interactivo); border-radius: var(--radio-medio); background: var(--fondo-elevado); color: var(--texto); font: inherit; font-size: var(--t-pequeno); }
+.estado.deshacer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); }
+.dia-a-dia { font-size: var(--t-pequeno); margin-bottom: var(--e4); }
+.dia-a-dia summary { min-height: 44px; display: flex; align-items: center; gap: var(--e2); cursor: pointer; }
+.dia-a-dia ul { margin: 0; padding-left: var(--e4); color: var(--texto-secundario); }
+
+/* El título recibe el foco al cambiar de vista, para que el lector lo anuncie: sin recuadro, que no es un mando. */
+h1[tabindex='-1']:focus { outline: none; }

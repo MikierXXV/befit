@@ -22,11 +22,18 @@ import { alCambiarTema, cambiarTema, temaActual } from './app/tema';
 import { ICONOS, caja } from './app/iconos';
 import { diaPlaneado, planDeHoy } from './app/mis-rutinas';
 import { leerOrigen, posicionDe } from './app/posicion.js';
-import { t } from './app/textos';
+import { contar, normalizar, t } from './app/textos';
+import { anunciar } from './app/anunciar';
 import { textoObjetivo } from './app/vistas/rutinas';
 
+/** Lo que se monta en una ficha y hay que soltar al salir; el maniquí además se retiñe con el tema. */
+export interface Pieza {
+  destruir(): void;
+  retemar?(): void;
+}
+
 const cargarFigura = Object.values(
-  import.meta.glob<{ montarFigura: (c: HTMLElement, m: unknown, f: Ficha) => Promise<{ destruir(): void }> }>('./figura/ficha.ts'),
+  import.meta.glob<{ montarFigura: (c: HTMLElement, m: unknown, f: Ficha) => Promise<Pieza> }>('./figura/ficha.ts'),
 )[0];
 
 const cargarHoja = Object.values(
@@ -65,13 +72,13 @@ const cabeceraEl = document.querySelector<HTMLElement>('#cabecera')!;
 const inferiorEl = document.querySelector<HTMLElement>('#inferior')!;
 const portadaEl = document.querySelector<HTMLElement>('.portada')!;
 const sitio = document.querySelector<HTMLElement>('#app')!;
-let vivo: { destruir(): void } | null = null;
+let vivo: Pieza | null = null;
 
 const ids = new Set(FICHAS.map((f) => f.id));
 
 function coincide(f: Ficha, ruta: Ruta): boolean {
-  const q = (ruta.busqueda ?? '').trim().toLowerCase();
-  if (q && !`${f.nombre} ${f.resumen}`.toLowerCase().includes(q)) return false;
+  const q = normalizar((ruta.busqueda ?? '').trim());
+  if (q && !normalizar(`${f.nombre} ${f.resumen}`).includes(q)) return false;
   const { categoria, grupo, material, nivel, modalidad, musculo } = ruta.filtros;
   if (categoria?.length && !categoria.includes(categoriaDe(f))) return false;
   if (modalidad?.length && !(f.modalidad && modalidad.includes(f.modalidad))) return false;
@@ -122,6 +129,7 @@ const FACETAS = [
  */
 const desplegadas = new Set<string>(['categoria', 'grupo']);
 let panelAbierto = false;
+let cuentaDicha: string | null = null;
 
 function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
   const puestos = Object.entries(ruta.filtros).flatMap(([campo, vs]) => (vs ?? []).map((v) => [campo, v] as [string, string]));
@@ -150,9 +158,9 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
       const n = cuantasCon(f.campo, v);
       const nombre = f.nombre(v);
       const acento = f.punto ? acentoDe(v) : undefined;
-      return `<li><label data-vacia="${n ? 'no' : 'si'}" data-texto="${escapar(nombre.toLowerCase())}">
+      return `<li><label data-vacia="${n ? 'no' : 'si'}" data-texto="${escapar(normalizar(nombre))}">
         <input type="checkbox" data-campo="${f.campo}" data-valor="${escapar(v)}" ${marcados.includes(v) ? 'checked' : ''} />
-        ${acento ? `<span class="punto" style="--acento-chip: ${acento}"></span>` : ''}
+        ${acento ? `<span class="punto" data-acento="${v}" style="--acento-chip: ${acento}"></span>` : ''}
         <span class="nombre">${escapar(nombre)}</span>
         <span class="cuantas">${n}</span>
       </label></li>`;
@@ -187,7 +195,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
     const acento = acentoDe(g.id);
     return `<button type="button" class="boton chip" data-chip="${g.id}" aria-pressed="${puesto}"
               data-vacia="${puesto || cuantasCon('grupo', g.id) ? 'no' : 'si'}">
-      ${acento ? `<span class="punto" style="--acento-chip: ${acento}"></span>` : ''}${escapar(g.nombre)}</button>`;
+      ${acento ? `<span class="punto" data-acento="${g.id}" style="--acento-chip: ${acento}"></span>` : ''}${escapar(g.nombre)}</button>`;
   };
 
   sitio.innerHTML = `
@@ -204,7 +212,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
         <div class="panel-grupos">${FACETAS.map(faceta).join('')}</div>
         <div class="panel-pie">
           <button type="button" class="boton principal" data-accion="cerrar-filtros">
-            ${t('catalogo.ver_resultados').replace('{n}', String(lista.length))}
+            ${contar('catalogo.ver_resultados', lista.length)}
           </button>
         </div>
       </dialog>
@@ -229,9 +237,10 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
           ${puestos.length || ruta.busqueda ? `<button type="button" class="boton plano" data-accion="limpiar">${t('catalogo.limpiar')}</button>` : ''}
           ${GRUPOS.map(chipGrupo).join('')}
         </div>
-        <p class="cuenta" role="status">${t('catalogo.resultados').replace('{n}', String(lista.length))}</p>
+        <p class="cuenta">${contar('catalogo.resultados', lista.length)}</p>
+        ${ruta.vista === 'favoritos' ? `<button type="button" class="boton compartir" data-accion="compartir">${t('favoritos.compartir')}</button>` : ''}
         ${lista.length
-          ? `<ul class="rejilla" id="catalogo" tabindex="-1">${lista.map((f, n) => tarjeta(f, n)).join('')}</ul>`
+          ? `<ul class="rejilla" id="catalogo" tabindex="-1">${lista.map((f, n) => tarjeta(f, n, ruta)).join('')}</ul>`
           : `<div class="vacio" id="catalogo" tabindex="-1"><p>${t('catalogo.sin_resultados')}</p>
                <a class="boton" href="${enlace({ vista: ruta.vista, filtros: {} })}">${t('catalogo.limpiar')}</a></div>`}
       </div>
@@ -239,6 +248,29 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
     ${sinGuardados ? `<div class="vacio" id="catalogo" tabindex="-1"><p>${t('favoritos.vacio')}</p>
          <a class="boton principal" href="${enlace({ vista: 'catalogo', filtros: {} })}">${t('catalogo.ver_todos')}</a></div>` : ''}
     ${aviso()}`;
+
+  // La cuenta se anuncia solo cuando cambia: repintar por una estrella o el tema no dice nada nuevo.
+  const cuenta = sinGuardados ? '' : contar('catalogo.resultados', lista.length);
+  if (cuentaDicha !== null && cuenta !== cuentaDicha) anunciar(cuenta);
+  cuentaDicha = cuenta;
+
+  // B08: el fragmento es la ruta, así que seguir el enlace tal cual borraba búsqueda y filtros.
+  sitio.querySelector('.saltar')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const destino = sitio.querySelector<HTMLElement>('#catalogo');
+    destino?.focus({ preventScroll: true });
+    destino?.scrollIntoView({ block: 'start' });
+  });
+
+  // B11: Escape y el gesto de atrás cierran el diálogo sin pasar por `cerrarPanel()`, y el siguiente
+  // repintado lo reabría. Y tocar fuera (el fondo del diálogo) lo cierra.
+  const panel = panelEl();
+  panel?.addEventListener('close', () => { panelAbierto = false; });
+  panel?.addEventListener('click', (e) => {
+    if (e.target !== panel) return;
+    const r = panel.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrarPanel();
+  });
 
   const fila = sitio.querySelector('.chips');
   if (fila) fila.scrollLeft = desplazado;
@@ -290,7 +322,7 @@ function pintarCatalogo(ruta: Ruta, lista: Ficha[]): void {
    */
   sitio.querySelectorAll<HTMLInputElement>('.buscar-faceta').forEach((campo) => {
     campo.addEventListener('input', () => {
-      const q = campo.value.trim().toLowerCase();
+      const q = normalizar(campo.value.trim());
       campo.closest('.faceta')!.querySelectorAll<HTMLElement>('.opciones label').forEach((op) => {
         (op.parentElement as HTMLElement).hidden = q !== '' && !(op.dataset.texto ?? '').includes(q);
       });
@@ -331,7 +363,7 @@ function vecinos(f: Ficha, ruta: Ruta): string {
   const siguiente = hermanas[n + 1];
   if (!anterior && !siguiente) return '';
   const enlaceA = (x: Ficha, flecha: 'izquierda' | 'derecha') =>
-    `<a class="boton" href="${enlace({ vista: 'ficha', id: x.id, filtros: ruta.filtros })}">
+    `<a class="boton" href="${enlace({ vista: 'ficha', id: x.id, filtros: ruta.filtros, busqueda: ruta.busqueda, de: ruta.de === 'favoritos' ? ruta.de : undefined })}">
        ${caja(flecha)}${escapar(x.nombre)}</a>`;
   return `<nav class="vecinos" aria-label="${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}">
     ${anterior ? enlaceA(anterior, 'izquierda') : '<span></span>'}
@@ -349,7 +381,7 @@ function acentoDe(grupoId: string): string | undefined {
  * sin maniquí se publica igual. El hueco se reserva siempre —si no, la rejilla salta al cargar— y la
  * imagen rota se esconde en vez de dejar el icono de imagen rota del navegador.
  */
-function tarjeta(f: Ficha, n: number): string {
+function tarjeta(f: Ficha, n: number, ruta: Ruta): string {
   /*
    * Los primeros carteles no van en carga diferida. `loading="lazy"` retrasa la petición hasta que
    * el navegador sabe dónde cae la imagen, o sea hasta después de pintar la rejilla: el primer
@@ -359,7 +391,7 @@ function tarjeta(f: Ficha, n: number): string {
   const primeros = n < 4;
   return `
     <li class="tarjeta">
-      <a href="${enlace({ vista: 'ficha', id: f.id, filtros: {} })}">
+      <a href="${enlace({ vista: 'ficha', id: f.id, filtros: ruta.filtros, busqueda: ruta.busqueda, de: ruta.vista === 'favoritos' ? 'favoritos' : undefined })}">
         <span class="cartel">
           <img src="${import.meta.env.BASE_URL}carteles/${f.id}.png" alt="" decoding="async"
                loading="${primeros ? 'eager' : 'lazy'}" ${primeros ? 'fetchpriority="high"' : ''}
@@ -367,7 +399,7 @@ function tarjeta(f: Ficha, n: number): string {
           ${f.movimiento_id ? '' : `<span class="pendiente">${t('catalogo.sin_maniqui')}</span>`}
         </span>
         <span class="nombre" ${palabra(f.nombre)}>${escapar(f.nombre)}</span>
-        <span class="etiqueta-grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}</span>
+        <span class="etiqueta-grupo" data-acento="${f.grupo_id}" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}</span>
       </a>
       ${botonFavorito(f)}
     </li>`;
@@ -396,7 +428,7 @@ const botonFavorito = (f: Ficha): string => {
   const guardado = esFavorito(f.id);
   return `
   <button type="button" class="favorito" data-favorito="${f.id}" aria-pressed="${guardado}"
-          aria-label="${t(guardado ? 'favoritos.quitar' : 'favoritos.guardar').replace('{nombre}', f.nombre)}">
+          aria-label="${escapar(t('favoritos.guardar').replace('{nombre}', f.nombre))}">
     ${caja(guardado ? 'estrellaLlena' : 'favorito')}
   </button>`;
 };
@@ -407,7 +439,7 @@ const botonFavorito = (f: Ficha): string => {
 function textoPauta(f: Ficha): string {
   const p = f.pauta!;
   const rango = p.min === p.max ? `${p.min}` : `${p.min}-${p.max}`;
-  const base = t(f.medida === 'tiempo' ? 'ficha.pauta_tiempo' : 'ficha.pauta_reps').replace('{series}', String(p.series)).replace('{rango}', rango);
+  const base = contar(f.medida === 'tiempo' ? 'ficha.pauta_tiempo' : 'ficha.pauta_reps', p.series, 'series').replace('{rango}', rango);
   return f.lateralidad && f.lateralidad !== 'ambos' ? `${base} ${t(`ficha.lateralidad.${f.lateralidad}`)}` : base;
 }
 
@@ -418,6 +450,18 @@ function situacion(f: Ficha, ruta: Ruta): string {
   const { n, m, objetivo } = posicionDe(f.id, plan?.ejercicios ?? [], FICHAS.filter((x) => x.grupo_id === f.grupo_id).map((x) => x.id));
   const toca = objetivo ? textoObjetivo(objetivo) : f.pauta ? textoPauta(f) : t(f.medida === 'tiempo' ? 'ficha.por_tiempo' : 'ficha.por_reps');
   return `<p class="posicion"><span>${t('ficha.posicion').replace('{n}', String(n)).replace('{m}', String(m))}</span><span>${escapar(toca)}</span></p>`;
+}
+
+/** «Volver» lleva a donde se estaba: a «Hoy», a la rutina, a favoritos o al catálogo como quedó. */
+function volver(ruta: Ruta): { destino: string; texto: string } {
+  const origen = leerOrigen(ruta.de);
+  if (origen?.tipo === 'hoy') return { destino: enlace({ vista: 'hoy', filtros: {} }), texto: t('ficha.volver_hoy') };
+  if (origen) return { destino: enlace({ vista: 'rutina', id: origen.rutina, filtros: {} }), texto: t('ficha.volver_rutina') };
+  const vista = ruta.de === 'favoritos' ? 'favoritos' : 'catalogo';
+  return {
+    destino: enlace({ vista, filtros: ruta.filtros, busqueda: ruta.busqueda }),
+    texto: t(vista === 'favoritos' ? 'ficha.volver_favoritos' : 'ficha.volver'),
+  };
 }
 
 async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/panel')): Promise<void> {
@@ -436,7 +480,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
    * el maniquí no se pierde de vista mientras se leen los pasos o se anota una serie.
    */
   sitio.innerHTML = `
-    <article class="ficha">
+    <article class="ficha" data-acento="${f.grupo_id}" data-acento-en="--acento-grupo" style="--acento-grupo: ${acentoDe(f.grupo_id) ?? 'var(--accion)'}">
     <div class="ficha-fija">
       <div class="escena">
       <!--
@@ -444,8 +488,8 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
         y estaban a alturas distintas, una arriba del todo y la otra flotando junto al título.
       -->
       <div class="acciones">
-        <a class="boton" href="${enlace({ vista: 'catalogo', filtros: ruta.filtros })}">
-          ${caja('izquierda')}${t('ficha.volver')}
+        <a class="boton" href="${volver(ruta).destino}">
+          ${caja('izquierda')}${volver(ruta).texto}
         </a>
         ${botonFavorito(f)}
       </div>
@@ -461,7 +505,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
       <div class="hoja">
       <button type="button" class="asa" aria-expanded="false" aria-controls="hoja-cuerpo"><span class="oculto">${t('ficha.detalles')}</span></button>
       <header>
-        <p class="grupo" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
+        <p class="grupo" data-acento="${f.grupo_id}" ${acentoDe(f.grupo_id) ? `style="--acento-chip: ${acentoDe(f.grupo_id)}"` : ''}>${escapar(grupo?.nombre ?? '')}</p>
         <h1 ${palabra(f.nombre)}>${escapar(f.nombre)}</h1>
         ${situacion(f, ruta)}
       </header>
@@ -514,9 +558,13 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
   const modulo = ruta.entreno ? await VISTAS.entreno.traer() : null;
   // Si se cambió de ruta mientras llegaba el trozo, esta ficha ya no está: no se monta sobre la vieja.
   const entreno = modulo && fija.isConnected ? modulo.montarEntreno(fija, f, ruta) : null;
-  const { montarRegistro } = await import('./app/vistas/registro');
   const hueco = sitio.querySelector<HTMLElement>('.registro');
-  if (hueco) montarRegistro(hueco, f, { alCambiar: () => entreno?.actualizar() });
+  try {
+    const { montarRegistro } = await import('./app/vistas/registro');
+    if (hueco?.isConnected) montarRegistro(hueco, f, { alCambiar: () => entreno?.actualizar() });
+  } catch {
+    if (hueco) hueco.innerHTML = sinCargar();
+  }
 
   // El entreno se registra YA como lo vivo: si se cambia de ruta mientras llega el maniquí, el
   // bloqueo de pantalla se suelta igualmente.
@@ -524,7 +572,7 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
   vivo = mio;
   const maniqui = await montarManiqui(sitio.querySelector<HTMLElement>('.figura')!, f);
   if (!mio) vivo = maniqui;
-  else if (vivo === mio) vivo = { destruir: () => { maniqui?.destruir(); mio.destruir(); } };
+  else if (vivo === mio) vivo = { destruir: () => { maniqui?.destruir(); mio.destruir(); }, retemar: () => maniqui?.retemar?.() };
   else maniqui?.destruir();
 }
 
@@ -535,16 +583,26 @@ async function pintarFicha(ruta: Ruta, { montarPanel }: typeof import('./app/pan
  * Three.js y el modelo—, se desmonta en el acto: ese maniquí se quedaba con su contexto WebGL vivo
  * y sin nadie que lo liberara, porque `pintar()` ya había pasado por `vivo?.destruir()`.
  */
-async function montarManiqui(hueco: HTMLElement, f: Ficha): Promise<{ destruir(): void } | null> {
+async function montarManiqui(hueco: HTMLElement, f: Ficha): Promise<Pieza | null> {
   if (!f.movimiento_id || !cargarFigura) { hueco.remove(); return null; }
-  // El movimiento y el módulo del maniquí se piden a la vez: son dos descargas independientes.
-  const [movimiento, { montarFigura }] = await Promise.all([cargarMovimiento(f.movimiento_id), cargarFigura()]);
-  if (!movimiento) { hueco.remove(); return null; }
-  if (!hueco.isConnected) return null;
-  const montado = await montarFigura(hueco, movimiento, f);
-  if (!hueco.isConnected) { montado.destruir(); return null; }
-  return montado;
+  try {
+    // El movimiento y el módulo del maniquí se piden a la vez: son dos descargas independientes.
+    const [movimiento, { montarFigura }] = await Promise.all([cargarMovimiento(f.movimiento_id), cargarFigura()]);
+    if (!movimiento) { hueco.remove(); return null; }
+    if (!hueco.isConnected) return null;
+    const montado = await montarFigura(hueco, movimiento, f);
+    if (!hueco.isConnected) { montado.destruir(); return null; }
+    return montado;
+  } catch {
+    // Sin red y sin copia guardada: se dice, no se deja el hueco en blanco.
+    if (hueco.isConnected) hueco.innerHTML = sinCargar();
+    return null;
+  }
 }
+
+/** Lo que no llegó, dicho en su sitio y con cómo reintentar. */
+const sinCargar = (): string => `<div class="vacio" role="alert"><p>${t('ui.sin_cargar')}</p>
+  <button type="button" class="boton" data-accion="recargar">${t('ui.reintentar')}</button></div>`;
 
 /* ----------------------------------------------------------------- común -- */
 
@@ -730,6 +788,24 @@ function colocar(ruta: Ruta): void {
   }
 }
 
+/*
+ * B15: cada vista pone su título en la pestaña y en el historial, y al llegar a otra el foco va a su
+ * titular. Repintar la misma —filtrar, buscar— no toca el foco.
+ */
+let vistaAnunciada: string | null = null;
+function anunciarVista(ruta: Ruta): void {
+  const titular = ruta.vista === 'ficha' ? sitio.querySelector<HTMLElement>('.ficha h1')
+    : portadaEl.hidden ? null : portadaEl.querySelector<HTMLElement>('h1');
+  const nombre = ruta.vista === 'catalogo' ? '' : titular?.textContent;
+  document.title = nombre ? `${nombre} · ${t('sitio.titulo')}` : t('sitio.titulo');
+  const vista = claveDe(ruta);
+  const llega = vistaAnunciada !== null && vista !== vistaAnunciada;
+  vistaAnunciada = vista;
+  if (!llega || !titular) return;
+  titular.tabIndex = -1;
+  titular.focus({ preventScroll: true });
+}
+
 /* «Último gana»: cada repintado tiene su turno, y lo que llega tarde no pinta. */
 let turno = 0;
 // Mientras una vista está llegando, la pantalla no es de ninguna ruta: su desplazamiento no se guarda.
@@ -747,6 +823,7 @@ function pintar(): void {
   const terminar = (): void => {
     pintada = true;
     colocar(ruta);
+    anunciarVista(ruta);
   };
   const espera = pintarVista(ruta, mio);
   if (!espera) { terminar(); return; }
@@ -830,13 +907,7 @@ function pintarVista(ruta: Ruta, mio: number): void | Promise<void> {
     });
   } else if (ruta.vista === 'favoritos') {
     if (ruta.ids?.length) recibirDeEnlace(ruta.ids, ids);
-    const lista = FICHAS.filter((f) => esFavorito(f.id));
-    pintarCatalogo(ruta, lista);
-    // El botón de compartir se añade aquí y no dentro del catálogo porque solo existe en favoritos.
-    if (lista.length) {
-      sitio.querySelector('.acciones-filtro')?.insertAdjacentHTML('beforeend', `
-        <button type="button" class="boton" data-accion="compartir">${t('favoritos.compartir')}</button>`);
-    }
+    pintarCatalogo(ruta, FICHAS.filter((f) => esFavorito(f.id) && coincide(f, ruta)));
   } else {
     pintarCatalogo(ruta, FICHAS.filter((f) => coincide(f, ruta)));
   }
@@ -848,7 +919,11 @@ async function alPulsar(e: MouseEvent): Promise<void> {
   if (!boton) return;
   if (boton.dataset.favorito) {
     alternar(boton.dataset.favorito);
-    pintar();
+    // En la ficha solo cambia la estrella: repintar destruía el maniquí y lo escrito en el registro.
+    // La cabecera y su insignia se refrescan solas con la suscripción a los datos.
+    if (rutaActual().vista === 'ficha') boton.outerHTML = botonFavorito(fichaPorId(boton.dataset.favorito)!);
+    else { pintar(); }
+    sitio.querySelector<HTMLElement>(`[data-favorito="${boton.dataset.favorito}"]`)?.focus({ preventScroll: true });
   }
   if (boton.dataset.accion === 'limpiar') irA({ vista: rutaActual().vista, filtros: {} });
   if (boton.dataset.accion === 'abrir-filtros') abrirPanel();
@@ -871,12 +946,31 @@ async function alPulsar(e: MouseEvent): Promise<void> {
   if (boton.dataset.accion === 'idioma') {
     // Recarga a propósito: las cadenas se resuelven una vez al arrancar, y repintar con el idioma
     // viejo a medias es peor que un parpadeo.
-    localStorage.setItem('idioma', document.documentElement.lang === 'es' ? 'en' : 'es');
-    location.reload();
+    try {
+      localStorage.setItem('idioma', document.documentElement.lang === 'es' ? 'en' : 'es');
+      location.reload();
+    } catch {
+      // Sin almacenamiento no hay dónde recordarlo, y recargar devolvería el mismo idioma.
+      anunciar(t('ui.sin_guardar_idioma'));
+    }
   }
   if (boton.dataset.accion === 'compartir') {
-    await navigator.clipboard?.writeText(enlaceCompartir());
-    boton.textContent = t('favoritos.copiado');
+    try {
+      await navigator.clipboard.writeText(enlaceCompartir());
+      boton.textContent = t('favoritos.copiado');
+      anunciar(boton.textContent);
+    } catch {
+      // Sin permiso o sin portapapeles: el enlace a la vista, para copiarlo a mano.
+      const campo = document.createElement('input');
+      campo.readOnly = true;
+      campo.value = enlaceCompartir();
+      campo.className = 'compartir';
+      campo.setAttribute('aria-label', t('favoritos.compartir'));
+      boton.replaceWith(campo);
+      campo.focus();
+      campo.select();
+      anunciar(t('rutinas.no_copiado'));
+    }
   }
 }
 
@@ -921,9 +1015,17 @@ if (revisar && cargarHoja) {
   sitio.addEventListener('click', alPulsar);
   cabeceraEl.addEventListener('click', alPulsar);
   alCambiarRuta(pintar);
-  // Repintar al cambiar de tema: el acento del grupo se resuelve en JavaScript, así que un cambio de
-  // tema sin repintado dejaría el mapa muscular con el color del tema anterior.
-  alCambiarTema(pintar);
+  // Al cambiar de tema NO se repinta: eso destruía el maniquí, el cronómetro y lo escrito. Solo se
+  // cambia lo que resuelve JavaScript: los iconos de la barra, los acentos de grupo y la escena 3D.
+  alCambiarTema(() => {
+    cabeceraEl.innerHTML = cabecera(rutaActual());
+    document.querySelectorAll<HTMLElement>('[data-acento]').forEach((el) => {
+      const color = acentoDe(el.dataset.acento!);
+      if (!color) return;
+      el.style.setProperty(el.dataset.acentoEn ?? '--acento-chip', color);
+    });
+    vivo?.retemar?.();
+  });
   /*
    * La cabecera se refresca cuando cambian los datos, sin repintar la página: la insignia de
    * favoritos seguía diciendo 3 después de borrarlo todo en «Tus datos», porque esa pantalla no

@@ -224,3 +224,14 @@ function esSerie(s) {
 function esRutina(r) {
   return r !== null;
 }
+
+/**
+ * Qué se le dice a quien anota una serie. «Anotada» solo si de verdad quedó guardada.
+ * @param {boolean} valida  la serie pasó la normalización
+ * @param {boolean} guardada  llegó al almacenamiento
+ * @returns {'registro.anotada' | 'registro.sin_guardar' | 'registro.error'}
+ */
+export function avisoDeAnotacion(valida, guardada) {
+  if (!valida) return 'registro.error';
+  return guardada ? 'registro.anotada' : 'registro.sin_guardar';
+}

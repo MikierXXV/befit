@@ -368,8 +368,8 @@ body:has(.figura.cartel) { visibility: hidden; }
   background: var(--fondo-elevado);
   color: var(--texto);
   border: 1px solid var(--borde-interactivo);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--t-micro);
+  font-weight: var(--peso-semibold);
   pointer-events: none;
 }
 
@@ -381,3 +381,7 @@ body:has(.figura.cartel) { visibility: hidden; }
 .minimapa .mapa { width: auto; height: 56px; }
 .minimapa .zona { fill: color-mix(in oklab, var(--texto) 24%, var(--fondo)); stroke: var(--fondo); stroke-width: 0.15; }
 .minimapa .zona.principal { fill: var(--acento); }
+
+/* Cuando el maniquí no se puede montar: el aviso ocupa su sitio. */
+.figura .sin-3d { display: grid; gap: var(--e3); justify-items: center; align-content: center; flex: 1; padding: var(--e8) var(--e4); text-align: center; }
+.figura .sin-3d p { margin: 0; color: var(--texto-secundario); }

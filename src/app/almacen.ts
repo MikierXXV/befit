@@ -50,13 +50,20 @@ try {
   // Sin almacenamiento no hay nada que migrar.
 }
 
+let escrito = true;
+
+/** ¿Llegó al almacenamiento el último cambio? Si no, vive solo en esta pestaña. */
+export const seGuardo = (): boolean => escrito;
+
 function guardar(): void {
   try {
     localStorage.setItem(CLAVE, JSON.stringify(actuales));
     // La clave vieja se borra solo DESPUÉS de haber escrito la nueva: si la escritura fallara, lo que
     // hubiera seguiría donde estaba.
     localStorage.removeItem(CLAVE_VIEJA);
+    escrito = true;
   } catch {
+    escrito = false;
     // Sin almacenamiento, los datos duran lo que la pestaña. Mejor eso que romper la página.
   }
   oyentes.forEach((f) => f(actuales));

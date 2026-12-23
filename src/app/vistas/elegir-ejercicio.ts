@@ -17,20 +17,19 @@ import { caja } from '../iconos';
 import { FICHAS, GRUPOS, grupoPorId, type Ficha } from '../contenido';
 import { favoritos } from '../favoritos';
 import { temaActual } from '../tema';
-import { t } from '../textos';
+import { normalizar, t } from '../textos';
 
 const escapar = (s: string): string =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Sin tildes ni mayúsculas: «press arnold» encuentra «Press Arnold» y «zancada» a «Zancada». */
-const normal = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const acentoDe = (grupoId: string): string | undefined => grupoPorId(grupoId)?.color_acento?.[temaActual()];
 
 function carta(f: Ficha, href: string): string {
   const acento = acentoDe(f.grupo_id);
   return `
-    <li class="tarjeta" data-texto="${escapar(normal(f.nombre))}">
+    <li class="tarjeta" data-texto="${escapar(normalizar(f.nombre))}">
       <a href="${href}" data-elegir-ejercicio="${f.id}">
         <span class="cartel">
           <img src="${import.meta.env.BASE_URL}carteles/${f.id}.png" alt="" decoding="async" loading="lazy"
@@ -38,7 +37,7 @@ function carta(f: Ficha, href: string): string {
           ${f.movimiento_id ? '' : `<span class="pendiente">${t('catalogo.sin_maniqui')}</span>`}
         </span>
         <span class="nombre">${escapar(f.nombre)}</span>
-        <span class="etiqueta-grupo" ${acento ? `style="--acento-chip: ${acento}"` : ''}>${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}</span>
+        <span class="etiqueta-grupo" data-acento="${f.grupo_id}" ${acento ? `style="--acento-chip: ${acento}"` : ''}>${escapar(grupoPorId(f.grupo_id)?.nombre ?? '')}</span>
       </a>
     </li>`;
 }
@@ -57,7 +56,7 @@ export function elegirEjercicio(enlaceA: (id: string) => string): string {
   const chip = (clave: string, texto: string, puesto = false): string =>
     `<button type="button" class="chip" data-filtro-elegir="${clave}" aria-pressed="${puesto}">${escapar(texto)}</button>`;
   return `
-    <button type="button" class="boton principal abrir-elegir" data-abrir-elegir>
+    <button type="button" class="boton abrir-elegir" data-abrir-elegir>
       ${caja('mas')}${t('hoy.anadir')}
     </button>
     <dialog class="elegir" aria-labelledby="elegir-titulo">
@@ -92,7 +91,7 @@ export function conectarElegir(raiz: HTMLElement): void {
   function aplicar(): void {
     const d = dialogo();
     if (!d) return;
-    const q = normal(d.querySelector<HTMLInputElement>('[data-buscar-elegir]')?.value.trim() ?? '');
+    const q = normalizar(d.querySelector<HTMLInputElement>('[data-buscar-elegir]')?.value.trim() ?? '');
     const filtro = d.querySelector<HTMLElement>('[data-filtro-elegir][aria-pressed="true"]')?.dataset.filtroElegir ?? 'todos';
     let visibles = 0;
     d.querySelectorAll<HTMLElement>('.elegir-seccion').forEach((s) => {

@@ -7,12 +7,14 @@
  * Three.js y el modelo— a cada toque, con la pantalla parpadeando en mitad del gimnasio.
  */
 
+import { seGuardo } from '../almacen';
+import { anunciar } from '../anunciar';
 import { caja } from '../iconos';
 import { pitar, prepararAudio, vibrar } from '../avisos';
 import { evolucion, hoy, mejorMarca, queSeSigue, reloj, REPS_FIABLES, sesiones, unoRM } from '../calculos.js';
 import { descansoDe, type Ficha } from '../contenido';
 import { estadoEn, fases, objetivoPorDefecto, segundosHechos, type Fase } from '../cuenta.js';
-import type { Serie } from '../datos.js';
+import { avisoDeAnotacion, type Serie } from '../datos.js';
 import { descansoPara, iniciarDescanso } from '../descanso';
 import { mantenerEncendida } from '../pantalla';
 import { anotar, borrar, restaurar, seriesDe } from '../registro';
@@ -166,7 +168,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
   const htmlCrono = (): string => `
       <div class="crono" data-fase="${cuenta ? estadoEn(cuenta.lista, segundosCuenta()).fase.tipo : crono?.fase ?? 'parado'}">
         <span class="tiempo" role="timer">${textoCrono()}</span>
-        <span class="fase" ${cuenta ? 'role="status"' : ''}>${cuenta ? rotuloCuenta() : crono ? t(`crono.${crono.fase}`) : ''}</span>
+        <span class="fase">${cuenta ? rotuloCuenta() : crono ? t(`crono.${crono.fase}`) : ''}</span>
         <button type="button" class="boton" data-crono>${t(crono || cuenta ? 'crono.parar' : 'crono.empezar')}</button>
       </div>`;
 
@@ -192,6 +194,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
       if (e.fase.tipo === 'cambio') { pitar([1320, 1320]); vibrar([300, 100, 300]); }
       else { pitar([1320]); vibrar([150]); }
       pintarCrono();
+      anunciar(rotuloCuenta());
       return;
     }
     const cifra = el.querySelector('.crono .tiempo');
@@ -217,6 +220,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     vibrar();
     pararCuenta(false);
     estado = t('crono.hecho');
+    anunciar(estado);
     pintar();
     el.querySelector<HTMLButtonElement>('.anotar button[type=submit]')?.focus();
   }
@@ -289,11 +293,11 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
       ${bloqueCrono}
       <form class="anotar" aria-label="${t('registro.titulo')}">
         <div class="campos">${campoPeso}${campoCantidad}${campoRir}</div>
-        <button type="submit" class="boton principal">${t('registro.anotar')}</button>
+        <button type="submit" class="boton${compacto ? '' : ' principal'}">${t('registro.anotar')}</button>
       </form>
       ${medida === 'tiempo' || sinCarga ? '' : `<p class="ayuda">${t('registro.rir_ayuda')}</p>`}
       ${sinCarga && porLado ? `<p class="ayuda">${t('registro.por_lado')}</p>` : ''}
-      <p class="estado" role="status">${estado}${deshacer ? ` <button type="button" class="boton plano" data-deshacer>${t('registro.deshacer')}</button>` : ''}</p>
+      <p class="estado">${estado}${deshacer ? ` <button type="button" class="boton plano" data-deshacer>${t('registro.deshacer')}</button>` : ''}</p>
 
       ${deHoy.length ? `
         ${compacto ? '' : `<h3>${t('registro.hoy')}</h3>`}
@@ -339,7 +343,11 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     const serie = anotar({ ejercicio: f.id, peso: leer('peso') || undefined, reps: leer('reps'), segundos: leer('segundos'), rir: leer('rir') });
     deshacer = null;
     if (cuentaAtras && serie?.segundos) objetivo = serie.segundos;
-    estado = serie ? t('registro.anotada') : t('registro.error');
+    const aviso = avisoDeAnotacion(Boolean(serie), seGuardo());
+    estado = t(aviso);
+    // Sin almacenamiento la serie vive en esta pestaña: la salida es llevársela en un fichero.
+    if (aviso === 'registro.sin_guardar') estado += ` <a class="boton plano" href="${enlace({ vista: 'datos', filtros: {} })}">${t('registro.exportar')}</a>`;
+    anunciar(t(aviso));
     // Anotar arranca el descanso: es el momento exacto en que empieza, y es un toque que ya se hace.
     if (serie) iniciarDescanso(f.id, f.nombre, descansoPara(f.id, descansoDe(f)));
     pintar();
@@ -363,6 +371,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
         cuenta = { lista: fases(objetivo, porLado), desde: Date.now(), indice: 0, intervalo: window.setInterval(ticCuenta, 200) };
         mantenerEncendida('crono', true);
         pintarCrono();
+        anunciar(rotuloCuenta());
         return;
       }
       crono = { fase: 'preparando', desde: Date.now(), intervalo: window.setInterval(ticCrono, 200) };
@@ -371,6 +380,7 @@ export function montarRegistro(el: HTMLElement, f: Ficha, opciones: OpcionesRegi
     } else if (boton.dataset.borrar) {
       deshacer = borrar(boton.dataset.borrar);
       estado = t('registro.borrada');
+      anunciar(estado);
       pintar();
       alCambiar?.();
       el.querySelector<HTMLButtonElement>('[data-deshacer]')?.focus();
