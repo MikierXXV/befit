@@ -82,7 +82,7 @@
       ]
     }
   ],
-  "matices": "Tres días por semana alternando A y B da una semana A-B-A y la siguiente B-A-B. Es la forma más sencilla de entrenar la mayoría de los músculos dos veces por semana, que es lo que las revisiones asocian con más ganancia que una sola vez; entre dos y tres veces, la diferencia ya no está clara. Los rangos de repeticiones son orientativos: la ganancia muscular se consigue con un abanico amplio de cargas si las series se acercan al fallo.",
+  "matices": "Tres días por semana alternando A y B da una semana A-B-A y la siguiente B-A-B. Es la forma más sencilla de entrenar la mayoría de los músculos dos veces por semana, y así las series de la semana quedan repartidas. Una revisión de 2016 encontró más ganancia con dos veces que con una; la de 2019 concluye que, con el mismo volumen semanal, la frecuencia apenas cambia la ganancia. Los rangos de repeticiones son orientativos: la ganancia muscular se consigue con un abanico amplio de cargas si las series se acercan al fallo.",
   "fuentes": [
     {
       "titulo": "Progression models in resistance training for healthy adults",
@@ -93,6 +93,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn y Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic y Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     },
     {
       "titulo": "Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance: A Re-Examination of the Repetition Continuum",

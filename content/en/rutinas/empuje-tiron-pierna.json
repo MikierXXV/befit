@@ -123,7 +123,7 @@
       ]
     }
   ],
-  "matices": "Done over three days, each muscle is trained once a week: it works, but reviews find slightly more growth when it is trained twice, which is what repeating it over six days gives. Six days require good recovery between sessions; to start, three days and building up later is the prudent choice.",
+  "matices": "Done over three days, each muscle is trained once a week: it works. Repeating it over six days doubles the weekly sets, and that is where the difference lies: a 2019 review concludes that, at equal weekly volume, training a muscle once or twice makes little difference (the 2016 one did see an edge for twice). Six days require good recovery between sessions; to start, three days and building up later is the prudent choice.",
   "fuentes": [
     {
       "titulo": "Progression models in resistance training for healthy adults",
@@ -134,6 +134,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn and Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic and Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     },
     {
       "titulo": "Dose-response relationship between weekly resistance training volume and increases in muscle mass",

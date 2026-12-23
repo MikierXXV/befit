@@ -82,7 +82,7 @@
       ]
     }
   ],
-  "matices": "In an eight-week study, biceps and quadriceps muscle thickness increased equally with machines and free weights; for strength, the machine group improved more on the machine bench press (13.9% vs 8.6%). Machines are therefore a reasonable way to start; moving to free weights later means learning their technique. Alternating A and B, each muscle is trained twice a week, which reviews link with slightly more gain than once. Adjust each machine before the first set: the seat and pads determine how the joint works.",
+  "matices": "In an eight-week study, biceps and quadriceps muscle thickness increased equally with machines and free weights; for strength, the machine group improved more on the machine bench press (13.9% vs 8.6%). Machines are therefore a reasonable way to start; moving to free weights later means learning their technique. Alternating A and B, each muscle is trained twice a week, which spreads the sets out; at equal weekly volume, the most recent review (2019) finds little difference compared with once. Adjust each machine before the first set: the seat and pads determine how the joint works.",
   "fuentes": [
     {
       "titulo": "Effects of Training With Free Weights Versus Machines on Muscle Mass, Strength, Free Testosterone, and Free Cortisol Levels",
@@ -98,6 +98,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn and Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic and Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     }
   ]
 }

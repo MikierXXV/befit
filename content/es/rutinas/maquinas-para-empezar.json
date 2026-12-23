@@ -82,7 +82,7 @@
       ]
     }
   ],
-  "matices": "En un estudio de ocho semanas, el grosor muscular de bíceps y cuádriceps aumentó igual entrenando con máquinas que con pesos libres; en fuerza, el grupo de máquinas mejoró más en el press de banca en máquina (13,9 % frente a 8,6 %). Las máquinas son, por tanto, una forma razonable de empezar; pasar luego a los pesos libres pide aprender su técnica. Alternando A y B, cada músculo se trabaja dos veces por semana, que es lo que las revisiones asocian con algo más de ganancia que una sola vez. Ajusta cada máquina antes de la primera serie: el asiento y los rodillos determinan cómo trabaja la articulación.",
+  "matices": "En un estudio de ocho semanas, el grosor muscular de bíceps y cuádriceps aumentó igual entrenando con máquinas que con pesos libres; en fuerza, el grupo de máquinas mejoró más en el press de banca en máquina (13,9 % frente a 8,6 %). Las máquinas son, por tanto, una forma razonable de empezar; pasar luego a los pesos libres pide aprender su técnica. Alternando A y B, cada músculo se trabaja dos veces por semana, lo que reparte las series; con el mismo volumen semanal, la revisión más reciente (2019) apenas encuentra diferencia frente a una sola vez. Ajusta cada máquina antes de la primera serie: el asiento y los rodillos determinan cómo trabaja la articulación.",
   "fuentes": [
     {
       "titulo": "Effects of Training With Free Weights Versus Machines on Muscle Mass, Strength, Free Testosterone, and Free Cortisol Levels",
@@ -98,6 +98,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn y Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic y Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     }
   ]
 }

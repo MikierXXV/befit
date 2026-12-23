@@ -88,7 +88,7 @@
       ]
     }
   ],
-  "matices": "Tres días alternando A y B trabajan piernas, empuje y tirón en cada sesión, y la mayoría de los músculos dos veces por semana, que es lo que las revisiones asocian con algo más de ganancia que una sola vez. Con mancuernas el límite suele ser el peso disponible, pero la ganancia muscular se consigue con un abanico amplio de cargas si las series se acercan al fallo: cuando las repeticiones superan el rango, se puede bajar más despacio, hacer pausas abajo o pasar a la variante a una pierna antes de necesitar mancuernas más pesadas.",
+  "matices": "Tres días alternando A y B trabajan piernas, empuje y tirón en cada sesión, y la mayoría de los músculos dos veces por semana, lo que reparte las series; con el mismo volumen semanal, la revisión más reciente (2019) apenas encuentra diferencia frente a una sola vez. Con mancuernas el límite suele ser el peso disponible, pero la ganancia muscular se consigue con un abanico amplio de cargas si las series se acercan al fallo: cuando las repeticiones superan el rango, se puede bajar más despacio, hacer pausas abajo o pasar a la variante a una pierna antes de necesitar mancuernas más pesadas.",
   "fuentes": [
     {
       "titulo": "Progression models in resistance training for healthy adults",
@@ -99,6 +99,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn y Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic y Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     },
     {
       "titulo": "Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance: A Re-Examination of the Repetition Continuum",

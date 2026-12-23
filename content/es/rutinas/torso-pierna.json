@@ -158,7 +158,7 @@
       ]
     }
   ],
-  "matices": "Con cuatro días cada músculo vuelve a trabajarse dos veces por semana, pero con más series por sesión. Más volumen semanal se asocia con más hipertrofia, aunque la relación no es lineal y el máximo útil depende de cada persona y de su recuperación. Si una semana no da para cuatro días, es mejor repartir que saltarse siempre los mismos.",
+  "matices": "Con cuatro días cada músculo vuelve a trabajarse dos veces por semana, pero con más series por sesión. Con el mismo volumen semanal, la frecuencia en sí apenas cambia la ganancia, según la revisión de 2019. Más volumen semanal se asocia con más hipertrofia, aunque la relación no es lineal y el máximo útil depende de cada persona y de su recuperación. Si una semana no da para cuatro días, es mejor repartir que saltarse siempre los mismos.",
   "fuentes": [
     {
       "titulo": "Progression models in resistance training for healthy adults",
@@ -169,6 +169,11 @@
       "titulo": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
       "autor": "Schoenfeld, Ogborn y Krieger, 2016",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    {
+      "titulo": "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      "autor": "Schoenfeld, Grgic y Krieger, 2019",
+      "url": "https://doi.org/10.1080/02640414.2018.1555906"
     },
     {
       "titulo": "Dose-response relationship between weekly resistance training volume and increases in muscle mass",
