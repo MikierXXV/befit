@@ -19,7 +19,7 @@
  * Al cambiar VERSION, las cachés viejas se borran al activar el nuevo.
  */
 
-const VERSION = 'befit-v1';
+const VERSION = 'befit-v2';
 
 /*
  * Se busca en la caché IGNORANDO `Vary`. El servidor responde con `Vary: Origin` (vite preview) o
@@ -71,7 +71,8 @@ self.addEventListener('fetch', (evento) => {
       try {
         const respuesta = await fetch(peticion);
         const cache = await caches.open(VERSION);
-        await cache.put('./index.html', respuesta.clone());
+        // Solo si salió bien: un 404 o un 500 guardado como índice sería la app que abre sin conexión.
+        if (respuesta.ok) await cache.put('./index.html', respuesta.clone());
         return respuesta;
       } catch {
         return (await caches.match('./index.html', BUSQUEDA)) ?? Response.error();
