@@ -1,7 +1,7 @@
 {
   "id": "estiramiento-lateral-tronco",
   "grupo_id": "movilidad",
-  "orden": 24,
+  "orden": 23,
   "categoria": "movilidad",
   "modalidad": "estatico",
   "medida": "tiempo",

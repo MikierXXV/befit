@@ -1,7 +1,7 @@
 {
   "id": "estiramiento-cobra",
   "grupo_id": "movilidad",
-  "orden": 25,
+  "orden": 24,
   "categoria": "movilidad",
   "modalidad": "dinamico",
   "medida": "reps",

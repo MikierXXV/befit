@@ -189,7 +189,6 @@ const IMPLEMENTOS_PENDIENTES = new Set([]);
  * pulgar en el plano de la palma con la palma hacia el suelo). Al ampliarlo, esta lista se vacía.
  */
 const PULGAR_EN_PARED_PENDIENTES = new Map([
-  ['estiramiento-biceps-pared', { hasta: 0.07, motivo: 'pulgar sin mano_plana lateral; pendiente de ampliar el motor' }],
 ]);
 
 /*

@@ -204,6 +204,8 @@
    controles es alto que se le quita al maniquí. */
 @container (max-width: 44.99rem) {
   .ficha-fija .figura .controles .rotulo { display: none; }
+  /* Cuatro vistas en una fila a 360 px: con el relleno general, «agarre» bajaba a una segunda. */
+  .ficha-fija .figura .controles .vistas .segmentado button { padding-inline: var(--e2); }
 }
 
 /*
